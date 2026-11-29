@@ -68,6 +68,10 @@ Se propone una revisión de 30 minutos: contexto y alcance (5), acceso/flota/imp
 Se propone registrar criterio, resultado observado, evidencia, revisor y decisión: aceptado, rechazado o condicionado con alcance.
 
 
+La verificación posterior del 29/11/2026, independiente del corte histórico de octubre, aprobó 250 casos backend en Linux y la misma suite en Windows, 101 frontend, 4 SW y 87 E2E (29 por navegador). Cobertura combinada backend 87,68 % Linux/87,38 % Windows y líneas frontend 83,36 %; Sonar gate aprobado. Se resolvieron localmente los bloqueos de entorno, pruebas fallidas y medición de cobertura. No se convierten por ello los SP históricos en Done: siguen pendientes revisión por par, ejecución remota de la candidata y staging aceptado. El detalle vigente consta en el [análisis Playwright](../Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md). Flota, importación CSV/XLSX de hasta 150 filas y ventanas se comprobaron con persistencia y permisos. US-005 tiene polígonos referenciales y tratamiento de puntos antiguos fuera del ámbito; no queda en backlog técnico por falta de pruebas.
+
+Los elementos de la lista siguiente son antecedentes de planificación del sprint; su situación vigente es la descrita en la verificación posterior y en los registros de impedimentos actualizados.
+
 ## Pendientes
 
 ### Cierre de calidad Sprint 1 (DoD)

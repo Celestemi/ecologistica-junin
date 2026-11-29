@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from datetime import datetime, time, timedelta
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
@@ -17,7 +17,6 @@ ALT_MIN, ALT_MAX = 3250.0, 3400.0
 
 
 def benchmark_operation_day(seed: int = 901001) -> datetime:
-    rng = random.Random(seed)
     base = datetime(2026, 10, 15, tzinfo=LIMA)
     return base.replace(day=15 + (seed % 5))
 

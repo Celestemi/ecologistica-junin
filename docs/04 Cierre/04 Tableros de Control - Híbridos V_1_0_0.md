@@ -2,7 +2,7 @@
 
 # Tableros de Control Híbridos (Hybrid Dashboards)
 
-**Proyecto:** EcoLogística Junín / Huancayo. **Frecuencia de Actualización:** propuesta al terminar cada validación y revisión de sprint; responsable por confirmar. **Versión:** 1.1.0.
+**Proyecto:** EcoLogística Junín / Huancayo. **Frecuencia de Actualización:** propuesta al terminar cada validación y revisión de sprint; responsable por confirmar. **Versión:** 1.1.1.
 
 
 ## 1. Justificación de Métricas (Principio Less is More)
@@ -16,10 +16,10 @@ Regla de este corte: verde solo evidencia suficiente para el componente estrecho
 
 | Componente / Entregable | Enfoque (Predictivo/Adaptativo) | Estado (🟢 Verde / 🟡 Ámbar / 🔴 Rojo) | Observación / Umbral |
 |---|---|---|---|
-| Validación del backend | Adaptativo | Verde |229/229 aprobadas con PostGIS aislado; 85,94 % combinada; no acredita aceptación global. |
-| Publicación B-08 | Adaptativo | Ámbar |14/14 casos PostGIS pasan; revisión del responsable pendiente, no cierre de RF-03/07 completos. |
-| Calidad frontend | Adaptativo | Verde |99/99 aprobadas; 82,66 % líneas; navegación y persistencia complementadas con 75 E2E. |
-| Seguridad/integridad del incremento integral | Adaptativo/transversal | Ámbar |Autorización, sesiones, comprobantes privados y persistencia probados. Quedan avisos contextuales de Sonar, infraestructura pública y aceptación humana. |
+| Validación del backend | Adaptativo | Verde |250/250 en Linux y los mismos casos en Windows con PostGIS; 87,68 %/87,38 % combinada; no acredita aceptación global. |
+| Publicación B-08 | Adaptativo | Ámbar |14/14 casos PostGIS pasan; revisión del responsable pendiente, no acredita aceptación integral de MRF-03/MRF-07 (RF-007/008/018). |
+| Calidad frontend | Adaptativo | Verde |101/101 aprobadas; 83,36 % líneas; navegación, sesión, reflow y persistencia complementadas con 87 E2E, 29 por navegador. |
+| Seguridad/integridad del incremento integral | Adaptativo/transversal | Ámbar |Autorización, sesiones, comprobantes privados y persistencia probados. Persisten diez avisos contextuales de seguridad y dos regiones enfocables abiertos en Sonar, pipeline de los últimos cambios, TLS/secretos definitivos, lector manual, contraste residual de la nota geodésica y aceptación humana. |
 | Presupuesto/cronograma/EVM | Predictivo | Rojo |Sin BAC aprobado/PV temporal/EV valorado/AC sustentado; no hay proyección económica defendible. |
 | Cierre y satisfacción | Híbrido | Rojo |Sin acta/encuesta/transferencia aceptada; aceptación documental no registrada. |
 
@@ -44,26 +44,26 @@ Resultados de la validación consolidada:
 ```mermaid
 xychart-beta
     title "Casos aprobados y fallidos — validación consolidada"
-    x-axis [Backend, Frontend, SW]
+    x-axis [Backend, Frontend, SW, E2E]
     y-axis "Casos" 0 --> 250
-    bar [229, 99, 4]
-    bar [0, 0, 0]
+    bar [250, 101, 4, 87]
+    bar [0, 0, 0, 0]
 ```
 
-Primera serie aprobados; segunda fallidos. Respaldo accesible: backend 229/0, frontend 99/0, SW 4/0; cero omitidas en estas suites. Los 14 B-08 ya están en backend. **Interpretación:** resultados favorables de pruebas, con aceptación funcional pendiente. 
+Primera serie aprobados; segunda fallidos. Respaldo accesible: backend 250/0 (misma suite en Linux/Windows), frontend 101/0, SW 4/0 y E2E 87/0; cero omitidas en estas suites. Los 14 B-08 ya están en backend. **Interpretación:** resultados favorables de pruebas, con aceptación funcional pendiente. 
 
-229 pruebas backend aprobadas con PostGIS aislado y 99 frontend; 4 pruebas de Service Worker y 75 E2E en tres navegadores sin fallos. Backend: 89.21 % líneas, 73.76 % ramas y 85,94 % combinada; frontend: 82,66 % líneas y 73,88 % ramas. SonarQube: gate aprobado, 83,9 % global y 81,8 % código nuevo. Las pruebas técnicas no sustituyen aceptación del equipo. Las series de cronograma, costos y flujo requieren registros de origen.
+250 casos backend aprobados tanto en Linux/Python 3.11.18 como en Windows/Python 3.14.8 (la misma suite, no 500 casos distintos); 101 frontend, 4 Service Worker y 87/87 E2E (29 por Chromium, Firefox y WebKit), sin fallos ni omisiones. Backend Linux: 90,77 % líneas, 75,87 % ramas y 87,68 % combinada; Windows: 90,46 % líneas, 76,01 % ramas y 87,38 % combinada. Frontend: 83,36 % líneas y 74,32 % ramas. SonarQube: gate aprobado, 85,2 % global y 87,0 % código nuevo. Las pruebas técnicas no sustituyen la aceptación del equipo. Las series de cronograma, costos y flujo requieren registros de origen.
 
-La cobertura frontend de la validación del 28/11/2026 se presenta a continuación.
+La cobertura frontend de la validación final del 29/11/2026 se presenta a continuación.
 
-Fuente: reporte Vitest/V8 de la ejecución local, con 99 pruebas aprobadas; la cobertura no es completa.
+Fuente: reporte Vitest/V8 de la ejecución local, con 101 pruebas aprobadas; la cobertura no es completa.
 
 ```mermaid
 xychart-beta
-    title "Cobertura frontend observada — 28/11/2026"
+    title "Cobertura frontend observada — 29/11/2026"
     x-axis [Lineas, Ramas, Sentencias, Funciones]
     y-axis "Cobertura (%)" 0 --> 100
-    bar [82.66, 73.88, 79.97, 79.03]
+    bar [83.36, 74.32, 80.52, 79.53]
 ```
 
-Tabla accesible del gráfico: líneas 82,66 %, ramas 73,88 %, sentencias 79,97 %, funciones 79,03 %. Solo el gate de líneas (80 %) se evalúa como aprobado; no hay conformidad integral acreditada. Los 99 casos corresponden a pruebas de frontend; la cobertura no acredita conformidad integral.
+Tabla accesible del gráfico: líneas 83,36 %, ramas 74,32 %, sentencias 80,52 %, funciones 79,53 %. Solo el gate de líneas (80 %) se evalúa como aprobado; no hay conformidad integral acreditada. Los 101 casos corresponden a pruebas de frontend; la cobertura no acredita conformidad integral.

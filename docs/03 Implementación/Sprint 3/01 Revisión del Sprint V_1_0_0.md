@@ -4,9 +4,9 @@
 
 **Líder del Proyecto:** Nikole Celeste Bastidas Vilca
 
-**Versión documental:** V_1_1_0
+**Versión documental:** V_1_1_1
 
-**Fecha de consolidación:** 28 de noviembre de 2026
+**Fecha de consolidación:** 29 de noviembre de 2026
 
 ## Historias de Usuario completadas en este Sprint
 
@@ -20,7 +20,7 @@ Las historias tienen criterios técnicos comprobados; no se declara cierre bajo 
 | US-013 | Indicadores operativos y ambientales | Filtros y cálculos contrastados con persistencia, incluidas unidades de GNV. No se mide consumo real de transporte. |
 | US-014 | Comparación con línea base | Referencia comparable y ausencia de referencia tratadas explícitamente; ahorro negativo permitido. Sin ahorro de campo acreditado. |
 | US-015 | Árboles equivalentes | Factor configurable y equivalencia referencial; no representa plantación ni compensación efectuada. |
-| EN-004 | Conectividad limitada | Ruta y entrega con comprobante conservadas en IndexedDB, recarga offline y sincronización idempotente comprobadas en tres navegadores. |
+| EN-004 | Conectividad limitada | Ruta y entrega con comprobante conservadas en IndexedDB; recarga offline, 503, sesión inválida, reautenticación y sincronización idempotente por reconexión WebSocket comprobadas en tres navegadores el 29/11/2026. |
 
 ## Demostración del trabajo completado
 

@@ -65,6 +65,8 @@ Agenda de 30 minutos: identificar dificultades (5), seleccionar causas (10), pri
 Como hipótesis de aprendizaje, integrar entorno y datos al inicio de la iteración reduce bloqueos de revisión. Las acciones están propuestas para discusión en equipo.
 
 
+Seguimiento técnico posterior, 29/11/2026: PostGIS aislado, flota/importación/ventanas, restricciones y migraciones quedaron comprobados. Cobertura y Sonar superan los umbrales locales; se verificó expiración y recuperación sin perder la cola. Las propuestas y fechas históricas de la tabla siguiente se conservan; no se les atribuye aprobación de una retrospectiva. Quedan revisión por par, pipeline remoto con los últimos cambios y staging. La cola IndexedDB conserva entrega y comprobante ante desconexión, error 503 y sesión inválida; reautenticar al mismo conductor permite sincronizar sin duplicados. La reconexión WebSocket reintenta automáticamente operaciones tras recuperar el backend, aun si el navegador siguió online. El cierre explícito de sesión conserva su política de limpieza de datos privados.
+
 ## 4. Propuestas de mejora para el siguiente Sprint
 
 *Las siguientes filas son **propuestas** para discusión en la retrospectiva de equipo; **no** constituyen compromisos aprobados ni acta firmada.*

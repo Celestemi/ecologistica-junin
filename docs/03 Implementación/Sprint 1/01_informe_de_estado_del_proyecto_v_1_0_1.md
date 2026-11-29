@@ -62,7 +62,11 @@ Se propone validar autenticación, flota, importación y ventanas. Al corte de o
 Responsables propuestos: Backend para dominio/acceso; Frontend para formularios; QA para casos y evidencia; DevOps para PostGIS/staging; PM para revisión. Preparación 18–20/11 y revalidación 23–25/11/2026, como acciones futuras propuestas.
 
 
+La verificación posterior del 29/11/2026, independiente del corte histórico de octubre, aprobó 250 casos backend en Linux y la misma suite en Windows, 101 frontend, 4 SW y 87 E2E (29 por navegador). Cobertura combinada backend 87,68 % Linux/87,38 % Windows y líneas frontend 83,36 %; Sonar gate aprobado. Se resolvieron localmente los bloqueos de entorno, pruebas fallidas y medición de cobertura. No se convierten por ello los SP históricos en Done: siguen pendientes revisión por par, ejecución remota de la candidata y staging aceptado. El detalle vigente consta en el [análisis Playwright](../Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md). La cola IndexedDB conserva entrega y comprobante ante desconexión, error 503 y sesión inválida; reautenticar al mismo conductor permite sincronizar sin duplicados. La reconexión WebSocket reintenta automáticamente operaciones tras recuperar el backend, aun si el navegador siguió online. El cierre explícito de sesión conserva su política de limpieza de datos privados.
+
 ## Pendientes (backlog y cierre de calidad Sprint 1)
+
+La lista siguiente corresponde al corte del 26/10/2026; la verificación posterior resuelve localmente sus puntos 1–3 y conserva las condiciones externas de los puntos 4–5. El backlog de producto fue implementado y comprobado posteriormente, sin alterar el compromiso del sprint.
 
 ### Cierre DoD (bloqueantes)
 

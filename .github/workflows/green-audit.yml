@@ -12,17 +12,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.12.23'
+          python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: uv sync --locked --extra dev
       - run: npm run build
       - run: node scripts/audit-green-build.mjs
+      - name: Iniciar entorno real aislado
+        run: docker compose -f docker-compose.test.yml up -d --build --wait --wait-timeout 180
+      - name: Preparar ruta para auditorías autenticadas
+        env:
+          E2E_DATABASE_URL: postgresql+asyncpg://ecologistica:local-verificacion@127.0.0.1:25437/ecologistica_e2e
+        run: node scripts/prepare-performance-fixture.mjs
       - run: npx lhci autorun
+        env:
+          API_PROXY_TARGET: http://127.0.0.1:18080
+      - name: Auditar pantallas autenticadas con Lighthouse
+        env:
+          AUDIT_BASE_URL: http://127.0.0.1:18080
+          AUDIT_OUTPUT: .lighthouseci/business
+          AUDIT_RUNS: '3'
+        run: node scripts/audit-browser-performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse
           path: .lighthouseci
           retention-days: 14
+      - name: Detener únicamente el entorno de pruebas
+        if: always()
+        run: docker compose -f docker-compose.test.yml down

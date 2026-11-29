@@ -366,7 +366,7 @@ export async function downloadSustainabilityPdf(start?: string, end?: string, fo
   const suffix = query.size ? `?${query}` : '';
   const response = await fetch(`/api/v1/reportes/sostenibilidad/${format}${suffix}`, withAuth());
   if (response.status === 401 && loadSession()) {
-    clearSession();
+    clearSession(true);
     window.location.assign("/ingresar");
   }
   if (!response.ok) {

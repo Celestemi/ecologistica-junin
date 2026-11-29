@@ -65,6 +65,7 @@ export function OrdersDay() {
   const [ordersHaveMore, setOrdersHaveMore] = useState(false);
   const [ordersTotal, setOrdersTotal] = useState(0);
   const [ordersLoadingMore, setOrdersLoadingMore] = useState(false);
+  const [ordersLoading, setOrdersLoading] = useState(true);
   const [report, setReport] = useState<ImportReport | null>(null);
   const [selected, setSelected] = useState<LocationSelection | null>(null);
   const [pin, setPin] = useState<[number, number] | null>(null);
@@ -117,6 +118,7 @@ export function OrdersDay() {
   useEffect(() => {
     let active = true;
     ordersVersion.current += 1;
+    setOrdersLoading(true);
     setOrders([]);
     setOrdersHaveMore(false);
     setOrdersTotal(0);
@@ -144,7 +146,7 @@ export function OrdersDay() {
         if (active) {
           setError(reason instanceof Error ? reason.message : "No se pudo leer la jornada.");
         }
-      });
+      }).finally(() => { if (active) setOrdersLoading(false); });
     return () => {
       active = false;
     };
@@ -466,8 +468,9 @@ export function OrdersDay() {
           ) : null}
           <section>
             <h2 className="text-base font-semibold">En la jornada</h2>
-            <ul className="mt-2 space-y-2">
-              {orders.length === 0 ? <li className="text-sm text-stone-500">Todavía no hay pedidos en esta fecha.</li> : null}
+            <ul className={`mt-2 space-y-2 ${ordersLoading ? "min-h-80" : ""}`}>
+              {ordersLoading ? <li className="text-sm text-stone-600" role="status">Cargando pedidos…</li> : null}
+              {!ordersLoading && orders.length === 0 ? <li className="text-sm text-stone-500">Todavía no hay pedidos en esta fecha.</li> : null}
               {orders.map((order) => (
                 <li key={order.id} className="rounded-2xl bg-white px-4 py-3 ring-1 ring-stone-200">
                   <p className="text-sm font-semibold">

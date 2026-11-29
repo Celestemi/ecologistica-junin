@@ -3,7 +3,7 @@
 
 **Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
 **Ámbito:** Huancayo, El Tambo y Chilca (Provincia de Huancayo, Junín)  
-**Versión:** V_1_0_0  
+**Versión:** V_1_1_1  
 **Fecha:** 15 de septiembre de 2026  
 
 ---
@@ -47,6 +47,8 @@ Se propone mantener las historias y estimaciones históricas, y preparar una ite
 
 Las cinco jornadas D1…D5 de los radiadores son un ejercicio, sin fechas históricas atribuidas. La ventana futura propuesta de validación es 18–30/11/2026 y depende de la disponibilidad del equipo y evaluador.
 
+
+Verificación técnica posterior, 29/11/2026: US-001 a US-018 cuentan con pruebas de dominio/integración y recorridos E2E trazados en requisitos funcionales. 250 casos backend aprobados tanto en Linux/Python 3.11.18 como en Windows/Python 3.14.8 (la misma suite, no 500 casos distintos); 101 frontend, 4 Service Worker y 87/87 E2E (29 por Chromium, Firefox y WebKit), sin fallos ni omisiones. Backend Linux: 90,77 % líneas, 75,87 % ramas y 87,68 % combinada; Windows: 90,46 % líneas, 76,01 % ramas y 87,38 % combinada. Frontend: 83,36 % líneas y 74,32 % ramas. SonarQube: gate aprobado, 85,2 % global y 87,0 % código nuevo. Las pruebas técnicas no sustituyen la aceptación del equipo. EN-001 cumple los tres escenarios 150 × 15; EN-002 tiene recálculo en worker propio, sin Celery/Redis ni contrato HTTP de tarea en menos de un segundo acreditado: esos criterios originales se mantienen. EN-003 verifica acceso/hash y controles locales; TLS público depende del entorno definitivo. EN-004 verifica recuperación offline/503/sesión expirada; sincroniza la aplicación al recuperar conectividad/WebSocket, mientras el Service Worker conserva el shell. EN-005 verifica teclado, contraste y reflow equivalente 200/400 %, sin lector manual. El criterio de cobertura supera 80 % combinada backend y 80 % líneas frontend; la DoD integral conserva revisión por par, pipeline con los últimos cambios y staging aceptado como condiciones externas.
 
 ## 3. Catálogo de Épicas, Historias de Usuario (US) y Enablers
 

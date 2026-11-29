@@ -1211,6 +1211,14 @@ async def _require_pending_orders(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"No hay pedidos pendientes geocodificados para la jornada {operation_day.isoformat()}.",
         )
+    from app.services.operating_area import points_in_operating_area
+    coordinates = [geometry_to_geojson(order.ubicacion)["coordinates"] for order in orders]
+    covered = await points_in_operating_area(session, [(point[0], point[1]) for point in coordinates])
+    outside = [order.codigo_pedido for order, inside in zip(orders, covered) if not inside]
+    if outside:
+        raise HTTPException(status_code=409, detail=
+            "Corrige las ubicaciones fuera del ámbito de Huancayo, El Tambo y Chilca antes de planificar: "
+            + ", ".join(outside))
     return orders
 
 

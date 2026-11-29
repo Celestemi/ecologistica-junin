@@ -45,7 +45,7 @@ export function Sidebar({
   return (
     <aside className="flex h-full w-full flex-col border-stone-200 bg-[#fbf9f4] md:w-80 md:border-r">
       <div className="border-b border-stone-200 px-4 py-4">
-        <p className="text-xs tracking-[0.16em] text-emerald-900/70">{canOptimize ? "DESPACHO" : "LECTURA"}</p>
+        <p className="text-xs tracking-[0.16em] text-emerald-900">{canOptimize ? "DESPACHO" : "LECTURA"}</p>
         <h2 className="mt-1 text-lg font-semibold text-stone-900">{canOptimize ? "Control de ruta" : "Ruta publicada"}</h2>
         <p className="mt-2 text-sm text-stone-600">
           {loading ? "Cargando el día de operación…" : `${orderCount} pedidos pendientes · ${vehicles.length} vehículos activos`}

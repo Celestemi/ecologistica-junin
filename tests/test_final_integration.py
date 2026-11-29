@@ -2,7 +2,7 @@
 
 import base64
 import io
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -155,9 +155,18 @@ async def test_delivery_proof_is_durable_and_retry_does_not_duplicate(reassigned
 
 
 @pytest.mark.parametrize("environment", ["demo", "production"])
-async def test_breakdown_reassigns_only_pending_and_preserves_deliveries(client, monkeypatch, environment):
+@pytest.mark.parametrize("after_deadline", [False, True])
+async def test_breakdown_reassigns_only_pending_and_preserves_deliveries(client, monkeypatch, environment, after_deadline):
+    from app.api.v1 import incidents
     auth = await login_headers(client, "operador@distrirapido.pe", "Operador.2026")
     day = datetime.now(ZoneInfo("America/Lima")).date()
+    class ScenarioClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            instant=datetime.combine(day,datetime.min.time(),ZoneInfo("America/Lima"))
+            instant=instant+timedelta(days=1) if after_deadline else instant.replace(hour=8)
+            return instant.astimezone(tz)
+    monkeypatch.setattr(incidents,"datetime",ScenarioClock)
     rows = "codigo,cliente,direccion,peso_kg,volumen_m3,hora_inicio,hora_fin,lat,lon,altitud\n" + "\n".join(
         f"BREAK-{i},Cliente avería,El Tambo,10,0.1,00:00,23:59,-12.052,-75.212,3250" for i in range(3))
     imported = await client.post(f"/api/v1/jornadas/{day}/importar", headers=auth, json={"csv": rows})
@@ -181,6 +190,12 @@ async def test_breakdown_reassigns_only_pending_and_preserves_deliveries(client,
             assignment.vehiculo_id = 2
             await session.commit()
     response = await client.post("/api/v1/incidentes/averia", headers=auth, json={"vehiculo_id": 1, "fecha": str(day), "motivo": "Avería de demostración"})
+    if after_deadline:
+        assert response.status_code == 409 and "redistribución factible" in response.json()["detail"]["mensaje"]
+        async with async_session_factory() as session:
+            assert (await session.get(Pedido, delivered.json()["id"])).estado.value == "delivered"
+            assert (await session.get(Vehiculo,1)).estado_operativo.value == "mantenimiento"
+        return
     assert response.status_code == 200, response.text
     assert response.json()["pedidos_reasignados"] == 2
     assert response.json()["entregas_conservadas"] == 1

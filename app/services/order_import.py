@@ -34,7 +34,7 @@ from app.services.geocode import (
     parse_coordinates,
     resolve_from_address,
 )
-from app.services.operating_area import point_in_operating_area
+from app.services.operating_area import points_in_operating_area
 from app.services.order_location import mark_pending_validation
 from app.services.tracking_tokens import new_tracking_token
 
@@ -224,8 +224,18 @@ async def import_orders(
     )
     seen: set[str] = set()
     report = ImportReport(fecha=fecha, total_filas=len(parsed))
+    classified = []
     for index, item in enumerate(parsed, start=2):
         row, order = _classify(fecha, index, item, existing, seen)
+        classified.append((row, order))
+        if order is not None:
+            existing.add(order.codigo_pedido)
+            seen.add(order.codigo_pedido)
+    points = [(row.lon, row.lat) for row, order in classified
+        if order is not None and order.estado_ubicacion == EstadoUbicacion.GEOCODIFICADO
+        and row.lat is not None and row.lon is not None]
+    covered = iter(await points_in_operating_area(session, points))
+    for row, order in classified:
         report.filas.append(row)
         if order is None:
             if row.resultado == "rechazado":
@@ -237,7 +247,7 @@ async def import_orders(
             and row.lat is not None
             and row.lon is not None
         ):
-            if not await point_in_operating_area(session, row.lon, row.lat):
+            if not next(covered):
                 mark_pending_validation(order)
                 row.lat = None
                 row.lon = None
@@ -250,10 +260,10 @@ async def import_orders(
         else:
             report.pendientes_punto += 1
         session.add(order)
-        await session.flush()
-        row.pedido_id = order.id
-        existing.add(order.codigo_pedido)
-        seen.add(order.codigo_pedido)
+    await session.flush()
+    for row, order in classified:
+        if order is not None:
+            row.pedido_id = order.id
     report.resumen = _summary(report)
     return report
 

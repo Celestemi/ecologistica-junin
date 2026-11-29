@@ -1,8 +1,8 @@
 # Evaluación cuantitativa de usabilidad
 
 **Proyecto:** EcoLogística Huancayo  
-**Versión:** 1.0.0  
-**Fecha:** 28/11/2026
+**Versión:** 1.1.1  
+**Fecha:** 29/11/2026
 
 ## 1. Ficha técnica
 
@@ -49,6 +49,6 @@ El archivo CSV de captura utiliza las columnas `participante,rol,q1,q2,q3,q4,q5,
 
 Se adopta el umbral de aceptación de 68 exigido por la consigna. Para comunicar grados se define la siguiente convención descriptiva del proyecto, sin presentarla como una escala normativa universal: A ≥ 90; B ≥ 80 y < 90; C ≥ 68 y < 80; D ≥ 51 y < 68; F < 51.
 
-No se asigna un grado al producto mientras no existan respuestas. La revisión de interfaces ha motivado controles más grandes, agrupación de puntos cercanos, mensajes de sincronización y recuperación del progreso tras recarga. Estas mejoras técnicas no sustituyen la opinión de usuarios finales.
+No se asigna un grado al producto mientras no existan respuestas. La verificación técnica del 29/11/2026 confirmó controles principales de 48 px, agrupación de puntos, contraste del panel/atribución, foco y navegación de teclado, árbol accesible y reflow equivalente 200/400 %. Se reservaron espacios de carga en dashboard, pedidos y conductor para reducir saltos visuales y evitar estados vacíos engañosos. La cola y el progreso se recuperan tras 503, reconexión WebSocket y reautenticación, sin duplicados. Estas mejoras técnicas no sustituyen la opinión de usuarios finales.
 
 [← Volver al README principal](../../../README.md)

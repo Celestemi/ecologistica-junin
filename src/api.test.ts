@@ -158,6 +158,14 @@ describe("API client", () => {
     expect(window.location.assign).not.toHaveBeenCalled();
   });
 
+  it("preserves offline operations when a report download needs reauthentication", async () => {
+    sessionMocks.loadSession.mockReturnValue({ token: "expired" });
+    fetchMock.mockResolvedValue(jsonResponse({ detail: "Expiró" }, { status: 401 }));
+    await expect(downloadSustainabilityPdf()).rejects.toMatchObject({ status: 401 });
+    expect(sessionMocks.clearSession).toHaveBeenCalledWith(true);
+    expect(window.location.assign).toHaveBeenCalledWith("/ingresar");
+  });
+
   it("handles public tracking success, API errors and invalid error bodies", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse({ estado: "in_transit" }));
     await expect(fetchPublicTracking("a/b")).resolves.toMatchObject({ estado: "in_transit" });

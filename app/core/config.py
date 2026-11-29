@@ -81,7 +81,7 @@ class Settings(BaseSettings):
 
     # SRID de almacenamiento. Las distancias métricas del optimizador usarán UTM 18S (EPSG:32718).
     storage_srid: int = 4326
-    # GeoJSON con MultiPolygon validado. Vacío = sobre provisional en app/data (solo desarrollo).
+    # GeoJSON WGS84. Vacío = límites distritales referenciales INEI/IGN incluidos.
     operating_area_geojson_path: str = ""
     # RF-008 / RN-003: límite operativo de jornada (conducción + servicio, sin espera en ventana).
     max_shift_minutes: float = 480.0

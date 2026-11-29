@@ -70,6 +70,8 @@ Se propone explorar tres causas: dependencia tardía del entorno, confusión ent
 La agenda propuesta para el 27/11/2026 incluye ánimo 1–5 voluntario, hechos, causas y dos mejoras prioritarias. La propuesta de Mood utiliza roles ficticios y no recoge respuestas de integrantes.
 
 
+Seguimiento técnico posterior, 29/11/2026: PostGIS aislado, flota/importación/ventanas, restricciones y migraciones quedaron comprobados. Los tres escenarios sintéticos de 150 pedidos y 15 vehículos resultaron factibles, con 150 asignaciones únicas y validación previa a publicación: generación Linux de 3,8362–5,3258 s (límite 45 s) y reoptimización de 3,8243–5,4984 s (límite 30 s). Se midieron API ASGI, worker y PostGIS con cobertura habilitada, OSRM desactivado y distancia geodésica; no representan tráfico real ni latencia WebSocket con 150 pedidos. La importación del GeoJSON referencial sustituye el rectángulo; las pruebas originalmente fallidas pasan en la suite completa. Las propuestas y fechas históricas de la tabla siguiente se conservan; no se les atribuye aprobación de una retrospectiva. Quedan revisión por par, pipeline remoto con los últimos cambios y staging. La medición async requiere trazado greenlet: una suite verde sin trazado correcto puede subestimar cobertura.
+
 ## 4. Propuestas de mejora
 
 *Las filas siguientes son **propuestas técnicas** para discusión en retrospectiva; **no** constituyen compromisos del equipo hasta validación explícita.*
@@ -87,6 +89,8 @@ La agenda propuesta para el 27/11/2026 incluye ánimo 1–5 voluntario, hechos, 
 ---
 
 ## 5. Riesgos residuales (Sprint 2)
+
+La tabla conserva el riesgo al corte de octubre. En la verificación posterior del 29/11/2026 se ejecutaron con PostGIS los rechazos de publicación y la regresión, y se superó el umbral de cobertura; los residuales técnicos de ejecución y cobertura quedaron mitigados localmente. La aceptación y el entorno definitivo siguen siendo externos.
 
 | Riesgo | Mitigación en repo | Residual |
 |--------|-------------------|----------|

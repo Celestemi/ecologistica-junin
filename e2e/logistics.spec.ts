@@ -1,59 +1,10 @@
-import { test, expect, type Page, type APIRequestContext } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { day, incidentDay, passwords, python, seed, login, headers, createOrders, plan, delivery } from "./fixtures";
 import { execFileSync } from "node:child_process";
+
+test.beforeEach(seed);
 import { readFileSync } from "node:fs";
-
-const python = process.env.E2E_PYTHON || (process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python");
-const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date());
-const passwords: Record<string, string> = { admin: "Admin.2026", operador: "Operador.2026", conductor: "Conductor.2026", auditor: "Auditor.2026", gerente: "Gerente.2026" };
-
-test.beforeEach(() => {
-  execFileSync(python, ["-m", "scripts.e2e_database"], { env: { ...process.env,
-    DATABASE_URL: process.env.E2E_DATABASE_URL || "postgresql+asyncpg://ecologistica:local-verificacion@127.0.0.1:25436/ecologistica_e2e",
-    ECOLOGISTICA_TEST_DISPOSABLE: "1", APP_ENVIRONMENT: "demo", ALLOW_DEMO_ACCOUNTS: "true", AUTH_BCRYPT_ROUNDS: "4", OSRM_BASE_URL: "" }, stdio: "pipe" });
-});
-
-async function login(page: Page, role = "operador") {
-  await page.goto("/ingresar");
-  const email = page.getByLabel("Correo", { exact: true });
-  await email.pressSequentially(`${role}@distrirapido.pe`, { delay: 5 });
-  await expect(email).toHaveValue(`${role}@distrirapido.pe`);
-  await page.getByLabel("Contraseña", { exact: true }).fill(passwords[role]!);
-  await expect(email).toHaveValue(`${role}@distrirapido.pe`);
-  await page.getByRole("button", { name: "Ingresar", exact: true }).click();
-  await expect(page).not.toHaveURL(/ingresar/);
-}
-
-async function headers(request: APIRequestContext, role = "operador") {
-  const response = await request.post("/api/v1/auth/ingresar", { data: { correo: `${role}@distrirapido.pe`, clave: passwords[role] } });
-  expect(response.ok()).toBeTruthy();
-  return { Authorization: `Bearer ${(await response.json()).access_token}` };
-}
-
-async function createOrders(request: APIRequestContext, count = 3, weight = 10) {
-  const auth = await headers(request);
-  const codes = Array.from({ length: count }, (_, i) => `DEMO-${i + 1}`);
-  const response = await request.post(`/api/v1/jornadas/${day}/importar`, { headers: auth, data: { csv:
-    "codigo,cliente,direccion,peso_kg,volumen_m3,hora_inicio,hora_fin,lat,lon,altitud\n" +
-    codes.map((code, i) => `${code},Cliente demostración ${i + 1},Av. Ferrocarril El Tambo,${weight},0.1,00:00,23:59,${-12.052 - i * .0001},-75.212,3250`).join("\n") } });
-  expect(response.ok()).toBeTruthy(); expect((await response.json()).aceptados).toBe(count);
-  return { auth, codes };
-}
-
-async function plan(request: APIRequestContext) {
-  const { auth, codes } = await createOrders(request);
-  // La demo necesita pedidos en el vehículo vinculado al conductor.
-  const fleet = await (await request.get("/api/v1/flota", { headers: auth })).json();
-  const vehicle = fleet.find((v: { placa: string }) => v.placa === "W4U-158");
-  const orders = await (await request.get(`/api/v1/jornadas/${day}`, { headers: auth })).json();
-  for (const order of orders.pedidos) {
-    const assigned = await request.patch(`/api/v1/pedidos/${order.id}/vehiculo`, { headers: auth, data: { vehiculo_asignado_id: vehicle.id } });
-    expect(assigned.ok()).toBeTruthy();
-  }
-  const response = await request.post(`/api/v1/optimizar-rutas?fecha=${day}`, { headers: auth });
-  expect(response.status()).toBe(201);
-  return { auth, codes, result: await response.json(), vehicle };
-}
 
 test("01 · inicio de sesión válido y sesión backend", async ({ page }) => {
   await login(page); await expect(page.getByRole("heading", { name: "Control de ruta" })).toBeVisible();
@@ -186,28 +137,20 @@ test("15 · descarga CSV y cabeceras", async ({ page, request }) => {
 });
 
 test("16 · incidente y reoptimización por WebSocket real", async ({ page, request }) => {
-  const { result } = await plan(request); await login(page, "conductor");
+  const { result } = await plan(request,incidentDay); await login(page, "conductor");
   await expect(page.getByText("Despacho en línea", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Tráfico denso", exact: true }).click();
   await expect(page.getByText(/Ruta recalculada/)).toBeVisible({ timeout: 30_000 });
   const auth = await headers(request);
-  const next = await (await request.get(`/api/v1/rutas/mapa?fecha=${day}`, { headers: auth })).json();
+  const next = await (await request.get(`/api/v1/rutas/mapa?fecha=${incidentDay}`, { headers: auth })).json();
   expect(next.metadata.id).toBeGreaterThan(result.metadata.id);
 });
 
 test("17 · cancelación conserva un snapshot consistente", async ({ page, request }) => {
-  await plan(request); await login(page, "conductor"); await expect(page.getByText("Despacho en línea", { exact: true })).toBeVisible();
+  await plan(request,incidentDay); await login(page, "conductor"); await expect(page.getByText("Despacho en línea", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Cliente ausente", exact: true }).click();
   await expect(page.getByText(/Ruta recalculada/)).toBeVisible({ timeout: 30_000 });
 });
-
-async function delivery(page: Page) {
-  await page.getByRole("button", { name: "Confirmar entrega", exact: true }).click();
-  // Imagen PNG raster válida y pequeña, sin servicios de almacenamiento externos.
-  const buffer = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAE0lEQVR4nGP8//8/AwMDEwMYAAAkBgMBXaJOiAAAAABJRU5ErkJggg==", "base64");
-  await page.getByLabel(/Foto del comprobante/).setInputFiles({ name: "conformidad.png", mimeType: "image/png", buffer });
-  await page.getByRole("button", { name: "Registrar entrega", exact: true }).click();
-}
 
 test("18 · registro de entrega y comprobante persistentes", async ({ page, request }) => {
   await plan(request); await login(page, "conductor"); await delivery(page);
@@ -262,16 +205,17 @@ test("22 · cierre de sesión revoca acceso", async ({ page, request }) => {
 });
 
 test("23 · hoja de ruta, entrega, avería y nueva asignación", async ({ page, request }) => {
-  await plan(request); await login(page, "conductor"); await delivery(page);
+  await plan(request,incidentDay); await login(page, "conductor"); await delivery(page);
   await expect(page.getByText("Entregas pendientes sincronizadas.")).toBeVisible();
   await page.getByRole("button", { name: "Salir", exact: true }).click();
-  await login(page); await page.getByLabel("Jornada de rutas").fill(day);
+  await login(page); await page.getByLabel("Jornada de rutas").fill(incidentDay);
   await page.getByText("Registrar avería y redistribuir pendientes", { exact: true }).click();
   await page.getByLabel("Vehículo averiado").selectOption("1");
   await page.getByLabel("Motivo de avería").fill("Avería mecánica de demostración");
   await page.getByRole("button", { name: "Registrar y reoptimizar", exact: true }).click();
   await expect(page.getByText("Avería registrada y pedidos pendientes redistribuidos.", { exact: true })).toBeVisible({ timeout: 30_000 });
   await page.goto("/flota");
+  await page.getByLabel("Jornada de la hoja de ruta").fill(incidentDay);
   await page.getByRole("combobox", { name: "Vehículo de Pedro Quispe" }).selectOption("2");
   await expect(page.getByText("Asignación de conductor guardada.")).toBeVisible();
   const download = page.waitForEvent("download"); await page.getByRole("button", { name: "Hoja de ruta PDF", exact: true }).click();

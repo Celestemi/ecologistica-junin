@@ -33,6 +33,7 @@ export function DriverApp() {
   const [plate, setPlate] = useState<string | null>(null);
   const [route, setRoute] = useState<ActiveRoute | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [routeLoading, setRouteLoading] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
   const [link, setLink] = useState<LinkState>("conectando");
   const [usingGps, setUsingGps] = useState(false);
@@ -49,6 +50,7 @@ export function DriverApp() {
   const sendPositionRef = useRef<() => void>(() => undefined);
   const deliveryTriggerRef = useRef<HTMLElement | null>(null);
   const syncing = useRef(false);
+  const syncOnReconnect = useRef<() => Promise<void>>(async () => undefined);
 
   const vehicle = vehicles.find((item) => item.placa === plate) ?? null;
   const stops = route?.paradas ?? [];
@@ -80,6 +82,7 @@ export function DriverApp() {
 
   const userId = loadSession()?.usuario.id;
   const loadRoute = useCallback(async (selected: string) => {
+    setRouteLoading(true);
     try {
       const active = await fetchActiveRoute(selected);
       setRoute(active);
@@ -89,7 +92,7 @@ export function DriverApp() {
       const saved = userId ? await cachedRoute(userId) : null;
       if (saved) { setRoute(saved); setLoadError("Sin conexión: se muestra la última ruta guardada."); }
       else { setRoute(null); setLoadError(reason instanceof Error ? reason.message : "No hay una ruta activa."); }
-    }
+    } finally { setRouteLoading(false); }
   }, [userId]);
 
   useEffect(() => {
@@ -100,11 +103,12 @@ export function DriverApp() {
         if (userId) void cacheValue(userId, "vehicles", fleet);
         const match = fleet.find((item) => item.placa === requested) ?? fleet[0];
         setPlate(match?.placa ?? null);
+        if (!match) setRouteLoading(false);
       })
       .catch(async (reason: unknown) => {
         const saved = userId ? await cachedValue<Vehicle[]>(userId, "vehicles") : null;
         if (saved) { setVehicles(saved); setPlate(saved[0]?.placa ?? null); setLoadError("Sin conexión: se usa la última flota guardada."); }
-        else setLoadError(reason instanceof Error ? reason.message : "No se pudo leer la flota.");
+        else { setLoadError(reason instanceof Error ? reason.message : "No se pudo leer la flota."); setRouteLoading(false); }
       });
   }, [userId]);
 
@@ -135,6 +139,8 @@ export function DriverApp() {
       if (synchronized) { setNotice(remaining.length ? "Algunas entregas siguen pendientes." : "Entregas pendientes sincronizadas."); void loadRoute(plate ?? ""); }
     } finally { syncing.current = false; }
   }, [loadRoute, plate, userId]);
+
+  useEffect(() => { syncOnReconnect.current = syncPending; }, [syncPending]);
 
   useEffect(() => {
     if (!userId) return;
@@ -184,6 +190,7 @@ export function DriverApp() {
     let retry = 0;
 
     const connect = () => {
+      if (closed) return;
       const token = loadSession()?.token;
       if (!token) {
         return;
@@ -194,8 +201,11 @@ export function DriverApp() {
       );
       socketRef.current = socket;
       socket.onopen = () => {
+        if (closed) { socket?.close(); return; }
+        retry = 0;
         setLink("conectado");
         sendPositionRef.current();
+        void syncOnReconnect.current();
       };
       socket.onmessage = (event) => {
         const message = parseMessage(event.data);
@@ -311,7 +321,7 @@ export function DriverApp() {
       <StaffHeader title="Modo conductor" tone="field" />
 
       <main className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-4 pb-8">
-        <section className="flex gap-2 overflow-x-auto" aria-label="Vehículo">
+        <section className="flex min-h-14 gap-2 overflow-x-auto" aria-label="Vehículo">
           {vehicles.map((item) => (
             <button
               key={item.placa}
@@ -328,7 +338,7 @@ export function DriverApp() {
           ))}
         </section>
 
-        <div className="flex flex-wrap gap-2 text-xs font-semibold" role="status" aria-live="polite">
+        <div className="flex min-h-14 flex-wrap items-start gap-2 text-xs font-semibold" role="status" aria-live="polite">
           <span className={`rounded-full px-3 py-1 ${link === "conectado" ? "bg-emerald-100 text-emerald-950" : "bg-amber-100 text-amber-950"}`}>
             {link === "conectado" ? "Despacho en línea" : "Conectando con despacho"}
           </span>
@@ -342,18 +352,16 @@ export function DriverApp() {
           ) : null}
           {pendingCount > 0 ? <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-950">{pendingCount} pendiente(s) de sincronización</span> : null}
         </div>
-        {progress.total > 0 ? (
-          <div className="h-2 overflow-hidden rounded-full bg-stone-200" aria-hidden="true">
+          <div className={`h-2 overflow-hidden rounded-full bg-stone-200 ${progress.total ? "" : "invisible"}`} aria-hidden="true">
             <div
               className="h-full rounded-full bg-[#14532d]"
-              style={{ width: `${Math.round((progress.finished / progress.total) * 100)}%` }}
+              style={{ width: `${progress.total ? Math.round((progress.finished / progress.total) * 100) : 0}%` }}
             />
           </div>
-        ) : null}
         {notice ? <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-950" role="status" aria-live="polite">{notice}</p> : null}
         {loadError ? <p className="rounded-2xl bg-amber-100 px-4 py-3 text-sm" role="alert">{loadError}</p> : null}
 
-        {nextDelivery ? (
+        {routeLoading && !route ? <section className="min-h-[26rem] rounded-3xl bg-white p-5 ring-1 ring-stone-200" role="status">Cargando ruta asignada…</section> : nextDelivery ? (
           <NextStop
             stop={nextDelivery}
             eta={nextDelivery.codigo_pedido ? etas[nextDelivery.codigo_pedido] : null}
@@ -415,7 +423,7 @@ function NextStop({ stop, eta, onDeliver }: { stop: DriverStop; eta: string | nu
   const maps = `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lon}&travelmode=driving`;
   const waze = `https://www.waze.com/ul?ll=${stop.lat},${stop.lon}&navigate=yes`;
   return (
-    <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+    <section className="min-h-[26rem] rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
       <p className="text-xs font-semibold tracking-[0.14em] text-emerald-900">PRÓXIMO CLIENTE</p>
       <h2 className="mt-1 text-3xl font-semibold leading-tight">{stop.cliente_nombre}</h2>
       <p className="mt-2 text-lg">{stop.direccion_referencia}</p>

@@ -2,8 +2,8 @@
 
 **Nombre del Proyecto:** EcoLogística Huancayo  
 **Herramienta de Escaneo:** SonarQube Community, Bandit, npm audit y pip-audit  
-**Fecha:** 28/11/2026  
-**Versión documental:** V_1_1_0
+**Fecha:** 29/11/2026  
+**Versión documental:** V_1_1_1
 
 ## 1. Matriz de Cumplimiento OWASP Top 10 2025
 
@@ -29,5 +29,7 @@ SonarQube no identificó Security Hotspots ni incidencias bloqueantes o crítica
 Bandit no detectó hallazgos medios o altos; sus seis avisos bajos requieren interpretación contextual. La apertura de URL OSRM tiene una justificación local de la regla B310 tras validar el esquema. No se deshabilitó globalmente el análisis. Las auditorías de dependencias no detectaron vulnerabilidades conocidas; no sustituyen una prueba de penetración. El escaneo acotado de patrones de secretos no encontró coincidencias y no garantiza ausencia absoluta.
 
 La instancia local HTTP es un entorno aislado de pruebas, con datos identificados de demostración. El perfil productivo, las cabeceras y los controles de arranque están configurados y probados localmente; la verificación pública de certificados, rotación de secretos, alertas y respaldo externo depende del entorno definitivo.
+
+Verificación del 29/11/2026: se comprobaron migraciones desde base vacía y su segunda ejecución idempotente, coincidencia de las 15 tablas de dominio y conservación de 11 pedidos, un plan y un comprobante tras reiniciar API/frontend. La recuperación automática de una nueva entrega añadió un segundo comprobante sin duplicidad. Expiración de sesión y respuesta 503 preservan la cola privada; reautenticar al mismo conductor recupera su sincronización. Nginx TLS pasó la validación de sintaxis con certificado autofirmado de prueba; no constituye un certificado público ni despliegue definitivo. Las ejecuciones remotas de los últimos cambios siguen pendientes.
 
 [← Volver al README principal](../../../README.md)

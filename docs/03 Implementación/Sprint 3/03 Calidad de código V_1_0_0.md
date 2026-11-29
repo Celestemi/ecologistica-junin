@@ -1,25 +1,28 @@
 # Evaluación de Calidad de Código — SonarQube
 
 **Nombre del Proyecto:** EcoLogística Huancayo  
-**Fecha de Análisis:** 2026-11-28 (America/Lima)  
-**Versión del Análisis:** V_1_1_0
+**Fecha de Análisis:** 2026-11-29 (America/Lima)  
+**Versión del Análisis:** V_1_1_1
 
 ## 1. Resumen Ejecutivo de Quality Gate
 
 - **Estado del Quality Gate:** PASSED (`OK`).
-- **Porcentaje de Cobertura de Pruebas (Coverage):** 83.9 % global combinada en SonarQube.
-- **Cobertura de código nuevo:** 81.8 %, sobre umbral de 80 %.
+- **Porcentaje de Cobertura de Pruebas (Coverage):** 85,2 % global combinada en SonarQube.
+- **Cobertura de código nuevo:** 87,0 %, sobre umbral de 80 %.
 - **Duplicación de Código:** 0.0 %.
 
 El análisis local de SonarQube Community mediante Docker y SonarScanner importó `coverage.xml` y `coverage/frontend/lcov.info`. El gate comprueba cobertura nueva ≥80 %, duplicación nueva ≤3 % y cero incidencias nuevas. Se conserva el periodo de código nuevo por versión anterior; el gate no declara cerradas las incidencias globales preexistentes. No se atribuye este resultado a una ejecución de GitHub Actions ni a SonarCloud.
 
 | Herramienta y alcance | Resultado | Cobertura |
 |---|---|---|
-| pytest, aplicación completa y PostGIS aislado | 229 casos aprobados | 89.21 % líneas; 73.76 % ramas; 85,94 % combinada. |
-| Vitest/V8, frontend | 99 casos aprobados | 82,66 % líneas; 73,88 % ramas; 79,97 % sentencias. |
-| SonarQube, Python y TypeScript | Reportes de ambas capas importados | 88.1 % líneas; 73.8 % condiciones; 83.9 % global. |
+| pytest Linux/Python 3.11.18, aplicación y PostGIS aislado | 250 casos aprobados | 90,77 % líneas (4948/5451); 75,87 % ramas; 87,68 % combinada. |
+| pytest Windows/Python 3.14.8, misma suite y PostGIS aislado | 250 casos aprobados; no son 250 casos adicionales | 90,46 % líneas (4769/5272); 76,01 % ramas; 87,38 % combinada. |
+| Vitest/V8, frontend | 101 casos aprobados | 83,36 % líneas; 74,32 % ramas; 80,52 % sentencias; 79,53 % funciones. |
+| SonarQube, Python y TypeScript | Reportes de ambas capas importados | 89,4 % líneas; 75,0 % condiciones; 85,2 % global. |
 
 Los denominadores y criterios de combinación difieren entre herramientas. Se incluye `init_db.py` y no se excluyen artificialmente archivos productivos para elevar la cobertura. Las ramas del frontend permanecen por debajo del 80 %; el objetivo mínimo del proyecto se comprueba por cobertura de líneas y el gate por su propia métrica combinada.
+
+La suite backend es la misma en ambos sistemas; los denominadores de cobertura cambian con la versión de Python. El trazado thread/greenlet corrige líneas posteriores a consultas SQLAlchemy asíncronas que se omitían en Linux; no cambia el código incluido ni rebaja el umbral de 80 %. El análisis Sonar final terminó el 29/11/2026 a las 00:12:05, America/Lima. Se complementa con 4 pruebas SW y 87/87 E2E, sin sumarlas a los 250 casos backend.
 
 ## 2. Métricas Principales
 
@@ -30,7 +33,7 @@ Los denominadores y criterios de combinación difieren entre herramientas. Se in
 | Code Smells | 2 | 2 medias en clasificación tradicional; regiones desplazables con foco. |
 | Security Hotspots | 0 | Ninguno. |
 
-Complejidad ciclomática agregada: 2946. Mantenibilidad A, confiabilidad A y seguridad C según el análisis global. La calificación C refleja los diez avisos abiertos; no debe sustituirse por A a partir del gate aprobado. SonarQube no reemplaza el análisis de dependencias, realizado aparte con npm audit y pip-audit.
+Complejidad ciclomática agregada: 2983. Mantenibilidad A, confiabilidad A y seguridad C según el análisis global. La calificación C refleja los diez avisos abiertos; no debe sustituirse por A a partir del gate aprobado. SonarQube no reemplaza el análisis de dependencias, realizado aparte con npm audit y pip-audit.
 
 ## 3. Plan de Remediación y Deuda Técnica
 

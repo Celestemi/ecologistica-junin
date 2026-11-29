@@ -50,6 +50,8 @@ data_file = "coverage/.coverage"
 source = ["app"]
 branch = true
 relative_files = true
+# SQLAlchemy asíncrono cambia de greenlet durante las consultas de base de datos.
+concurrency = ["thread", "greenlet"]
 
 [tool.coverage.report]
 exclude_lines = [

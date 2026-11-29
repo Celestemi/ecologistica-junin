@@ -55,7 +55,7 @@ button, select, input[type="checkbox"] {
   margin: 10px 12px;
 }
 
-.leaflet-control-attribution a {
+.leaflet-container .leaflet-control-attribution a {
   color: #14532d;
   text-decoration: underline;
 }

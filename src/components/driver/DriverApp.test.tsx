@@ -136,6 +136,21 @@ describe("driver application", () => {
     expect(await screen.findByText(/Entregas pendientes sincronizadas/)).toBeTruthy();
   });
 
+  it("retries a retained delivery when the dispatcher reconnects", async () => {
+    const queued = { id: "retained-operation", userId: 22, orderCode: "PED-1", deliveredAt: "fecha", attempts: 1 };
+    let pending = [queued];
+    offline.pendingDeliveries.mockImplementation(async () => pending);
+    api.confirmDelivery.mockRejectedValueOnce(new Error("Backend no disponible")).mockResolvedValue({});
+    offline.settleDelivery.mockImplementation(async (_user: number, _id: string, error?: string) => { if (!error) pending = []; });
+    render(<DriverApp />);
+    await waitFor(() => expect(api.confirmDelivery).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.getByText(/Entrega conservada/)).toBeTruthy());
+    FakeWebSocket.instances[0]!.onopen?.();
+    await waitFor(() => expect(api.confirmDelivery).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByText(/Entregas pendientes sincronizadas/)).toBeTruthy());
+    expect(pending).toEqual([]);
+  });
+
   it("contains focus in the delivery dialog and restores it when cancelled", async () => {
     render(<DriverApp />);
     const trigger = await screen.findByRole("button", { name: "Confirmar entrega" });

@@ -1,8 +1,8 @@
 # Estándares de ingeniería de software y guía de desarrollo verde
 
 **Proyecto:** EcoLogística Huancayo  
-**Versión:** 1.1.0  
-**Fecha:** 28 de noviembre de 2026  
+**Versión:** 1.1.1  
+**Fecha:** 29 de noviembre de 2026  
 **Stack:** React, TypeScript, Vite, FastAPI, SQLAlchemy asíncrono, PostgreSQL/PostGIS
 
 ## 1. Propósito y alcance
@@ -27,7 +27,7 @@ Las prácticas relacionadas incluyen medios adecuados, reducción de transferenc
 
 ### 3.1 Consultas PostgreSQL/PostGIS y SQLAlchemy
 
-Seleccionar columnas necesarias, cargar relaciones explícitamente y revisar cardinalidad para evitar N+1. Usar límites y orden estable en listados; conservar filtros en SQL. Los índices de jornada, solución activa, bitácora y geometría se aplican mediante migraciones idempotentes. Los planes de consulta sobre datos sintéticos no sustituyen el perfil de producción. No ejecutar restauraciones destructivas de fixtures fuera de bases descartables identificadas.
+Seleccionar columnas necesarias, cargar relaciones explícitamente y revisar cardinalidad para evitar N+1. Usar límites y orden estable en listados; conservar filtros en SQL. Los índices de jornada, solución activa, bitácora y geometría se aplican mediante migraciones idempotentes. Los planes de consulta sobre datos sintéticos no sustituyen el perfil de producción. El lote de hasta 150 coordenadas se valida en una consulta PostGIS, con flush de importación por lote y proyección ID/etiqueta del área para evitar transferencias geométricas repetidas. No ejecutar restauraciones destructivas de fixtures fuera de bases descartables identificadas.
 
 ### 3.2 Cómputo y dependencias de red
 
@@ -39,23 +39,23 @@ Mantener RBAC en servidor, respuestas privadas sin caché compartida, validació
 
 ## 4. Buenas prácticas de frontend
 
-Usar `React.lazy`/`Suspense` para módulos secundarios, CSS cartográfico bajo demanda y dependencias justificadas. Cancelar lecturas obsoletas. Versionar assets y Service Worker; no cachear API o teselas. IndexedDB conserva solo datos del ámbito del conductor y operaciones pendientes con identificador estable. No reemplazar la cola completa al confirmar una operación. Mantener etiquetas, foco, controles principales de 48 px y alternativa tabular del mapa.
+Usar `React.lazy`/`Suspense` para módulos secundarios, CSS cartográfico bajo demanda y dependencias justificadas. Cancelar lecturas obsoletas. Versionar assets y Service Worker; no cachear API o teselas. IndexedDB conserva solo datos del ámbito del conductor y operaciones pendientes con identificador estable. No reemplazar la cola completa al confirmar una operación; reintentar al reconectar WebSocket y conservarla ante expiración de sesión para reautenticar al mismo conductor. Reservar espacio durante la carga para reducir CLS. Mantener etiquetas, foco, controles principales de 48 px y alternativa tabular del mapa.
 
 ## 5. Integración continua y calidad
 
-`ci.yml` instala con lockfiles, ejecuta lint, análisis estático, build, auditorías de dependencias/secretos y comprobaciones de SW y enlaces. `tests.yml` integra PostGIS, pytest, Vitest y Playwright en tres navegadores, almacena reportes y puede exigir Sonar. `deploy-production.yml` depende de calidad y pruebas; usa Secrets, copia de seguridad, migraciones y comprobación HTTPS. `green-audit.yml` ejecuta tres mediciones Lighthouse y conserva los informes. No se acredita ejecución remota de estos workflows.
+`ci.yml` instala con lockfiles, ejecuta lint, análisis estático, build, auditorías de dependencias/secretos y comprobaciones de SW y enlaces. `tests.yml` integra PostGIS, pytest, Vitest y Playwright en tres navegadores, almacena reportes y puede exigir Sonar. `deploy-production.yml` depende de calidad y pruebas; usa Secrets, copia de seguridad, migraciones y comprobación HTTPS. `green-audit.yml` levanta Docker/API/PostGIS, prepara seis pedidos y una entrega, ejecuta LHCI tres veces en ingreso y Lighthouse tres veces en cinco rutas que cubren seis áreas, con sesión real y perfil frío. Conserva artefactos 14 días y limpia su stack. La lectura de Actions confirmó CI y Green audit aprobadas para una versión anterior; deploy falló en pruebas y su trabajo de despliegue fue omitido. Falta ejecución remota de los últimos cambios. Coverage.py usa concurrency thread/greenlet; Playwright escribe en test-results/playwright para preservar el JUnit backend.
 
 ### 5.1 Presupuesto de rendimiento
 
 | Indicador | Criterio | Resultado local y alcance |
 |---|---|---|
-| Lighthouse Performance | ≥80/100 en ingreso | Mediana 99/100 de tres ejecuciones móviles. |
-| Lighthouse Accessibility | 100 en ingreso | Mediana 100/100; no equivale a conformidad WCAG completa. |
-| FCP / LCP | Registrar y controlar regresiones | 810.0 / 1951.0 ms, ingreso frío con throttling simulado. |
-| TBT / CLS | Registrar y controlar regresiones | 0.0 ms / 0.0000. |
-| API ordinaria | Media <500 ms en escenario probado | Diez sondas por navegador; cifras y ventana en informe Playwright. |
-| Generación / reoptimización | ≤45 s / ≤30 s | Escenario sintético reproducible, OSRM desactivado; alcance detallado en informe Playwright. |
-| CO₂e digital | Método y unidades explícitos | 0.023694 g/visita modelados por transferencia; no energía medida. |
+| Lighthouse Performance | ≥80/100 en ingreso | Ingreso 100/100; pantallas autenticadas 97–100 de mediana (tres corridas por ruta). |
+| Lighthouse Accessibility | 100 en ingreso | Mediana 100 por pantalla; dashboard 100/96/100, con contraste residual 2,45:1 en nota geodésica de la vista alternativa, pendiente de corrección. No equivale a conformidad WCAG completa. |
+| FCP / LCP | Registrar y controlar regresiones | 810 / 810 ms, ingreso frío con throttling simulado; LCP autenticado 810–2399 ms de mediana. |
+| TBT / CLS | Registrar y controlar regresiones | Ingreso: 0 ms / 0; dashboard CLS 0,0699 y conductor 0,0942, medianas. |
+| API ordinaria | Media <500 ms en escenario probado | 1 128 solicitudes, cero errores; diez minutos de observación y carga concurrente ocho, máximo 115,2933 ms; detalle por endpoint en Playwright. |
+| Generación / reoptimización | ≤45 s / ≤30 s | Tres escenarios 150 × 15 factibles: Linux generación 3,8362–5,3258 s y recálculo 3,8243–5,4984 s; API ASGI/worker/PostGIS, cobertura activa y OSRM desactivado. Windows también cumple; detalle por semilla en Playwright. |
+| CO₂e digital | Método y unidades explícitos | 0,023702 g/visita modelados por transferencia; no energía medida. |
 
 ## 6. Matriz de mapeo: estándares, optimizaciones y evidencia
 
@@ -72,7 +72,7 @@ Usar `React.lazy`/`Suspense` para módulos secundarios, CSS cartográfico bajo d
 
 ## 7. Criterios de aceptación para la siguiente revisión
 
-Conservar verificaciones reproducibles sin ocultar fallos, evaluar pantallas autenticadas con cartografía externa y dispositivos lentos, y completar lector de pantalla/zoom. Para afirmar huella de operación se necesitan energía atribuible, intensidad de carbono identificada y unidad funcional acordada. La aceptación del equipo, revisión por par y despliegue público requieren registros reales. Los resultados de transporte y software deben mantenerse separados.
+Conservar verificaciones reproducibles sin ocultar fallos, mantener las pantallas autenticadas con cartografía externa ya evaluadas y ampliar a dispositivos lentos. Se verificaron teclado y reflow a 640/320 px CSS, equivalentes a 200/400 % sobre 1280 px; completar lector de pantalla manual y criterios WCAG no cubiertos sin confundirlo con zoom nativo. Para afirmar huella de operación se necesitan energía atribuible, intensidad de carbono identificada y unidad funcional acordada. La aceptación del equipo, revisión por par y despliegue público requieren registros reales. Los resultados de transporte y software deben mantenerse separados.
 
 ## 8. Referencias
 

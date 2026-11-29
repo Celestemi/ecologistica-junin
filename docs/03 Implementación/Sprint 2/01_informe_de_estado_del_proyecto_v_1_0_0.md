@@ -121,7 +121,11 @@ No se dispone de acta de Sprint Review con fecha y asistentes ni de constancia d
 
 ---
 
+La verificación posterior del 29/11/2026, independiente del corte histórico de octubre, aprobó 250 casos backend en Linux y la misma suite en Windows, 101 frontend, 4 SW y 87 E2E (29 por navegador). Cobertura combinada backend 87,68 % Linux/87,38 % Windows y líneas frontend 83,36 %; Sonar gate aprobado. Se resolvieron localmente los bloqueos de entorno, pruebas fallidas y medición de cobertura. No se convierten por ello los SP históricos en Done: siguen pendientes revisión por par, ejecución remota de la candidata y staging aceptado. El detalle vigente consta en el [análisis Playwright](../Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md). Los tres escenarios sintéticos de 150 pedidos y 15 vehículos resultaron factibles, con 150 asignaciones únicas y validación previa a publicación: generación Linux de 3,8362–5,3258 s (límite 45 s) y reoptimización de 3,8243–5,4984 s (límite 30 s). Se midieron API ASGI, worker y PostGIS con cobertura habilitada, OSRM desactivado y distancia geodésica; no representan tráfico real ni latencia WebSocket con 150 pedidos. El ámbito predeterminado utiliza polígonos distritales referenciales de Huancayo (120101), Chilca (120107) y El Tambo (120114), obtenidos de la capa institucional IGN/IDEP con fuente INEI, en WGS84/SRID 4326. PostGIS aplica ST_Covers, incluidos los bordes. La procedencia institucional no acredita demarcación legal ni restricciones municipales de circulación.
+
 ## Pendientes para sprints futuros
+
+Pendientes registrados al 26/10/2026. Al 29/11 se resolvieron IMP-010/011/012/013 localmente, el escenario factible de IMP-004 y la incorporación del GeoJSON referencial. Cartografía, KPIs y offline se verificaron en el incremento posterior; IMP-009 conserva las condiciones externas de DoD.
 
 1. Cierre DoD global (cobertura, Sonar/CodeQL, peer review, staging) — continúa **IMP-009** del Sprint 1.
 2. **US-010 … US-012** (cartografía), **EN-004** (PWA offline), KPI RF-013/014 según roadmap en [03_revision_del_sprint_v_1_0_1.md](../Sprint%201/03_revision_del_sprint_v_1_0_1.md).

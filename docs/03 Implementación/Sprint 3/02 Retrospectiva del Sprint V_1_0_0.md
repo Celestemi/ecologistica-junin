@@ -1,7 +1,7 @@
-﻿# Retrospectiva del sprint
+# Retrospectiva del sprint
 
 
-**Versión documental:** V_1_0_0
+**Versión documental:** V_1_1_1
 
 **Nombre del Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.
 
@@ -9,7 +9,7 @@
 
 ## Resultado del sprint
 
-Se implementaron capacidades de mapa, consulta de paradas, vista tabular e indicadores. La revisión del sprint registra comprobaciones técnicas y condiciones de aceptación pendientes, especialmente en operación offline, datos comparables y accesibilidad.
+Se implementaron capacidades de mapa, consulta de paradas, vista tabular e indicadores. La revisión del sprint registra comprobaciones técnicas y condiciones de aceptación pendientes, con resultados históricos conservados. La verificación posterior del 29/11/2026 confirmó offline, recuperación 503 y sesión inválida, teclado, árbol accesible y reflow equivalente 200/400 %; continúan la validación operativa comparable y el lector de pantalla manual.
 
 ## ¿Qué se logró?
 
@@ -45,6 +45,6 @@ Se propone medir en la próxima revisión tareas completadas sin ayuda, errores 
 - Documentar y reforzar la mejora de procesos para siguientes iteraciones.
 - Consolidar métricas de operación y seguimiento para futuras entregas.
 
-La siguiente etapa requiere completar las verificaciones y registrar la aceptación de las capacidades implementadas.
+Al 29/11/2026 se verificaron reservas de espacio en dashboard/pedidos/conductor: CLS del dashboard pasó de 0,4821 en una corrida fría a mediana 0,0699 en tres; pedidos, de 0,1825 a 0. Las condiciones fueron Lighthouse móvil con sesión real y caché fría; no es una medición estadística de campo. La siguiente etapa requiere pipeline remoto de los últimos cambios, TLS/secretos definitivos, lector de pantalla manual y aceptación de las capacidades implementadas.
 
 [← Volver al README principal](../../../README.md)
