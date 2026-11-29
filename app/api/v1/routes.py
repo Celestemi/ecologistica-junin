@@ -243,6 +243,7 @@ async def create_order(
         ubicacion=point_wkt(payload.lon, payload.lat),
         altitud_msnm=altitude,
         peso_kg=payload.peso_kg,
+        volumen_m3=payload.volumen_m3,
         ventana_inicio=start,
         ventana_fin=end,
         estado=EstadoPedido.PENDING,
@@ -419,10 +420,13 @@ async def assign_order_vehicle(
 async def list_vehicles(
     todos: bool = False,
     session: AsyncSession = Depends(get_db),
-    _: Usuario = Depends(require_roles(*MAP_READ, accion="flota_denegada", detail=DENY_ROLE)),
+    actor: Usuario = Depends(require_roles(*MAP_READ, accion="flota_denegada", detail=DENY_ROLE)),
 ) -> list[Vehiculo]:
     """Devuelve los vehículos activos, ordenados por placa."""
     query = select(Vehiculo)
+    if actor.rol == RolUsuario.CONDUCTOR:
+        vehicle = await assigned_vehicle(session, actor.id)
+        return [vehicle] if vehicle is not None else []
     if not todos:
         query = query.where(Vehiculo.estado_operativo == EstadoOperativoVehiculo.ACTIVO)
     result = await session.scalars(query.order_by(Vehiculo.placa, Vehiculo.id))
@@ -459,6 +463,7 @@ async def list_depots(
 async def sustainability_pdf(
     fecha_inicio: date | None = None,
     fecha_fin: date | None = None,
+    placa: str | None = None,
     session: AsyncSession = Depends(get_db),
     _: Usuario = Depends(
         require_roles(
@@ -473,7 +478,7 @@ async def sustainability_pdf(
 ) -> StreamingResponse:
     """Emite el informe ISO 14083 del periodo como archivo PDF."""
     try:
-        report = await load_sustainability_report(session, fecha_inicio, fecha_fin)
+        report = await load_sustainability_report(session, fecha_inicio, fecha_fin, placa)
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     pdf = build_sustainability_pdf(report)
@@ -491,6 +496,7 @@ async def sustainability_pdf(
 @router.get('/reportes/sostenibilidad/csv', tags=['reportes'])
 async def sustainability_csv(
     fecha_inicio: date | None = None, fecha_fin: date | None = None,
+    placa: str | None = None,
     session: AsyncSession = Depends(get_db),
     _: Usuario = Depends(require_roles(RolUsuario.ADMIN, RolUsuario.OPERADOR, RolUsuario.GERENTE,
         RolUsuario.AUDITOR, accion=REPORTE_DENEGADO, detail='Tu rol no puede descargar el informe.')),
@@ -498,24 +504,64 @@ async def sustainability_csv(
     import csv
     from app.services.energy_accounting import FACTOR_VERSION
     try:
-        report = await load_sustainability_report(session, fecha_inicio, fecha_fin)
+        report = await load_sustainability_report(session, fecha_inicio, fecha_fin, placa)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if not report.deliveries:
+        raise HTTPException(status_code=404, detail="No hay entregas registradas para los filtros seleccionados.")
     buffer = io.StringIO(newline='')
     writer = csv.writer(buffer)
     writer.writerow(['pedido','fecha_entrega','placa','distancia_estimada_km','co2_estimado_g',
-                     'version_plan','version_factores','base'])
+                     'version_plan','version_factores','base','consumo_estimado_gal','consumo_estimado_m3','consumo_estimado_kwh'])
     def cell(value):
         text = str(value)
         return "'" + text if text.lstrip().startswith(('=', '+', '-', '@')) or text.startswith(('\t','\r')) else text
     for row in report.deliveries:
         writer.writerow([cell(row.code), row.completed_on.isoformat(), cell(row.plate),
                          row.distance_km, row.co2_g, row.version_plan, FACTOR_VERSION,
-                         'estimacion_del_plan_al_confirmar_entrega'])
+                         'estimacion_del_plan_al_confirmar_entrega',row.gallons,row.cubic_meters,row.kwh])
     content = buffer.getvalue().encode('utf-8-sig')
     return StreamingResponse(io.BytesIO(content), media_type='text/csv; charset=utf-8',
         headers={'Content-Disposition':f'attachment; filename="sostenibilidad-{report.period_start}-{report.period_end}.csv"',
                  'X-Records':str(len(report.deliveries))})
+
+
+@router.get("/rutas/hoja/pdf", tags=["reportes"], summary="Hoja de ruta por vehículo y jornada")
+async def route_sheet_pdf(placa: str, fecha: date,
+    session: AsyncSession = Depends(get_db),
+    actor: Usuario = Depends(require_roles(*MAP_READ, accion=REPORTE_DENEGADO, detail=DENY_ROLE))):
+    from app.models.operations import AsignacionConductor
+    from app.services.route_sheet import build_route_sheet
+    await _enforce_vehicle_scope(session, actor, placa)
+    groups = await _fleet_groups(session, operation_day=fecha)
+    details = next((group for group in groups if group and group[0].vehiculo.placa == placa), None)
+    if not details:
+        raise HTTPException(status_code=404, detail="No hay una ruta vigente para ese vehículo y fecha.")
+    driver = await session.scalar(select(Usuario.nombre).join(AsignacionConductor, AsignacionConductor.usuario_id == Usuario.id)
+        .where(AsignacionConductor.vehiculo_id == details[0].vehiculo_id, AsignacionConductor.activa.is_(True),
+            Usuario.activo.is_(True), Usuario.rol == RolUsuario.CONDUCTOR))
+    if not driver:
+        raise HTTPException(status_code=409, detail="Asigna un conductor activo antes de exportar la hoja de ruta.")
+    content = build_route_sheet(details, driver)
+    return StreamingResponse(io.BytesIO(content), media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="hoja-ruta.pdf"'})
+
+
+@router.get("/pedidos/{codigo_pedido}/comprobante", tags=["reportes"])
+async def delivery_proof(codigo_pedido: str, session: AsyncSession = Depends(get_db),
+    actor: Usuario = Depends(require_roles(*MAP_READ, accion=REPORTE_DENEGADO, detail=DENY_ROLE))):
+    from fastapi.responses import Response
+    from app.models.operations import ComprobanteEntrega
+    order = await session.scalar(select(Pedido).where(Pedido.codigo_pedido == codigo_pedido))
+    if order is None:
+        raise HTTPException(status_code=404, detail="No existe el comprobante.")
+    proof = await session.get(ComprobanteEntrega, order.id)
+    if proof is None:
+        raise HTTPException(status_code=404, detail="No existe el comprobante.")
+    if actor.rol == RolUsuario.CONDUCTOR and proof.usuario_id != actor.id:
+        raise HTTPException(status_code=403, detail=DENY_ROLE)
+    return Response(proof.contenido, media_type=proof.media_type,
+        headers={"Content-Disposition": 'attachment; filename="comprobante"'})
 
 
 @router.get(
@@ -536,7 +582,7 @@ async def active_route(
 ) -> ActiveRouteRead:
     """Devuelve las paradas vigentes de cada vehículo, aunque un recálculo sea más nuevo."""
     placa = await _enforce_vehicle_scope(session, actor, placa)
-    grouped = await _fleet_groups(session)
+    grouped = await _fleet_groups(session, include_completed=True)
     if placa is not None:
         grouped = [details for details in grouped if details and details[0].vehiculo.placa == placa]
     if not grouped:
@@ -609,6 +655,12 @@ async def confirm_delivery(
     if body.delivered_at > received + timedelta(minutes=5):
         raise HTTPException(status_code=400, detail='La hora de entrega está en el futuro; revisa el reloj del dispositivo.')
     evidence = event_payload(order, body, vehicle.id, detail.solucion_id, received)
+    if body.comprobante_data_url is not None:
+        from app.models.operations import ComprobanteEntrega
+        from app.services.delivery_proof import decode_proof
+        media_type, content = decode_proof(body.comprobante_data_url)
+        session.add(ComprobanteEntrega(pedido_id=order.id, usuario_id=actor.id,
+            operation_id=body.operation_id, media_type=media_type, contenido=content))
     await record(session, correo=actor.correo, accion="entrega_confirmada", detalle=evidence, usuario=actor)
     await session.commit()
     await session.refresh(order)
@@ -647,6 +699,7 @@ async def fleet_map(
     plates = {detail.vehiculo.placa for detail in details}
     road_geometry = _details_have_road_geometry(details)
     metadata = RouteOptimizationMetadata(
+        advertencias=list((anchor.metadatos_ga or {}).get("advertencias", [])),
         id=anchor.id,
         codigo=anchor.codigo,
         fecha_operacion=anchor.fecha_operacion,
@@ -807,6 +860,8 @@ async def optimize_routes(
             detail=reason,
         )
     fleet_check = precheck_fleet_capacity(orders, vehicles)
+    if get_settings().app_environment != "demo" and any(order.volumen_m3 is None for order in orders):
+        raise HTTPException(status_code=409, detail="Completa el volumen de todos los pedidos antes de publicar una planificación.")
     if not fleet_check.feasible:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -1000,6 +1055,12 @@ async def _require_vehicles(session: AsyncSession, depot_id: int) -> list[Vehicu
         .order_by(Vehiculo.id)
     )
     vehicles = list(result.all())
+    if get_settings().app_environment != "demo":
+        from app.models.operations import AsignacionConductor
+        assigned = set(await session.scalars(select(AsignacionConductor.vehiculo_id).join(Usuario,
+            Usuario.id == AsignacionConductor.usuario_id).where(AsignacionConductor.activa.is_(True),
+                Usuario.activo.is_(True), Usuario.rol == RolUsuario.CONDUCTOR)))
+        vehicles = [vehicle for vehicle in vehicles if vehicle.id in assigned and vehicle.activo]
     if not vehicles:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -1018,7 +1079,7 @@ def _open_stop(detail: RutaDetalle) -> bool:
     return detail.pedido.estado not in _CLOSED_ORDERS
 
 
-async def _fleet_groups(session: AsyncSession, *, operation_day: date | None = None) -> list[list[RutaDetalle]]:
+async def _fleet_groups(session: AsyncSession, *, operation_day: date | None = None, include_completed: bool = False) -> list[list[RutaDetalle]]:
     """Última secuencia útil de cada vehículo, de la solución más reciente que aún la tenga."""
     query = select(SolucionRuta)
     if operation_day is not None:
@@ -1045,7 +1106,8 @@ async def _fleet_groups(session: AsyncSession, *, operation_day: date | None = N
         for vehicle_id, details in grouped.items():
             if vehicle_id in chosen:
                 continue
-            usable = [detail for detail in details if _open_stop(detail)]
+            usable = [detail for detail in details if _open_stop(detail) or
+                (include_completed and detail.pedido is not None and detail.pedido.estado == EstadoPedido.DELIVERED)]
             if any(detail.tipo_parada == TipoParada.DELIVERY for detail in usable):
                 chosen[vehicle_id] = sorted(usable, key=lambda item: item.secuencia)
     return list(chosen.values())
@@ -1181,10 +1243,12 @@ def _persist_solution(
         fitness=solved.fitness,
         estado=EstadoSolucion.COMPUTED,
         metadatos_ga={
+            "advertencias": ["Volumen sin registrar: la capacidad volumétrica solo se verificó para los pedidos que declaran ese dato."] if any(order.volumen_m3 is None for order in orders) else [],
             **solved.metadata(),
             'factores_vehiculos': {str(vehicle.id): {
                 'tipo_combustible': vehicle.tipo_combustible.value,
                 'rendimiento_km_gal': vehicle.rendimiento_km_gal,
+                'rendimiento_km_m3': getattr(vehicle, 'rendimiento_km_m3', None),
                 'emision_base_co2_g_km': vehicle.emision_base_co2_g_km,
                 'factor_penalizacion_pendiente': vehicle.factor_penalizacion_pendiente,
             } for vehicle in vehicles if vehicle.tipo_combustible is not None},
@@ -1354,6 +1418,8 @@ def _driver_stop(detail: RutaDetalle) -> DriverStopRead:
         vehiculo_id=detail.vehiculo_id,
         placa=detail.vehiculo.placa,
         codigo_pedido=order.codigo_pedido if order is not None else None,
+        estado=order.estado if order is not None else None,
+        volumen_m3=order.volumen_m3 if order is not None else None,
         cliente_nombre=order.cliente_nombre if order is not None else None,
         direccion_referencia=order.direccion_referencia if order is not None else None,
         peso_kg=order.peso_kg if order is not None else None,
@@ -1417,6 +1483,7 @@ def _metadata(
 ) -> RouteOptimizationMetadata:
     used = sum(1 for itinerary in solved.itineraries if itinerary.stops)
     return RouteOptimizationMetadata(
+        advertencias=list((solution.metadatos_ga or {}).get("advertencias", [])),
         id=solution.id,
         codigo=solution.codigo,
         fecha_operacion=solution.fecha_operacion,

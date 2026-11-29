@@ -4,6 +4,8 @@ export type GeoPoint = {
 };
 
 export type Order = {
+  volumen_m3?: number | null;
+  precision_ubicacion?: string;
   id: number;
   codigo_pedido: string;
   token_seguimiento?: string | null;
@@ -28,6 +30,7 @@ export type Vehicle = {
   capacidad_m3: number;
   tipo_combustible: string;
   rendimiento_km_gal: number;
+  rendimiento_km_m3?: number | null;
   emision_base_co2_g_km: number;
   factor_penalizacion_pendiente: number;
   estado_operativo: "activo" | "mantenimiento" | "inactivo";
@@ -50,6 +53,8 @@ export type FeatureProperties = {
   customer?: string | null;
   address?: string | null;
   weight_kg?: number | null;
+  volume_m3?: number | null;
+  delivery_status?: string | null;
   window_start?: string | null;
   window_end?: string | null;
   title?: string;
@@ -75,6 +80,7 @@ export type RouteFeature = {
 };
 
 export type RouteMetadata = {
+  advertencias?: string[];
   id: number;
   codigo: string;
   fecha_operacion: string;
@@ -110,6 +116,7 @@ export type RouteOptimization = {
 };
 
 export type OperationalIndicators = {
+  consumo_estimado_m3?: number | null;
   consumo_estimado_kwh?: number | null; costo_estimado_pen?: number | null; base_metricas?: string;
   referencia_comparable?: boolean;
   fecha_inicio: string; fecha_fin: string; rutas: number; distancia_total_km: number; duracion_total_min: number;
@@ -120,6 +127,8 @@ export type OperationalIndicators = {
 };
 
 export type DriverStop = {
+  estado?: string | null;
+  volumen_m3?: number | null;
   secuencia: number;
   tipo_parada: "depot_start" | "delivery" | "depot_end" | string;
   vehiculo_id: number;

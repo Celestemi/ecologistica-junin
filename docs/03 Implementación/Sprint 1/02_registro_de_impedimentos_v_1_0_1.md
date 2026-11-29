@@ -1,23 +1,5 @@
 # 02. Registro de Impedimentos V_1_0_1.md
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: tratamiento de impedimentos sin cierre acreditado
-
-| Impedimento | Responsable propuesto | Acción concreta | Fecha objetivo propuesta | Evidencia para cerrar |
-|---|---|---|---|---|
-| IMP-005: normativa | PM | Registrar fuente, ámbito y vigencia; mantener placa desactivada. | 20/11/2026 para revisión documental | Fuente aplicable y decisión registrada; si falta, permanece desactivada. |
-| IMP-007: entregable 09 | PM | Presentar propuesta de matriz de trazabilidad/impacto como apoyo. | 20/11/2026 | Instrucción del evaluador antes de declararlo exigido. |
-| IMP-009: DoD | QA + DevOps | Reejecutar conjunto de aceptación, revisión y staging. | 25/11/2026 | Reportes, versión, revisión y despliegue identificados. |
-
-Las fechas de resolución históricas vacías significan que no hay cierre registrado. Esta tabla las completa con una **fecha objetivo y criterio**, sin simular una resolución ya ocurrida. IMP-004 requiere factibilidad además de reloj; IMP-008 cuenta con modelo referencial, sin aprobación o ejecución acreditadas por ese solo hecho.
-<!-- complemento-r4:fin -->
-
----
-
-
-> **Control de versiones:** sustituye a `02_registro_de_impedimentos_v_1_0_0.md` (2026-10-26). Se conservan los registros históricos IMP-001 a IMP-008; se actualiza IMP-005 y se agrega IMP-009 con evidencia de verificación.
 
 **Nombre del Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.
 
@@ -33,14 +15,23 @@ Las fechas de resolución históricas vacías significan que no hay cierre regis
 | **IMP-006** | 04/09/2026 | **Imprecisión en Datos de Numeración Catastral Periurbana en OpenStreetMap (OSM):** Imprecisión en la geocodificación de direcciones en sectores alejados de El Tambo y Chilca. **Impacto:** Coordenadas lat/long erróneas que afectaban la precisión de la matriz de distancias y del cálculo de ETA. | Alta | Hernan Osorio (Data / Backend) | 11/09/2026 | Resuelto | 09/09/2026 | Componente de mapa Leaflet y flujo `pendiente_punto` en importación (US-004) + alta manual con pin (`OrdersDay.tsx`). US-005 sigue en backlog para RF-005 completo. |
 | **IMP-007** | 05/09/2026 | **Estatus Pendiente del Documento 09 "Reglas de Negocio / Entregables":** El Documento 09 de la serie entregable del proyecto no cuenta con especificación formal por parte de los evaluadores académicos. **Impacto:** Riesgo de publicar especificaciones no homologadas que entren en conflicto con la auditoría documental. | Media | Auditor Académico / Docente | 14/09/2026 | En Proceso | - | Se mantiene el Documento 09 formalmente como 'Pendiente de definición oficial' conforme a la directriz de auditoría V_1_0_3, evitando generar contenidos especulativos sin la pauta del docente. |
 | **IMP-008** | 06/09/2026 | **Presupuesto Referencial Inherente a Lima Requiere Adecuación al Escenario Huancayo:** Las cifras iniciales de S/ 500,000 / S/ 120,000 anuales de la fase inicial requerían reformulación técnica para la escala de Huancayo. **Impacto:** Posible sesgo en el análisis de costo del ciclo de vida (LCC) del proyecto. | Media | Nikole Bastidas (PM) | 12/09/2026 | Resuelto | 11/09/2026 | Se elaboró el modelado financiero en el Documento 04 V_1_0_0 ($134,400.00 USD / S/ 499,968.00 PEN) basado en 14 semanas de desarrollo híbrido y stack 100% cloud pago por uso de código abierto. |
-| **IMP-009** | 26/10/2026 | **Brecha de Definition of Done Sprint 1 (calidad verificable):** Tras implementación de historias EN-003 y US-001…US-006, la verificación documentada en `REPORTE_VERIFICACION_DOD_SPRINT_1.md` no obtuvo suite E2E verde (PostGIS no disponible en entorno de auditoría), cobertura &lt; 80 %, SonarQube no ejecutado, sin PR/peer review ni despliegue staging verificado. **Impacto:** No se puede declarar *Done* formal según DoD global §2. | Alta | Verificación técnica / QA | 15/11/2026 | Abierto | — | Mitigación en curso: `tests/conftest.py` reforzado, CI `.github/workflows/ci.yml`, pytest-cov, vitest, `sonar-project.properties`. **Pendiente:** ejecutar pipeline y archivar evidencias. |
+| **IMP-009** | 26/10/2026 | **Brecha de Definition of Done Sprint 1 (calidad verificable):** Tras implementación de historias EN-003 y US-001…US-006, la verificación documentada en `REPORTE_VERIFICACION_DOD_SPRINT_1.md` no obtuvo suite E2E verde (PostGIS no disponible en entorno de validación), cobertura &lt; 80 %, SonarQube no ejecutado, sin PR/peer review ni despliegue staging verificado. **Impacto:** No se puede declarar *Done* formal según DoD global §2. | Alta | Verificación técnica / QA | 15/11/2026 | Abierto | — | Mitigación en curso: `tests/conftest.py` reforzado, CI `.github/workflows/ci.yml`, pytest-cov, vitest, `sonar-project.properties`. **Pendiente:** ejecutar pipeline y archivar evidencias. |
 
 ---
+
+| Impedimento | Responsable propuesto | Acción concreta | Fecha objetivo propuesta | Evidencia para cerrar |
+|---|---|---|---|---|
+| IMP-005: normativa | PM | Registrar fuente, ámbito y vigencia; mantener placa desactivada. | 20/11/2026 para revisión documental | Fuente aplicable y decisión registrada; si falta, permanece desactivada. |
+| IMP-007: entregable 09 | PM | Presentar propuesta de matriz de trazabilidad/impacto como apoyo. | 20/11/2026 | Instrucción del evaluador antes de declararlo exigido. |
+| IMP-009: DoD | QA + DevOps | Reejecutar conjunto de aceptación, revisión y staging. | 25/11/2026 | Reportes, versión, revisión y despliegue identificados. |
+
+Las fechas indicadas son objetivos propuestos; los impedimentos mantienen su estado hasta verificar el criterio de cierre. IMP-004 requiere factibilidad además de tiempo; el presupuesto de IMP-008 es referencial.
+
 
 ## Observaciones sobre la Gestión de Impedimentos
 
 1. **Monitoreo:** Los impedimentos de prioridad Alta/Crítica requieren seguimiento en daily; IMP-009 condiciona el cierre académico del Sprint 1.
-2. **Trazabilidad:** Las resoluciones deben enlazar commit, reporte de prueba o documento versionado (V_1_0_1).
+2. **Trazabilidad:** Las resoluciones deben enlazar un reporte de prueba o documento versionado (V_1_0_1).
 
 ---
 

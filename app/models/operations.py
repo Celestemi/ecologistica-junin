@@ -3,13 +3,24 @@
 from datetime import date, datetime
 
 from geoalchemy2 import Geometry
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, func
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, LargeBinary, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.config import get_settings
 from app.core.database import Base
 
 _SRID = get_settings().storage_srid
+
+
+class ComprobanteEntrega(Base):
+    __tablename__ = "comprobantes_entrega"
+
+    pedido_id: Mapped[int] = mapped_column(ForeignKey("pedidos.id"), primary_key=True)
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id"), nullable=False)
+    operation_id: Mapped[str] = mapped_column(String(80), unique=True, nullable=False)
+    media_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    contenido: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
 
 class Jornada(Base):

@@ -20,6 +20,8 @@ export type RouteStop = {
   customer: string | null;
   address: string | null;
   weightKg: number | null;
+  volumeM3?: number | null;
+  deliveryStatus?: string | null;
   eta: string | null;
   windowStart: string | null;
   windowEnd: string | null;
@@ -43,6 +45,8 @@ export function routeStops(solution: RouteOptimization | null, plate?: string | 
       customer: feature.properties.customer ?? null,
       address: feature.properties.address ?? feature.properties.title ?? null,
       weightKg: feature.properties.weight_kg ?? null,
+      volumeM3: feature.properties.volume_m3 ?? null,
+      deliveryStatus: feature.properties.delivery_status ?? null,
       eta: feature.properties.eta ?? null,
       windowStart: feature.properties.window_start ?? null,
       windowEnd: feature.properties.window_end ?? null,

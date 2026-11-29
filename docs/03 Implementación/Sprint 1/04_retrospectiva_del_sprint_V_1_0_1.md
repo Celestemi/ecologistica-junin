@@ -1,30 +1,11 @@
 # Retrospectiva del Sprint 1
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: agenda y mejoras propuestas
-
-Agenda de 30 minutos: identificar dificultades (5), seleccionar causas (10), priorizar mejoras (10) y asignar seguimiento (5). Se propone revisar fundación en la sesión consolidada del 27/11/2026; se documentarán participantes reales al realizarla.
-
-| Mejora propuesta | Responsable por rol | Fecha objetivo | Cómo observar avance |
-|---|---|---|---|
-| Mantener una matriz criterio → prueba → resultado | QA | 20/11/2026 | Cada condición del incremento tiene evidencia o estado explícito. |
-| Preparar PostGIS y datos repetibles antes de revisar | DevOps | 23/11/2026 | Arranque y limpieza reproducibles en entorno aislado. |
-| Revisar contrato CSV y edición de puntos | Backend + Frontend | 25/11/2026 | Casos válidos, inválidos, duplicados y reapertura. |
-| Registrar decisiones y responsables oportunamente | PM | 27/11/2026 | Minuta con acción, responsable, fecha y criterio de cierre. |
-
-Como hipótesis de aprendizaje, integrar entorno y datos al inicio de la iteración reduce bloqueos de revisión. La tabla es una propuesta de mejora, sin votos ni consenso atribuidos al equipo.
-<!-- complemento-r4:fin -->
-
----
-
 
 **Nombre del Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.
 
-**Versión:** V_1_0_1 (SemVerDoc — corrección de coherencia post-verificación DoD, 2026-10-26)
+**Versión:** V_1_0_1
 
-> La versión **V_1_0_0** permanece como registro histórico genérico de madurez organizacional. Esta versión incorpora aprendizajes **observables** en el repositorio y en `REPORTE_VERIFICACION_DOD_SPRINT_1.md`.
+**Fecha:** 26 de octubre de 2026
 
 ---
 
@@ -72,6 +53,18 @@ Como hipótesis de aprendizaje, integrar entorno y datos al inicio de la iteraci
 
 ---
 
+Agenda de 30 minutos: identificar dificultades (5), seleccionar causas (10), priorizar mejoras (10) y asignar seguimiento (5). Se propone revisar fundación en la sesión consolidada del 27/11/2026; se documentarán participantes reales al realizarla.
+
+| Mejora propuesta | Responsable por rol | Fecha objetivo | Cómo observar avance |
+|---|---|---|---|
+| Mantener una matriz criterio → prueba → resultado | QA | 20/11/2026 | Cada condición del incremento tiene evidencia o estado explícito. |
+| Preparar PostGIS y datos repetibles antes de revisar | DevOps | 23/11/2026 | Arranque y limpieza reproducibles en entorno aislado. |
+| Revisar contrato CSV y edición de puntos | Backend + Frontend | 25/11/2026 | Casos válidos, inválidos, duplicados y reapertura. |
+| Registrar decisiones y responsables oportunamente | PM | 27/11/2026 | Minuta con acción, responsable, fecha y criterio de cierre. |
+
+Como hipótesis de aprendizaje, integrar entorno y datos al inicio de la iteración reduce bloqueos de revisión. Las acciones están propuestas para discusión en equipo.
+
+
 ## 4. Propuestas de mejora para el siguiente Sprint
 
 *Las siguientes filas son **propuestas** para discusión en la retrospectiva de equipo; **no** constituyen compromisos aprobados ni acta firmada.*
@@ -83,18 +76,19 @@ Como hipótesis de aprendizaje, integrar entorno y datos al inicio de la iteraci
 | P-03 | Ejecutar SonarQube o CodeQL y registrar Quality Gate | QA | 22/11/2026 | Informe Sonar sin críticas/altas |
 | P-04 | Abrir PR del cierre Sprint 1 con peer review | Tech Lead | 10/11/2026 | Aprobación registrada en GitHub |
 | P-05 | Desplegar staging con TLS y validar EN-003 en runtime | DevOps | 30/11/2026 | URL staging + checklist RNF-003 |
-| P-06 | Alinear configuración JWT con especificación acordada (15 min vs 12 h) | Backend + PM | 20/11/2026 | Commit + test de expiración |
+| P-06 | Alinear configuración JWT con especificación acordada (15 min vs 12 h) | Backend + PM | 20/11/2026 | Configuración acordada + prueba de expiración |
 | P-07 | Actualizar documentación de sprint solo tras verificación DoD | PM / Scrum Master | Cada cierre | Versión documental V_1_0_x con enlace a reporte |
 
 ---
 
 ## 5. Nota sobre compromisos (V_1_0_0)
 
-La sección *Compromisos del equipo* de la retrospectiva **V_1_0_0** listaba diez acciones genéricas de organización. Se mantiene como referencia de intención formativa del curso. Para el cierre académico del Sprint 1, las acciones **prioritarias verificables** son las de la tabla §4 (propuestas).
+Las acciones prioritarias para el cierre académico se presentan en la tabla de propuestas de la sección 4; su asignación y aceptación requieren acuerdo del equipo.
 
 ---
 
 ## 6. Enlaces
+
 
 - [Informe de estado V_1_0_1](01_informe_de_estado_del_proyecto_v_1_0_1.md)
 - [Revisión del Sprint V_1_0_1](03_revision_del_sprint_v_1_0_1.md)
@@ -104,12 +98,3 @@ La sección *Compromisos del equipo* de la retrospectiva **V_1_0_0** listaba die
 ---
 
 [← Volver al README](../../../README.md)
-
-
-## Referencias históricas pendientes — aclaración del 17/11/2026
-
-Los enlaces siguientes apuntaban a archivos ausentes del repositorio. Se conservan sus destinos originales para trazabilidad, sin presentarlos como evidencia comprobada ni reconstruir documentos históricos:
-
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/REPORTE_VERIFICACION_DOD_SPRINT_1.md`
-
-[Revisión de datos y límites](../../REVISION_DATOS_Y_MEJORAS.md). El texto anterior conserva su corte histórico; esta aclaración no prueba aceptación ni ejecución de las actividades referidas.

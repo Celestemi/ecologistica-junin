@@ -61,6 +61,8 @@ export function StopDetail({ stop }: { stop: RouteStop | null }) {
       <dt className="text-stone-500">ETA</dt><dd>{stop.etaStatus === "revision_matriz" ? "En revisión" : stop.eta ? formatTime(stop.eta) : "Pendiente"}</dd>
       <dt className="text-stone-500">Ventana</dt><dd>{stop.windowStart && stop.windowEnd ? formatWindow(stop.windowStart, stop.windowEnd) : "Pendiente"}</dd>
       <dt className="text-stone-500">Carga</dt><dd>{stop.weightKg == null ? "Pendiente" : `${stop.weightKg} kg`}</dd>
+      <dt className="text-stone-500">Volumen</dt><dd>{stop.volumeM3 == null ? "Pendiente" : `${stop.volumeM3} m³`}</dd>
+      <dt className="text-stone-500">Estado</dt><dd>{field(stop.deliveryStatus ?? null)}</dd>
       <dt className="text-stone-500">CO2 tramo</dt><dd>{formatCo2(stop.co2g)}</dd>
     </dl>
   </article>;

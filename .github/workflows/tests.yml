@@ -1,0 +1,66 @@
+name: Tests
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_USER: ecologistica
+          POSTGRES_PASSWORD: ci-disposable
+          POSTGRES_DB: ecologistica_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ecologistica -d ecologistica_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+asyncpg://ecologistica:ci-disposable@127.0.0.1:5432/ecologistica_test
+      E2E_DATABASE_URL: postgresql+asyncpg://ecologistica:ci-disposable@127.0.0.1:5432/ecologistica_e2e
+      ECOLOGISTICA_TEST_DISPOSABLE: '1'
+      APP_ENVIRONMENT: demo
+      ALLOW_DEMO_ACCOUNTS: 'true'
+      AUTH_BCRYPT_ROUNDS: '4'
+      EN001_WRITE: '0'
+      OSRM_BASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.12.23'
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: uv sync --locked --extra dev
+      - run: npm ci
+      - run: uv run pytest --cov-report=xml:coverage.xml --junitxml=test-results/backend.xml
+      - run: npm run test:coverage
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tests-and-coverage
+          path: |
+            coverage.xml
+            coverage/frontend
+            playwright-report
+            test-results
+          retention-days: 14
+      - name: SonarQube y Quality Gate
+        if: vars.SONAR_ENABLED == 'true'
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MapView } from "./Map";
 import { PinMap } from "./PinMap";
@@ -12,6 +12,7 @@ const leafletState = vi.hoisted(() => ({
   clickHandler: null as null | ((event: { latlng: { lat: number; lng: number } }) => void),
   tileError: null as null | (() => void),
   markerIndex: 0,
+  zoomHandler: null as null | (() => void),
   dragHandler: null as null | ((event: { target: { getLatLng: () => { lat: number; lng: number } } }) => void),
 }));
 
@@ -30,8 +31,9 @@ vi.mock("react-leaflet", () => ({
     return <div data-testid="tiles" />;
   },
   useMap: () => map,
-  useMapEvents: (handlers: { click: (event: { latlng: { lat: number; lng: number } }) => void }) => {
-    leafletState.clickHandler = handlers.click;
+  useMapEvents: (handlers: { click?: (event: { latlng: { lat: number; lng: number } }) => void; zoomend?: () => void }) => {
+    leafletState.clickHandler = handlers.click ?? null;
+    leafletState.zoomHandler = handlers.zoomend ?? null;
     return map;
   },
 }));
@@ -94,6 +96,26 @@ describe("map components", () => {
   });
 
   afterEach(() => cleanup());
+
+  it("groups overlapping markers, preserves selection and separates them after zoom", () => {
+    let scale = 1000;
+    Object.assign(map, { latLngToContainerPoint: (position: number[]) => ({
+      x: position[1]! * scale, y: position[0]! * scale,
+      distanceTo(other: { x: number; y: number }) { return Math.hypot(this.x - other.x, this.y - other.y); },
+    }) });
+    const onSelectStop = vi.fn();
+    try {
+      render(<MapView depot={depot} orders={[order]} solution={solution} selectedPlate="ABC-123" onSelectPlate={vi.fn()} onSelectStop={onSelectStop} onMapFailure={vi.fn()} />);
+      expect(screen.getByRole("region", { name: "Puntos cercanos" })).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Parada 1: Cliente ruta" }));
+      expect(onSelectStop).toHaveBeenCalledWith("ABC-123:1:PED-1");
+      expect(screen.getByText("Cliente sin ruta")).toBeTruthy();
+      scale = 100_000;
+      act(() => leafletState.zoomHandler?.());
+      expect(screen.queryByRole("region", { name: "Puntos cercanos" })).toBeNull();
+      expect(screen.getByText("Cliente ruta")).toBeTruthy();
+    } finally { delete (map as unknown as Record<string, unknown>).latLngToContainerPoint; }
+  });
 
   it("renders pending orders, depot details and reports tile failures", async () => {
     const onMapFailure = vi.fn();

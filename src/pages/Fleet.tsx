@@ -9,6 +9,7 @@ import {
   type VehicleHistory,
 } from "../api";
 import { StaffHeader } from "../components/StaffHeader";
+import { DriverAssignments } from "../components/DriverAssignments";
 import { canCreateVehicle, canEditVehicle } from "../lib/access";
 import { fuelLabel, formatDateTime, formatKg } from "../lib/format";
 import { loadSession } from "../lib/session";
@@ -54,6 +55,7 @@ export function Fleet() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState(EMPTY_DRAFT);
   const [edit, setEdit] = useState<Record<string, string>>({});
   const [stateMotivo, setStateMotivo] = useState("");
@@ -79,7 +81,7 @@ export function Fleet() {
         if (active) {
           setError(reason instanceof Error ? reason.message : "No se pudo leer la flota.");
         }
-      });
+      }).finally(() => { if (active) setLoading(false); });
     return () => {
       active = false;
     };
@@ -100,7 +102,7 @@ export function Fleet() {
       capacidad_kg: String(current.capacidad_kg),
       capacidad_m3: String(current.capacidad_m3),
       tipo_combustible: current.tipo_combustible,
-      rendimiento_km_gal: String(current.rendimiento_km_gal),
+      rendimiento_km_gal: String(current.tipo_combustible === "gnv" ? current.rendimiento_km_m3 : current.rendimiento_km_gal),
       emision_base_co2_g_km: String(current.emision_base_co2_g_km),
       factor_penalizacion_pendiente: String(current.factor_penalizacion_pendiente),
     });
@@ -140,7 +142,8 @@ export function Fleet() {
         capacidad_kg: Number(draft.capacidad_kg),
         capacidad_m3: Number(draft.capacidad_m3),
         tipo_combustible: draft.tipo_combustible,
-        rendimiento_km_gal: Number(draft.rendimiento_km_gal),
+        rendimiento_km_gal: draft.tipo_combustible === "gnv" ? 1 : Number(draft.rendimiento_km_gal),
+        ...(draft.tipo_combustible === "gnv" ? { rendimiento_km_m3: Number(draft.rendimiento_km_gal) } : {}),
         emision_base_co2_g_km: Number(draft.emision_base_co2_g_km),
         factor_penalizacion_pendiente: Number(draft.factor_penalizacion_pendiente),
       });
@@ -199,7 +202,8 @@ export function Fleet() {
       capacidad_kg: Number(edit.capacidad_kg),
       capacidad_m3: Number(edit.capacidad_m3),
       tipo_combustible: edit.tipo_combustible,
-      rendimiento_km_gal: Number(edit.rendimiento_km_gal),
+      rendimiento_km_gal: edit.tipo_combustible === "gnv" ? current.rendimiento_km_gal : Number(edit.rendimiento_km_gal),
+      ...(edit.tipo_combustible === "gnv" ? { rendimiento_km_m3: Number(edit.rendimiento_km_gal) } : {}),
       emision_base_co2_g_km: Number(edit.emision_base_co2_g_km),
       factor_penalizacion_pendiente: Number(edit.factor_penalizacion_pendiente),
     });
@@ -273,12 +277,13 @@ export function Fleet() {
                 >
                   <option value="diesel">Diésel</option>
                   <option value="gasoline">Gasolina</option>
-                  <option value="glp">GLP / GNV</option>
+                  <option value="glp">GLP</option>
+                  <option value="gnv">GNV</option>
                   <option value="electric">Eléctrico</option>
                 </select>
               </label>
               <label className="text-sm font-semibold">
-                Rendimiento (km/gal)
+                {draft.tipo_combustible === "gnv" ? "Rendimiento (km/m³)" : "Rendimiento (km/gal)"}
                 <input
                   className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3"
                   value={draft.rendimiento_km_gal}
@@ -322,7 +327,7 @@ export function Fleet() {
               <button
                 type="submit"
                 className="min-h-11 rounded-full bg-[#14532d] px-4 text-sm font-semibold text-white disabled:opacity-50 sm:col-span-2"
-                disabled={busy}
+                disabled={busy || loading || depots.length === 0}
               >
                 Guardar en la flota
               </button>
@@ -346,6 +351,7 @@ export function Fleet() {
               </li>
             ))}
           </ul>
+          {canEdit ? <DriverAssignments vehicles={vehicles} /> : null}
         </section>
         <aside className="rounded-2xl bg-white p-4 ring-1 ring-stone-200">
           {current ? (
@@ -365,7 +371,7 @@ export function Fleet() {
                     />
                   </label>
                   <label className="block text-sm font-semibold">
-                    Rendimiento (km/gal)
+                    {edit.tipo_combustible === "gnv" ? "Rendimiento (km/m³)" : "Rendimiento (km/gal)"}
                     <input
                       className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3"
                       value={edit.rendimiento_km_gal ?? ""}

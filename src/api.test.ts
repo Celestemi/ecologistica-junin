@@ -39,6 +39,11 @@ import {
   updateOrderWindow,
   updatePlateRestrictionConfig,
   updateVehicle,
+  fetchPublicConfiguration,
+  fetchDrivers,
+  assignDriver,
+  reportBreakdown,
+  downloadRouteSheet,
 } from "./api";
 
 const fetchMock = vi.fn<typeof fetch>();
@@ -190,5 +195,30 @@ describe("API client", () => {
     await expect(downloadSustainabilityPdf()).rejects.toMatchObject({ status: 503, message: "Informe no disponible" });
     fetchMock.mockResolvedValueOnce(new Response("invalid", { status: 500 }));
     await expect(downloadSustainabilityPdf()).rejects.toMatchObject({ status: 500, message: "No se pudo descargar el informe." });
+  });
+
+  it("uses the real staff and incident contracts with explicit vehicle identifiers", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ cuentas_demo: false }));
+    await expect(fetchPublicConfiguration()).resolves.toEqual({ cuentas_demo: false });
+    fetchMock.mockResolvedValue(jsonResponse([{ id: 7, vehiculo_id: 1 }]));
+    await expect(fetchDrivers()).resolves.toEqual([{ id: 7, vehiculo_id: 1 }]);
+    fetchMock.mockResolvedValue(jsonResponse({ id: 7, vehiculo_id: 2 }));
+    await assignDriver(7, 2);
+    expect(fetchMock.mock.calls.at(-1)).toEqual(["/api/v1/conductores/7/vehiculo", expect.objectContaining({ method: "PATCH", body: '{"vehiculo_id":2}' })]);
+    fetchMock.mockResolvedValue(jsonResponse({ mensaje: "Registrada" }));
+    await reportBreakdown(2, "2026-11-28", "Avería de motor");
+    expect(fetchMock.mock.calls.at(-1)).toEqual(["/api/v1/incidentes/averia", expect.objectContaining({ method: "POST", body: JSON.stringify({ vehiculo_id: 2, fecha: "2026-11-28", motivo: "Avería de motor" }) })]);
+  });
+
+  it("downloads a vehicle route sheet and preserves a useful rejection message", async () => {
+    const click = vi.fn();
+    vi.stubGlobal("document", { createElement: vi.fn(() => ({ href: "", download: "", click })) });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:route");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
+    fetchMock.mockResolvedValueOnce(new Response(new Blob(["%PDF-"])));
+    await downloadRouteSheet("QA1-101", "2026-11-28");
+    expect(click).toHaveBeenCalledOnce(); expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:route");
+    fetchMock.mockResolvedValueOnce(jsonResponse({ detail: "Falta conductor" }, { status: 409 }));
+    await expect(downloadRouteSheet("QA1-101", "2026-11-28")).rejects.toMatchObject({ status: 409, message: "Falta conductor" });
   });
 });

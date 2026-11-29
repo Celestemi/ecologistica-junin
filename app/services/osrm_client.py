@@ -12,12 +12,20 @@ from dataclasses import dataclass
 from typing import Any
 from time import monotonic
 from urllib.error import URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 
 from app.core.config import get_settings
 
 logger = logging.getLogger("ecologistica.osrm")
+
+
+def _open_osrm(url: str, *, timeout: float):
+    parts = urlsplit(url)
+    if parts.scheme not in {"http", "https"} or not parts.hostname or parts.username or parts.password:
+        raise ValueError("OSRM requiere una URL HTTP(S) sin credenciales embebidas.")
+    # URL construida desde configuración de infraestructura y coordenadas validadas.
+    return urlopen(url, timeout=timeout)  # nosec B310
 
 
 @dataclass(frozen=True)
@@ -90,7 +98,7 @@ class OsrmLegCache:
                         timeout = min(self._timeout, remaining)
                     else:
                         timeout = self._timeout
-                    with urlopen(url, timeout=timeout) as response:
+                    with _open_osrm(url, timeout=timeout) as response:
                         payload: dict[str, Any] = json.load(response)
                     distances = payload.get("distances")
                     durations = payload.get("durations")
@@ -180,7 +188,7 @@ def fetch_driving_leg(
         f"{origin_lon},{origin_lat};{dest_lon},{dest_lat}?{params}"
     )
     try:
-        with urlopen(url, timeout=timeout_seconds) as response:
+        with _open_osrm(url, timeout=timeout_seconds) as response:
             payload: dict[str, Any] = json.load(response)
     except (URLError, TimeoutError, ValueError, OSError) as exc:
         logger.warning("OSRM no disponible para el tramo: %s", exc)

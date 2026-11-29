@@ -5,37 +5,37 @@
 
 
 - **Proyecto:** EcoLogística Junín — adaptación documentada como EcoLogística Huancayo.
-- **Fecha de Corte:** 17/11/2026, America/Lima.
-- **Versión:** 1.0.0.
+- **Fecha de Corte:** 28/11/2026, America/Lima.
+- **Versión:** 1.1.0.
 
 
 ## 1. Información de Alcance
 
-- **Logros completados:** 210 backend aprobadas; 70/70 frontend y 4/4 SW. Backend 84,37 % líneas / 63,83 % ramas / 80,22 % combinado; frontend 80,47 % líneas / 71,55 % ramas. AF-01/02/03 corregidos y probados en REST/WS; AF-24 resuelto con paginación/cursor. B-08 conserva 28 unidades y 14 integraciones. Flujo TCP HTTP/WS + PostGIS real pasó 10 pasos con datos sintéticos, sin navegador. No equivale a RF íntegro aceptado. [Resultados vigentes](../../AUDITORIA/REAUDITORIA_POST_CORRECCIONES.md).
-- **Cambios al alcance (adiciones, eliminaciones o modificaciones):** no hay rebaseline ni exenciones aprobadas. Se corrigieron defectos dentro del alcance autorizado, sin cambiar stack. La importación CSV ya existía; se rectifica su falsa ausencia en la auditoría. La adaptación geográfica sigue sustentada por acta/enfoque, no por una consigna inicial no localizada.
-- **Información de calidad (defectos o incidentes detectados):** suites actuales verdes; P0 originales de autorización/terminalidad/privacidad corregidos. Persisten condiciones parciales de factores/versiones, comprobantes, dinámica durable, alcance, infraestructura y aceptación. Dependencia opentelemetry-api parcheada 1.45.1→1.45.2; SCA actual sin avisos. [Matriz vigente](../../AUDITORIA/MATRIZ_PRUEBAS_ACTUALIZADA.md).
+- **Logros completados:** Se verificaron correcciones de autorización, integridad de entregas, privacidad y paginación del historial. La publicación de rutas y el flujo operativo cuentan con pruebas sobre datos sintéticos. La aceptación integral de RF/RNF sigue pendiente. 
+- **Cambios al alcance (adiciones, eliminaciones o modificaciones):** No se dispone de cambios de línea base ni exenciones aprobadas. Las correcciones corresponden al alcance definido en el acta y en el enfoque para Huancayo, El Tambo y Chilca.
+- **Información de calidad (defectos o incidentes detectados):** Las pruebas registradas aprobaron y se corrigió una dependencia vulnerable. Los comprobantes y la reoptimización persistente quedaron verificados. Se requiere validación externa de factores, infraestructura pública y aceptación. 
 
 ## 2. Información de Cronograma
 
 - **Actividades/Hitos planificados pero no completados:** aceptación integral, SLA representativo con proveedor, evidencia económica, radiadores y ensayo real de diez minutos. Acta: semana 14; sin calendario aprobado y fechas reales no se calcula atraso.
-- **Causa raíz de las desviaciones:** infraestructura impedía verificar B-08 en el corte anterior y hoy se superó con servidor descartable; persisten reglas/cobertura incompletas y datos de gestión ausentes. No se imputa una causa o duración económica no registrada.
+- **Causa raíz de las desviaciones:** La disponibilidad del entorno de pruebas permitió resolver el bloqueo de validación anterior. Persisten validaciones operativas y ausencia de datos de gestión; su efecto sobre el plazo no está cuantificado.
 - **Impacto en próximos hitos o en la ruta crítica:** impide declarar aceptación integral y demo en vivo verificada. Ruta crítica/días no disponibles; faltan dependencias y fechas base/reales.
-- **Acciones correctivas o preventivas planificadas:** revisar incremento corregido y evidencias; completar condiciones parciales de RF, ensayo, revisión humana y fuentes económicas. AF-01/02/03/24 ya tienen corrección probada, no se presentan como tareas futuras sin ejecutar.
+- **Acciones correctivas o preventivas planificadas:** Revisar el incremento y completar los criterios de aceptación, el ensayo operativo y las fuentes económicas.
 
 ## 3. Información de Costos
 
 - **Fondos ejecutados en este periodo:** no disponibles en los registros revisados; faltan horas/devengos/AC sustentados.
-- **Causa raíz de la variación (mano de obra, materiales o estimaciones):** no calculable sin registros reales comparables; no inferir costo de commits o tests.
+- **Causa raíz de la variación (mano de obra, materiales o estimaciones):** No calculable sin registros de costos comparables.
 - **Impacto en el presupuesto general o reserva de contingencia:** no calculable; presupuesto USD 134.400 es estimación, no BAC aprobado ni consumo de reserva. [Modelo, 15/09/2026](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md).
-- **Acciones correctivas o preventivas planificadas:** confirmar aprobación/moneda/reservas y capturar costo por trabajo/periodo con evidencia; no reconstruir horas ficticias.
+- **Acciones correctivas o preventivas planificadas:** Confirmar presupuesto, moneda y reservas; registrar costos por trabajo y periodo con sus soportes.
 
 ## 4. Proyección (Look Ahead)
 
-- **Logros/Entregables planificados para el próximo periodo:** propuestas de corrección/aceptación y conciliación económica, radiadores auténticos y ensayo de flujo continuo; periodo/capacidad por confirmar. [Plan](../../AUDITORIA/PLAN_SPRINT_4.md).
+- **Logros/Entregables planificados para el próximo periodo:** propuestas de corrección/aceptación y conciliación económica, radiadores auténticos y ensayo de flujo continuo; periodo/capacidad por confirmar. 
 - **Costos planificados para el próximo periodo:** no disponibles; faltan selección estimada, capacidad y presupuesto temporal aprobados.
 
 ## 5. Riesgos, Incidentes y Comentarios
 
-- **Nuevos riesgos identificados:** aprobar por suites verdes sin cubrir brechas, mezclar coberturas de alcances distintos y presentar EVM sin fuentes.
-- **Nuevos incidentes (Issues) surgidos:** AF-24 corregido; nuevas regresiones encontraron riesgo de sustitución de entregas activas y se agregó rechazo 409 probado. SCA detectó aviso moderado transitivo y se parcheó un único paquete. Fallo inicial de caché uv se resolvió sin elevar permisos ni cambiar protecciones.
-- **Comentarios relevantes:** pruebas técnicas y smoke/restore descartable no certifican normas, disponibilidad, ahorros mensuales, satisfacción o cierre. [Datos EVM requeridos](../../AUDITORIA/SOLICITUD_DATOS_EVM.md) y [evidencias humanas](../../AUDITORIA/SOLICITUD_EVIDENCIAS_HUMANAS.md).
+- **Nuevos riesgos identificados:** Aceptación sin validación operativa completa, comparación de métricas de distinto alcance y análisis EVM sin datos de respaldo.
+- **Nuevos incidentes (Issues) surgidos:** Se detectó riesgo de sustitución de entregas activas y se incorporó su rechazo. Se corrigieron el historial paginado y una vulnerabilidad moderada en una dependencia transitiva.
+- **Comentarios relevantes:** La disponibilidad se observó solo en sondas locales breves; faltan datos de disponibilidad operativa, ahorros mensuales, satisfacción y acta de aceptación.

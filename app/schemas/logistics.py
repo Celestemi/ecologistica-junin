@@ -66,6 +66,7 @@ class VehiculoCreate(BaseModel):
     capacidad_m3: float = Field(gt=0)
     tipo_combustible: TipoCombustible
     rendimiento_km_gal: float = Field(gt=0, description="Rendimiento en km por galón.")
+    rendimiento_km_m3: float | None = Field(default=None, gt=0, description="Rendimiento GNV en km por m³; no equivale a km/gal.")
     emision_base_co2_g_km: float = Field(
         ge=0,
         description="Factor de emisión base en gramos de CO₂ por kilómetro.",
@@ -95,6 +96,7 @@ class VehiculoUpdate(BaseModel):
     capacidad_m3: float | None = Field(default=None, gt=0)
     tipo_combustible: TipoCombustible | None = None
     rendimiento_km_gal: float | None = Field(default=None, gt=0)
+    rendimiento_km_m3: float | None = Field(default=None, gt=0)
     emision_base_co2_g_km: float | None = Field(default=None, ge=0)
     factor_penalizacion_pendiente: float | None = Field(default=None, ge=0)
     estado_operativo: EstadoOperativoVehiculo | None = None
@@ -166,6 +168,8 @@ class PedidoRead(BaseModel):
     ubicacion: GeoJSONPoint | None = None
     altitud_msnm: float | None = None
     peso_kg: float
+    volumen_m3: float | None = None
+    precision_ubicacion: str = "declarada"
     ventana_inicio: datetime
     ventana_fin: datetime
     estado: EstadoPedido
@@ -234,6 +238,8 @@ class DriverStopRead(BaseModel):
     vehiculo_id: int
     placa: str
     codigo_pedido: str | None = None
+    estado: EstadoPedido | None = None
+    volumen_m3: float | None = None
     cliente_nombre: str | None = None
     direccion_referencia: str | None = None
     peso_kg: float | None = None
@@ -263,6 +269,15 @@ class DeliveryConfirmationRequest(BaseModel):
 
     operation_id: str = Field(min_length=16, max_length=80, pattern=r'^[A-Za-z0-9_-]+$')
     delivered_at: datetime
+    comprobante_data_url: str | None = Field(default=None, max_length=2_800_000)
+
+    @field_validator('comprobante_data_url')
+    @classmethod
+    def valid_proof(cls, value: str | None) -> str | None:
+        if value is not None:
+            from app.services.delivery_proof import decode_proof
+            decode_proof(value)
+        return value
 
     @field_validator('delivered_at')
     @classmethod
@@ -415,6 +430,8 @@ def _feature_collection(details: list[RutaDetalle]) -> GeoJSONFeatureCollection:
                     "plate": detail.vehiculo.placa,
                     "order_code": pedido.codigo_pedido if pedido is not None else None,
                     "customer": pedido.cliente_nombre if pedido is not None else None,
+                    "volume_m3": pedido.volumen_m3 if pedido is not None else None,
+                    "delivery_status": pedido.estado.value if pedido is not None else None,
                     # Estos valores son parte del detalle de parada que consume la
                     # cartografía del despacho; no obligan al cliente a hacer una
                     # consulta por pedido para mostrar RF-011.
@@ -511,6 +528,7 @@ class PedidoCreateRequest(BaseModel):
     lon: float = Field(examples=[-75.21000])
     altitud_msnm: float = Field(gt=0, le=6000, examples=[3271])
     peso_kg: float = Field(gt=0, examples=[25])
+    volumen_m3: float | None = Field(default=None, gt=0)
     ventana_inicio: datetime = Field(examples=["2026-10-07T09:00:00-05:00"])
     ventana_fin: datetime = Field(examples=["2026-10-07T12:00:00-05:00"])
     fecha: date | None = None
@@ -552,6 +570,7 @@ class ExclusionPlacaMetadata(BaseModel):
 
 
 class RouteOptimizationMetadata(BaseModel):
+    advertencias: list[str] = Field(default_factory=list)
     """KPIs de la corrida, pensados para el panel del mapa."""
 
     id: int
@@ -600,6 +619,7 @@ class RouteOptimizationGeoJSON(BaseModel):
 
 
 class OperationalIndicatorsRead(BaseModel):
+    consumo_estimado_m3: float | None = None
     referencia_comparable: bool = True
     consumo_estimado_kwh: float | None = None
     costo_estimado_pen: float | None = None

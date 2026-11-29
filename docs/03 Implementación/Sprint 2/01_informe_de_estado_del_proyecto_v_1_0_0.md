@@ -1,25 +1,5 @@
 # 01. Informe de estado del proyecto — Sprint 2 V_1_0_0.md
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: datos y protocolo para verificar el motor
-
-El plan contextual usa algoritmo genético propio y dos datasets: uno de 150 pedidos/15 vehículos con asignación testigo factible y otro con exceso de peso, volumen, ventanas imposibles y jornada excedida. Se propone fijar semilla y registrar diez repeticiones por escenario, separando tiempo del solver y tiempo completo de API/proveedor.
-
-| Área antes sin información suficiente | Contenido propuesto | Condición de aceptación |
-|---|---|---|
-| Rendimiento HTTP | Medir recepción, matriz, optimización, validación y respuesta. | Solución válida y tiempo total ≤45 s bajo condiciones documentadas. |
-| Restricciones | Sobrecarga y jornada de 8,5 h deliberadas. | Rechazo de publicación sin persistencia parcial. |
-| Geocodificación | Dirección ambigua y punto fuera de zona. | Solicitar corrección; no asignar silenciosamente ubicación arbitraria. |
-| Re-optimización | Incidente con entregas ya completadas. | Conservar terminales y asignar pendientes válidos en ≤30 s en escenario definido. |
-| DoD transversal | Sonar/SCA, revisión y staging por versión. | Reportes y revisor identificados, sin inferirlos de código preparado. |
-
-Responsables propuestos: Backend/Optimización y QA; DevOps provee entorno; PM consolida resultados. Ventana 23–25/11/2026. No se crean resultados de tiempo, logs ni documentos históricos para reemplazar las fuentes no localizadas.
-<!-- complemento-r4:fin -->
-
----
-
 
 **Nombre del Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.
 
@@ -48,9 +28,9 @@ Completar la geocodificación espacial de pedidos y endurecer el motor de rutas 
 | **Alcance planificado** | US-005, US-007, US-008, US-009, EN-001 — **34 SP** |
 | **Implementación funcional en código** | **Avanzada** en las cinco historias; brechas por criterio en **VERIFICACION_FINAL_SPRINT_2.md — fuente histórica no localizada** |
 | **Definition of Done global** ([DoD §2](../../02%20Planificacion/01_transformando_a_agil_v_1_0_0.md)) | **No cumplida** |
-| **Pruebas automatizadas E2E (PostGIS)** | **No ejecutadas** en la verificación 2026-10-26 (Docker/PostGIS no disponible en host de auditoría) |
+| **Pruebas automatizadas E2E (PostGIS)** | **No ejecutadas** en la verificación 2026-10-26 (Docker/PostGIS no disponible en entorno de validación) |
 | **Cobertura ≥ 80 %** | **No alcanzada** (~50 % backend en corrida focal; frontend sin medición) |
-| **Ceremonia Scrum (Review / Retro)** | **No documentada** en este repositorio; retrospectiva Sprint 2 preparada como **borrador técnico** pendiente de validación del equipo |
+| **Ceremonia Scrum (Review / Retro)** | **No documentada** en este repositorio; retrospectiva Sprint 2 preparada para validación del equipo |
 
 **Veredicto de gestión:** el Sprint 2 se considera **entregado en implementación técnica parcial**, con **validación integral y cierre DoD pendientes**. **No** se declara el 100 % de finalización del alcance (34 SP) en sentido *Done*.
 
@@ -108,6 +88,19 @@ Comando documentado en **VERIFICACION_FINAL_SPRINT_2.md — fuente histórica no
 
 ---
 
+El plan contextual usa algoritmo genético propio y dos datasets: uno de 150 pedidos/15 vehículos con asignación testigo factible y otro con exceso de peso, volumen, ventanas imposibles y jornada excedida. Se propone fijar semilla y registrar diez repeticiones por escenario, separando tiempo del solver y tiempo completo de API/proveedor.
+
+| Área antes sin información suficiente | Contenido propuesto | Condición de aceptación |
+|---|---|---|
+| Rendimiento HTTP | Medir recepción, matriz, optimización, validación y respuesta. | Solución válida y tiempo total ≤45 s bajo condiciones documentadas. |
+| Restricciones | Sobrecarga y jornada de 8,5 h deliberadas. | Rechazo de publicación sin persistencia parcial. |
+| Geocodificación | Dirección ambigua y punto fuera de zona. | Solicitar corrección; no asignar silenciosamente ubicación arbitraria. |
+| Re-optimización | Incidente con entregas ya completadas. | Conservar terminales y asignar pendientes válidos en ≤30 s en escenario definido. |
+| DoD transversal | Sonar/SCA, revisión y staging por versión. | Reportes y revisor identificados, sin inferirlos de código preparado. |
+
+Responsables propuestos: Backend/Optimización y QA; DevOps provee entorno; PM consolida resultados. Ventana 23–25/11/2026.
+
+
 ## Problemas y acciones correctivas (resumen)
 
 | Problema | Acción correctiva propuesta |
@@ -124,7 +117,7 @@ Comando documentado en **VERIFICACION_FINAL_SPRINT_2.md — fuente histórica no
 
 ## Demostración y aprobaciones
 
-**No** se registra en el repositorio una Sprint Review con fecha, asistentes o acta firmada. **No** se declara despliegue en staging verificado. Evidencias disponibles: código, migraciones 007–008, reportes en raíz del repo y corrida pytest parcial citada arriba.
+No se dispone de acta de Sprint Review con fecha y asistentes ni de constancia de despliegue en staging. La evidencia disponible corresponde al código, las migraciones 007–008 y la ejecución parcial de pruebas citada.
 
 ---
 
@@ -139,25 +132,15 @@ Comando documentado en **VERIFICACION_FINAL_SPRINT_2.md — fuente histórica no
 
 ## Referencias cruzadas
 
+
 | Documento | Enlace |
 |-----------|--------|
 | Revisión Sprint 2 | [03_revision_del_sprint_v_1_0_0.md](03_revision_del_sprint_v_1_0_0.md) |
 | Impedimentos Sprint 2 | [02_registro_de_impedimentos_v_1_0_0.md](02_registro_de_impedimentos_v_1_0_0.md) |
-| Retrospectiva Sprint 2 (borrador) | [04_retrospectiva_del_sprint_v_1_0_0.md](04_retrospectiva_del_sprint_v_1_0_0.md) |
-| Sprint 1 (sin modificar) | [01_informe_de_estado_del_proyecto_v_1_0_1.md](../Sprint%201/01_informe_de_estado_del_proyecto_v_1_0_1.md) |
+| Retrospectiva Sprint 2 | [04_retrospectiva_del_sprint_v_1_0_0.md](04_retrospectiva_del_sprint_v_1_0_0.md) |
+| Sprint 1 | [01_informe_de_estado_del_proyecto_v_1_0_1.md](../Sprint%201/01_informe_de_estado_del_proyecto_v_1_0_1.md) |
 | DoD global | [01_transformando_a_agil_v_1_0_0.md](../../02%20Planificacion/01_transformando_a_agil_v_1_0_0.md) §2 |
 
 ---
 
 [← Volver al README](../../../README.md)
-
-
-## Referencias históricas pendientes — aclaración del 17/11/2026
-
-Los enlaces siguientes apuntaban a archivos ausentes del repositorio. Se conservan sus destinos originales para trazabilidad, sin presentarlos como evidencia comprobada ni reconstruir documentos históricos:
-
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/VERIFICACION_FINAL_SPRINT_2.md`
-- `../../../Auditorias-EcoLogistica/02_Planes_Implementacion/PLAN_IMPLEMENTACION_SPRINT_2.md`
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/REPORTE_RENDIMIENTO_EN_001.md`
-
-[Revisión de datos y límites](../../REVISION_DATOS_Y_MEJORAS.md). El texto anterior conserva su corte histórico; esta aclaración no prueba aceptación ni ejecución de las actividades referidas.

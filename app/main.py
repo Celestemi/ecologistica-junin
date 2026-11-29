@@ -16,6 +16,8 @@ from app.api.v1.desk import router as desk_router
 from app.api.v1.plate_restrictions import router as plate_restrictions_router
 from app.api.v1.routes import API_DESCRIPTION, OPENAPI_TAGS, register_exception_handlers, router
 from app.api.v1.websockets import router as ws_router
+from app.api.v1.staff import router as staff_router
+from app.api.v1.incidents import router as incidents_router
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.security_boot import validate_security_settings
@@ -53,7 +55,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins(),
     allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
 )
 register_exception_handlers(app)
 app.include_router(router)
@@ -61,6 +63,8 @@ app.include_router(auth_router)
 app.include_router(desk_router)
 app.include_router(plate_restrictions_router)
 app.include_router(ws_router)
+app.include_router(staff_router)
+app.include_router(incidents_router)
 
 
 def custom_openapi() -> dict:
@@ -70,11 +74,11 @@ def custom_openapi() -> dict:
     schema = get_openapi(
         title=app.title,
         version=app.version,
-        summary=app.summary,
         description=app.description,
         routes=app.routes,
         tags=OPENAPI_TAGS,
     )
+    schema["info"]["summary"] = app.summary
     schema["info"]["x-huancayo"] = {
         "centro": [settings.huancayo_base_lon, settings.huancayo_base_lat],
         "quinual_kg_co2_por_ano": settings.quinual_kg_co2_per_year,
@@ -90,6 +94,11 @@ app.openapi = custom_openapi
 async def health() -> dict[str, str]:
     """Comprueba que el proceso está en pie, sin tocar la base de datos."""
     return {"status": "ok", "service": settings.app_name}
+
+
+@app.get("/api/v1/sistema/configuracion", tags=["sistema"])
+async def public_configuration() -> dict[str, bool]:
+    return {"cuentas_demo": settings.app_environment == "demo" and bool(settings.allow_demo_accounts)}
 
 
 @app.get("/health/db", tags=["sistema"])

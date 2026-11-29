@@ -75,9 +75,9 @@ async def _reset_seed() -> None:
     async with engine.begin() as connection:
         await connection.execute(
             text(
-                "TRUNCATE TABLE bitacora, historial_restriccion_placa, restriccion_placa_reglas, "
+                "TRUNCATE TABLE comprobantes_entrega, bitacora, historial_restriccion_placa, restriccion_placa_reglas, "
                 "restriccion_placa_config, asignaciones_conductor, historial_vehiculo, rutas_detalle, "
-                "soluciones_ruta, pedidos, vehiculos, jornadas, depositos, area_operacion "
+                "soluciones_ruta, pedidos, vehiculos, jornadas, depositos, area_operacion, usuarios "
                 "RESTART IDENTITY CASCADE"
             )
         )

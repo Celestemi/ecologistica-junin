@@ -39,6 +39,13 @@ function offlineShell(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), offlineShell()],
+  preview: {
+    proxy: {
+      "/api": process.env.API_PROXY_TARGET ?? "http://127.0.0.1:18000",
+      "/health": process.env.API_PROXY_TARGET ?? "http://127.0.0.1:18000",
+      "/ws": { target: (process.env.API_PROXY_TARGET ?? "http://127.0.0.1:18000").replace(/^http/, "ws"), ws: true },
+    },
+  },
   server: {
     port: 5173,
     proxy: {

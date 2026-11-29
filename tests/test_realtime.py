@@ -30,9 +30,12 @@ class FakeSocket:
         self.fail = fail
         self.accepted = False
         self.sent: list[dict] = []
+        self.scope = {"subprotocols": []}
+        self.subprotocol = None
 
-    async def accept(self) -> None:
+    async def accept(self, *, subprotocol=None) -> None:
         self.accepted = True
+        self.subprotocol = subprotocol
 
     async def send_json(self, payload: dict) -> None:
         if self.fail:

@@ -1,24 +1,5 @@
 # 02. Registro de Impedimentos — Sprint 2 V_1_0_0.md
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: responsables, fechas objetivo y salida
-
-| Referencia | Responsable propuesto | Acción | Fecha objetivo propuesta | Salida requerida |
-|---|---|---|---|---|
-| IMP-004 | Backend + QA | Benchmark con testigo y casos imposibles. | 25/11/2026 | Tiempo, factibilidad y fuente de matriz registrados. |
-| IMP-010 | DevOps | Preparar PostGIS aislado y repetir integración. | 23/11/2026 | Reporte de ejecución, versión y limpieza. |
-| IMP-011 | QA + Backend | Revisar fixtures y resultado esperado de ambos casos. | 24/11/2026 | Casos consistentes y resultado reproducible. |
-| IMP-012 | QA | Medir cobertura con misma configuración por capa. | 25/11/2026 | Denominadores y gate explícitos; resolver brechas sin excluir código para mejorar cifra. |
-| IMP-013 | DevOps + QA | Ejecutar análisis estático/SCA y revisión. | 25/11/2026 | Exportación fechada; hallazgos y decisión de tratamiento. |
-| IMP-005/006 | PM + Backend | Mantener restricción normativa condicionada y validar coordenadas. | 20/11/2026 para preparar datos | Fuente registrada o parámetro desactivado; ubicación confirmada. |
-
-Las fechas históricas vacías no se rellenan como resoluciones. Las columnas nuevas proporcionan planificación concreta; el cierre se registra después de comprobar la salida de cada impedimento.
-<!-- complemento-r4:fin -->
-
----
-
 
 **Nombre del Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.
 
@@ -41,23 +22,25 @@ Las fechas históricas vacías no se rellenan como resoluciones. Las columnas nu
 
 ---
 
+| Referencia | Responsable propuesto | Acción | Fecha objetivo propuesta | Salida requerida |
+|---|---|---|---|---|
+| IMP-004 | Backend + QA | Benchmark con testigo y casos imposibles. | 25/11/2026 | Tiempo, factibilidad y fuente de matriz registrados. |
+| IMP-010 | DevOps | Preparar PostGIS aislado y repetir integración. | 23/11/2026 | Reporte de ejecución, versión y limpieza. |
+| IMP-011 | QA + Backend | Revisar fixtures y resultado esperado de ambos casos. | 24/11/2026 | Casos consistentes y resultado reproducible. |
+| IMP-012 | QA | Medir cobertura con misma configuración por capa. | 25/11/2026 | Denominadores y gate explícitos; resolver brechas sin excluir código para mejorar cifra. |
+| IMP-013 | DevOps + QA | Ejecutar análisis estático/SCA y revisión. | 25/11/2026 | Exportación fechada; hallazgos y decisión de tratamiento. |
+| IMP-005/006 | PM + Backend | Mantener restricción normativa condicionada y validar coordenadas. | 20/11/2026 para preparar datos | Fuente registrada o parámetro desactivado; ubicación confirmada. |
+
+Las fechas objetivo son propuestas de planificación. El cierre requiere comprobar la salida de cada impedimento.
+
+
 ## Observaciones sobre la Gestión de Impedimentos (Sprint 2)
 
 1. **IMP-010** bloquea la acreditación de criterios que exigen API + PostGIS (US-005 Esc. 1–2, US-007 409 E2E, US-009 recálculo).
 2. **IMP-004** debe leerse junto con **EN-001**: cumplir el reloj no sustituye “solución válida” ni publicación sin pasar US-008.
-3. Las resoluciones deben enlazar log de CI, commit o reporte versionado (directriz [00. Directrices y Auditoria V_1_0_3.md](../../01%20Inicio/00.%20Directrices%20y%20Auditoria%20V_1_0_3.md)).
+3. Las resoluciones deben enlazar resultado de CI o reporte versionado.
 
 ---
 
+
 [← Volver al README](../../../README.md) · [Informe Sprint 2](01_informe_de_estado_del_proyecto_v_1_0_0.md)
-
-
-## Referencias históricas pendientes — aclaración del 17/11/2026
-
-Los enlaces siguientes apuntaban a archivos ausentes del repositorio. Se conservan sus destinos originales para trazabilidad, sin presentarlos como evidencia comprobada ni reconstruir documentos históricos:
-
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/REPORTE_VERIFICACION_DOD_SPRINT_1.md`
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/VERIFICACION_FINAL_SPRINT_2.md`
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/REPORTE_RENDIMIENTO_EN_001.md`
-
-[Revisión de datos y límites](../../REVISION_DATOS_Y_MEJORAS.md). El texto anterior conserva su corte histórico; esta aclaración no prueba aceptación ni ejecución de las actividades referidas.

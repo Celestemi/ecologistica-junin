@@ -71,7 +71,7 @@ describe("dispatch application", () => {
     expect(screen.getByText("pedidos:1")).toBeTruthy();
     expect(screen.getByText("optimiza:true")).toBeTruthy();
     expect(FakeWebSocket.instances[0]?.url).not.toContain('token');
-    expect(FakeWebSocket.instances[0]?.protocols).toEqual(['bearer.token seguro']);
+    expect(FakeWebSocket.instances[0]?.protocols).toEqual(['eco.v1', 'bearer.token seguro']);
 
     fireEvent.click(screen.getByRole("button", { name: "fallar mapa" }));
     expect(screen.getByText("tabla de ruta")).toBeTruthy();

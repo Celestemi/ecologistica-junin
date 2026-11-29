@@ -6,6 +6,7 @@ import { MapView } from "./components/Map";
 import { RouteTable, StopDetail } from "./components/RouteTable";
 import { Sidebar } from "./components/Sidebar";
 import { StaffHeader } from "./components/StaffHeader";
+import { BreakdownForm } from "./components/BreakdownForm";
 import { canManageOrders, canOptimize, watchNote } from "./lib/access";
 import { loadSession } from "./lib/session";
 import type { Depot, Order, RouteOptimization, Vehicle } from "./types";
@@ -81,7 +82,7 @@ export function App() {
     }
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const socket = new WebSocket(
-      `${protocol}//${window.location.host}/ws/tracking/despacho`, [`bearer.${token}`],
+      `${protocol}//${window.location.host}/ws/tracking/despacho`, ["eco.v1", `bearer.${token}`],
     );
     socket.onmessage = (event) => {
       try {
@@ -144,7 +145,7 @@ export function App() {
   const pendingOrders = ordersOutsideRoute(orders, solution);
   const locatedCount = pendingOrders.filter((order) => order.ubicacion).length;
   const selectedStop = stops.find((stop) => stop.key === selectedStopKey) ?? null;
-  const plates = [...new Set([...vehicles.map((vehicle) => vehicle.placa), ...routeStops(solution).map((stop) => stop.plate)])].filter((plate) => plate !== "Sin vehículo").sort();
+  const plates = [...new Set([...vehicles.map((vehicle) => vehicle.placa), ...routeStops(solution).map((stop) => stop.plate)])].filter((plate) => plate !== "Sin vehículo").sort((left, right) => left.localeCompare(right));
   function selectPlate(plate: string) {
     setSelectedPlate((current) => current === plate ? null : plate);
     setSelectedStopKey(null);
@@ -158,6 +159,7 @@ export function App() {
     <div className="flex h-full min-h-screen flex-col bg-[#f3efe6] text-stone-900">
       <StaffHeader title="EcoLogística Huancayo" />
       <Dashboard metadata={solution?.metadata ?? null} />
+      {optimize && solution ? <BreakdownForm vehicles={vehicles} day={fecha} onSaved={() => void refreshPanel()} /> : null}
       <section className="border-b border-stone-200 bg-white px-4 py-4" aria-label="Puntos de entrega pendientes">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

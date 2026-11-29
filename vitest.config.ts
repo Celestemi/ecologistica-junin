@@ -1,9 +1,9 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  cacheDir: "AUDITORIA/CORRECCIONES_EVIDENCIAS/runtime/vite",
+  cacheDir: ".runtime/vite",
   test: {
-    outputFile: { json: "AUDITORIA/CORRECCIONES_EVIDENCIAS/frontend-results.json" },
+    outputFile: { json: ".runtime/frontend-results.json" },
     environment: "node",
     include: ["src/**/*.test.{ts,tsx}"],
     coverage: {

@@ -121,6 +121,7 @@ class Vehiculo(Base):
         nullable=False,
     )
     rendimiento_km_gal: Mapped[float] = mapped_column(Float, nullable=False)
+    rendimiento_km_m3: Mapped[float | None] = mapped_column(Float, nullable=True)
     # Gramos de CO2 por kilómetro en llano, referidos a ~3 250 m s.n.m.
     emision_base_co2_g_km: Mapped[float] = mapped_column(Float, nullable=False)
     # Incremento relativo de emisión por cada 1% de pendiente positiva.
@@ -187,6 +188,7 @@ class Pedido(Base):
         server_default=text("'geocodificado'"),
         nullable=False,
     )
+    precision_ubicacion: Mapped[str] = mapped_column(String(24), default="declarada", server_default=text("'declarada'"), nullable=False)
     peso_kg: Mapped[float] = mapped_column(Float, nullable=False)
     ventana_inicio: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     ventana_fin: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

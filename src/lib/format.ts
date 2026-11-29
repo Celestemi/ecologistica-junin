@@ -78,6 +78,7 @@ const FUEL_LABELS: Record<string, string> = {
   electric: "Eléctrico",
   gasoline: "Gasolina",
   glp: "GLP",
+  gnv: "GNV (m³)",
 };
 
 export function fuelLabel(fuel: string): string {

@@ -19,6 +19,20 @@ body {
   outline-offset: 2px;
 }
 
+button, input:not([type="checkbox"]):not([type="file"]), select, summary {
+  min-height: 48px;
+}
+
+button, select, input[type="checkbox"] {
+  min-width: 48px;
+}
+
+.leaflet-control-zoom a {
+  min-width: 48px;
+  min-height: 48px;
+  line-height: 48px;
+}
+
 .leaflet-control-zoom a {
   border-radius: 8px;
 }
@@ -39,6 +53,11 @@ body {
 
 .leaflet-popup-content {
   margin: 10px 12px;
+}
+
+.leaflet-control-attribution a {
+  color: #14532d;
+  text-decoration: underline;
 }
 
 @media (max-width: 320px) {

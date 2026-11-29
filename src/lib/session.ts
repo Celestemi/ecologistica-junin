@@ -62,7 +62,7 @@ export function saveSession(token: string, usuario: SessionUser): void {
   localStorage.removeItem(KEY);
 }
 
-export function clearSession(): void {
+export function clearSession(preserveOfflineData = false): void {
   const token = readStored()?.token;
   if (token && typeof fetch === 'function') {
     // La revocación durable no guarda el JWT; el servidor conserva solo su jti.
@@ -72,7 +72,7 @@ export function clearSession(): void {
   sessionStorage.removeItem(KEY);
   localStorage.removeItem(KEY);
   // La cola IndexedDB nunca contiene el token; se elimina también al salir.
-  void import("./offline").then(({ clearOfflineData }) => clearOfflineData()).catch(() => undefined);
+  if (!preserveOfflineData) void import("./offline").then(({ clearOfflineData }) => clearOfflineData()).catch(() => undefined);
 }
 
 function readExpiry(token: string): number {

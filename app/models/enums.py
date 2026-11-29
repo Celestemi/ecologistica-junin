@@ -10,6 +10,7 @@ class TipoCombustible(str, Enum):
     ELECTRIC = "electric"
     GASOLINE = "gasoline"
     GLP = "glp"
+    GNV = "gnv"
 
 
 class EstadoUbicacion(str, Enum):

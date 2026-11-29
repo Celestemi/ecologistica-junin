@@ -477,6 +477,7 @@ export function OrdersDay() {
                     ) : null}
                   </p>
                   <p className="text-sm text-stone-700">{order.cliente_nombre}</p>
+                  <p className="text-xs text-stone-600">Ubicación {order.precision_ubicacion ?? "declarada"}</p>
                   <p className="text-sm text-stone-500">
                     {formatKg(order.peso_kg)} · {formatTime(order.ventana_inicio)}–{formatTime(order.ventana_fin)}
                   </p>

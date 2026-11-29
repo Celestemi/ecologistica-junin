@@ -1,25 +1,5 @@
 # 01. Transformando a Ágil V_1_0_0.md
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: capacidad, aceptación y seguimiento
-
-Se propone mantener las historias y estimaciones históricas, y preparar una iteración de validación con ocho tareas R4-01…R4-08 por 20 puntos. Sus puntos son estimaciones nuevas del ejercicio y no corrigen retrospectivamente los SP aceptados de Sprint 1/2.
-
-| Regla propuesta de trabajo | Aplicación |
-|---|---|
-| Capacidad | Ocho tareas: trazabilidad, dataset, restricciones, UI, accesibilidad, seguridad, respaldo y demostración. |
-| Límite de trabajo en curso | Máximo dos tareas en desarrollo y dos en revisión/QA; terminar revisión antes de iniciar una tercera. |
-| Ready | Criterio, datos y revisor definidos; dependencia identificada. |
-| Done | Resultado reproducible, revisión y evidencia vinculados, sin defectos bloqueantes; mantener DoD global. |
-| Reestimación | Registrar motivo y fecha; no convertir automáticamente puntos a horas o USD. |
-| Revisión | Registrar aceptado/rechazado por criterio, versión y responsable. |
-
-Las cinco jornadas D1…D5 de los radiadores son un ejercicio, sin fechas históricas atribuidas. La ventana futura propuesta de validación es 18–30/11/2026 y depende de la disponibilidad del equipo y evaluador.
-<!-- complemento-r4:fin -->
-
----
 
 **Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
 **Ámbito:** Huancayo, El Tambo y Chilca (Provincia de Huancayo, Junín)  
@@ -48,11 +28,25 @@ Para que cualquier Historia de Usuario (US) o Enabler (EN) sea considerado final
 
 1. **Pruebas Unitarias**: Cobertura de pruebas unitarias automáticas $\ge 80\%$ en el código backend (FastAPI / OR-Tools) y frontend (React / PWA).
 2. **Análisis Estático de Código**: Ejecución de análisis estático (SonarQube / CodeQL) con **0 vulnerabilidades críticas o altas** y 0 deuda técnica bloqueante.
-3. **Revisión de Código (Peer Review)**: Pull Request (PR) revisado y aprobado por al menos un par técnico antes de la integración a la rama principal (`main`/`develop`).
+3. **Revisión de Código (Peer Review)**: Pull Request (PR) revisado y aprobado por al menos un par técnico antes de la integración al producto.
 4. **Integración y Despliegue Continuo (CI/CD)**: Despliegue automatizado exitoso ejecutable mediante pipeline en el ambiente de **Staging / Pruebas**.
 5. **Documentación Técnica**: Documentación de API actualizada automáticamente en OpenAPI / Swagger (`/docs` en FastAPI) y código debidamente comentado mediante docstrings.
 
 ---
+
+Se propone mantener las historias y estimaciones históricas, y preparar una iteración de validación con ocho tareas R4-01…R4-08 por 20 puntos. Sus puntos son estimaciones nuevas del ejercicio y no corrigen retrospectivamente los SP aceptados de Sprint 1/2.
+
+| Regla propuesta de trabajo | Aplicación |
+|---|---|
+| Capacidad | Ocho tareas: trazabilidad, dataset, restricciones, UI, accesibilidad, seguridad, respaldo y demostración. |
+| Límite de trabajo en curso | Máximo dos tareas en desarrollo y dos en revisión/QA; terminar revisión antes de iniciar una tercera. |
+| Ready | Criterio, datos y revisor definidos; dependencia identificada. |
+| Done | Resultado reproducible, revisión y evidencia vinculados, sin defectos bloqueantes; mantener DoD global. |
+| Reestimación | Registrar motivo y fecha; no convertir automáticamente puntos a horas o USD. |
+| Revisión | Registrar aceptado/rechazado por criterio, versión y responsable. |
+
+Las cinco jornadas D1…D5 de los radiadores son un ejercicio, sin fechas históricas atribuidas. La ventana futura propuesta de validación es 18–30/11/2026 y depende de la disponibilidad del equipo y evaluador.
+
 
 ## 3. Catálogo de Épicas, Historias de Usuario (US) y Enablers
 
@@ -563,3 +557,5 @@ Para que cualquier Historia de Usuario (US) o Enabler (EN) sea considerado final
     * **Dado** el tema visual de la aplicación móvil,
     * **Cuando** se ejecuta la auditoría de accesibilidad en Lighthouse / WCAG,
     * **Entonces** la relación de contraste de color entre texto y fondo debe ser $\ge 4.5:1$ para garantizar legibilidad a luz de día.
+
+[← Volver al README principal](../../README.md)

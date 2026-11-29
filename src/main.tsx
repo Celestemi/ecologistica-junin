@@ -1,6 +1,5 @@
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import "leaflet/dist/leaflet.css";
 import { homeFor, screenAllowed } from "./lib/access";
 import { loadSession } from "./lib/session";
 import "./index.css";

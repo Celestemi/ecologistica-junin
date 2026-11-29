@@ -11,6 +11,7 @@ import {
   markDeliveryCompleted,
   pendingDeliveries,
   replacePendingDeliveries,
+  settleDelivery,
   type PendingDelivery,
 } from "./offline";
 import type { ActiveRoute } from "../types";
@@ -57,6 +58,18 @@ describe("offline IndexedDB repository", () => {
     await markDeliveryCompleted(7, "PED-001");
     await markDeliveryCompleted(7, "PED-002");
     await expect(completedDeliveryCodes(7)).resolves.toEqual(["PED-001", "PED-002"]);
+  });
+
+  it("preserves concurrent deliveries while acknowledging an older operation", async () => {
+    await enqueueDelivery(delivery);
+    await Promise.all([
+      enqueueDelivery({ ...delivery, id: "operation-2", orderCode: "PED-002" }),
+      settleDelivery(7, delivery.id),
+      enqueueDelivery({ ...delivery, id: "operation-3", orderCode: "PED-003" }),
+    ]);
+    expect((await pendingDeliveries(7)).map((item) => item.orderCode).sort()).toEqual(["PED-002", "PED-003"]);
+    await settleDelivery(7, "operation-2", "Sin red");
+    expect((await pendingDeliveries(7)).find((item) => item.id === "operation-2")).toMatchObject({ attempts: 1, lastError: "Sin red" });
   });
 
   it("clears every cached record", async () => {

@@ -76,6 +76,7 @@ export function Sidebar({
             ))}
           </ul>
         ) : null}
+        {solution?.metadata.advertencias?.map((warning) => <p key={warning} role="status" className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{warning}</p>)}
         {solution && !solution.metadata.feasible ? (
           <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
             La solución incumple alguna ventana o la capacidad.
@@ -95,7 +96,7 @@ export function Sidebar({
           <p className="mt-2 text-[11px] leading-snug text-stone-500">{solution.metadata.nota_distancia}</p>
         ) : null}
       </div>
-      <div className="flex-1 overflow-y-auto px-4 py-4">
+      <div className="flex-1 overflow-y-auto px-4 py-4" tabIndex={0} role="region" aria-label="Detalle de las rutas">
         {groups.length === 0 ? (
           <p className="text-sm text-stone-500">El itinerario aparece aquí después de optimizar.</p>
         ) : (
@@ -180,7 +181,7 @@ function groupItinerary(solution: RouteOptimization | null, vehicles: Vehicle[])
     list.push(stop);
     byPlate.set(plate, list);
   }
-  const plates = [...byPlate.keys()].sort();
+  const plates = [...byPlate.keys()].sort((left, right) => left.localeCompare(right));
   return plates.map((plate, index) => {
     const vehicle = vehicles.find((item) => item.placa === plate);
     return {

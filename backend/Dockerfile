@@ -6,16 +6,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-RUN if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
-      sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources; \
-    fi \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends \
-        gdal-bin \
-        libgeos-dev \
-        libproj-dev \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY backend/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
@@ -23,8 +13,12 @@ COPY pyproject.toml README.md ./
 COPY app ./app
 COPY backend/entrypoint.py /app/entrypoint.py
 COPY backend/entrypoint.sh /app/entrypoint.sh
+COPY scripts/create_admin.py /app/scripts/create_admin.py
 
 RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+
+RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin ecologistica
+USER ecologistica
 
 EXPOSE 8000
 

@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   fetchOperationalIndicators: vi.fn(),
   fetchAuditLog: vi.fn(),
   login: vi.fn(),
+  fetchPublicConfiguration: vi.fn().mockResolvedValue({ cuentas_demo: true }),
 }));
 
 vi.mock("../lib/session", async (importOriginal) => ({
@@ -29,6 +30,7 @@ vi.mock("../api", async (importOriginal) => ({
   fetchOperationalIndicators: mocks.fetchOperationalIndicators,
   fetchAuditLog: mocks.fetchAuditLog,
   login: mocks.login,
+  fetchPublicConfiguration: mocks.fetchPublicConfiguration,
 }));
 
 import { ApiError } from "../api";
@@ -190,7 +192,7 @@ describe("dashboard, login and audit behavior", () => {
   it("fills a demo login and displays a backend authentication error", async () => {
     mocks.login.mockRejectedValue(new ApiError("Credenciales inválidas", 401));
     render(<Login />);
-    await userEvent.click(screen.getByRole("button", { name: /Luis Huamán/ }));
+    await userEvent.click(await screen.findByRole("button", { name: /Luis Huamán/ }));
     expect((screen.getByLabelText("Correo") as HTMLInputElement).value).toBe("operador@distrirapido.pe");
     await userEvent.click(screen.getByRole("button", { name: "Ingresar" }));
     expect(await screen.findByText("Credenciales inválidas")).toBeTruthy();

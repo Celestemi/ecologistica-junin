@@ -161,10 +161,52 @@ MIGRATIONS: tuple[tuple[str, str], ...] = (
         REFERENCES vehiculos(id);
         """,
     ),
+    (
+        "010_geometria_e_indices_operativos",
+        """
+        ALTER TABLE rutas_detalle
+        ADD COLUMN IF NOT EXISTS geometria_tramo geometry(LINESTRING, 4326);
+        CREATE INDEX IF NOT EXISTS ix_pedidos_ventana_inicio ON pedidos (ventana_inicio, id);
+        CREATE INDEX IF NOT EXISTS ix_soluciones_fecha_estado ON soluciones_ruta (fecha_operacion, estado, id);
+        CREATE INDEX IF NOT EXISTS ix_bitacora_accion_id ON bitacora (accion, id);
+        """,
+    ),
+    (
+        "011_comprobantes_entrega",
+        """
+        CREATE TABLE IF NOT EXISTS comprobantes_entrega (
+            pedido_id INTEGER PRIMARY KEY REFERENCES pedidos(id),
+            usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+            operation_id VARCHAR(80) NOT NULL UNIQUE,
+            media_type VARCHAR(32) NOT NULL,
+            contenido BYTEA NOT NULL CHECK (octet_length(contenido) <= 2097152),
+            creado_en TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+        """,
+    ),
+    (
+        "012_rendimiento_gnv",
+        """
+        ALTER TABLE vehiculos ADD COLUMN IF NOT EXISTS rendimiento_km_m3 DOUBLE PRECISION;
+        DO $$ BEGIN
+            ALTER TABLE vehiculos ADD CONSTRAINT ck_vehiculos_rendimiento_gnv
+            CHECK (rendimiento_km_m3 IS NULL OR rendimiento_km_m3 > 0);
+        EXCEPTION WHEN duplicate_object THEN NULL;
+        END $$;
+        """,
+    ),
+    (
+        "013_precision_ubicacion",
+        """
+        ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS precision_ubicacion VARCHAR(24) NOT NULL DEFAULT 'declarada';
+        """,
+    ),
 )
 
 
 async def apply_migrations(connection: AsyncConnection) -> None:
+    # Dos réplicas no deben aplicar simultáneamente una migración pendiente.
+    await connection.execute(text("SELECT pg_advisory_xact_lock(180324, 2)"))
     await connection.execute(
         text(
             "CREATE TABLE IF NOT EXISTS schema_migrations ("

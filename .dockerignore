@@ -8,4 +8,14 @@ dist
 __pycache__
 *.pyc
 .env
+.env.*
+!.env.example
+.runtime
+AUDITORIA
+coverage
+coverage.xml
+test-results
+playwright-report
+.lighthouseci
+.scannerwork
 *.log

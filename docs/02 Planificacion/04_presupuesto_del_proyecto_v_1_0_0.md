@@ -1,29 +1,5 @@
 # 04. Presupuesto del Proyecto V_1_0_0.md
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: presupuesto temporal y operación del caso
-
-Se adopta **solo para el ejercicio** BAC = USD 134 400 con contingencia incluida y distribuida entre los cinco paquetes del complemento. Personal: USD 105 000/3 000 h = USD 35/h de promedio ponderado; no es una tarifa de todos los integrantes ni un registro de horas ejecutadas.
-
-| Corte del ejercicio | Presupuesto acumulado PV USD | Incremento desde corte anterior USD |
-|---|---:|---:|
-| Semana 3: 14/09/2026 | 13 440 | 13 440 |
-| Semana 7: 12/10/2026 | 53 760 | 40 320 |
-| Semana 11: 09/11/2026 | 100 000 | 46 240 |
-| Semana 12: 16/11/2026 | 112 000 | 12 000 |
-| Fin semana 14: 30/11/2026 | 134 400 | 22 400 |
-
-La operación anual referencial de S/120 000 se reparte en infraestructura 36 000, mantenimiento 60 000, calidad/respaldos 12 000 y capacitación/continuidad 12 000. El LCC nominal a tres años es S/859 968. Se propone tolerancia de control de ±5 % sobre el BAC y alerta CPI o SPI menor que 0,95; son umbrales internos del ejercicio, sin aprobación institucional atribuida.
-
-Las referencias bibliográficas numéricas no recuperadas no se sustituyen por cotizaciones inventadas. Los montos cloud, dominios y herramientas se tratan como asignaciones de planificación; los precios reales requieren proveedor, configuración, moneda, fecha e impuestos identificados.
-<!-- complemento-r4:fin -->
-
----
-
-
-> **Clasificación de cifras — 17/11/2026:** modelo presupuestario referencial, no costos ejecutados ni cotizaciones verificadas en este corte. Los importes de proveedores y el tipo de cambio 3,72 no acreditan precios vigentes; referencias numéricas [31, 36, 44] sin bibliografía recuperada no se usan como soporte verificado. OR-Tools, Celery, Redis y OSRM local son alternativas previstas, no componentes activos acreditados por este presupuesto. [Revisión de datos](../REVISION_DATOS_Y_MEJORAS.md).
 
 **Proyecto:** EcoLogística Huancayo — Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
 **Ámbito Geográfico:** Huancayo, El Tambo y Chilca — Provincia de Huancayo, Junín  
@@ -36,6 +12,8 @@ Las referencias bibliográficas numéricas no recuperadas no se sustituyen por c
 ## 1. Introducción y Modelo Financiero
 El presente documento establece el **Modelado Financiero Integral** para la fase de desarrollo e implementación del Producto Final Académico (PFA) **EcoLogística Huancayo**. La estructura presupuestaria consolida los costos directos de desarrollo (**CAPEX**), los gastos recurrentes de licenciamiento y herramientas, los costos operacionales de infraestructura en la nube (**OPEX**) y la reserva de contingencia derivada de la Matriz de Evaluación de Riesgos (*CMMI/PMBOK*).
 
+El modelo es referencial: los importes de proveedores y el tipo de cambio no constituyen cotizaciones vigentes ni costos ejecutados. OR-Tools, Celery, Redis y OSRM local corresponden a alternativas previstas. Revisión de datos — fuente no disponible.
+
 El presupuesto se alinea con la meta referencial histórica de **S/ 500,000.00 PEN** definida en la Declaración de la Visión y el Acta de Constitución [31, 36, 44], expresándose en dólares estadounidenses (USD) bajo un tipo de cambio referencial de **1 USD = 3.72 PEN**.
 
 ---
@@ -45,7 +23,7 @@ El presupuesto se alinea con la meta referencial histórica de **S/ 500,000.00 P
 ### 2.1 Costo de Recursos Humanos (CAPEX)
 Corresponde a la inversión en capital humano calificado durante el ciclo de vida de desarrollo de **14 semanas** (3.5 meses), considerando la asignación horaria necesaria para cubrir las 4 iteraciones del proyecto y la entrega del MVP funcional (alcance ≥ 70% de Requisitos Funcionales).
 
-*Fórmula de Cálculo:* $	ext{Costo Total} = 	ext{Horas Asignadas} 	imes 	ext{Tarifa Hora (USD)}$
+*Fórmula de Cálculo:* $\text{Costo Total} = \text{Horas Asignadas} \times \text{Tarifa Hora (USD)}$
 
 | Rol Profesional | Perfil / Responsabilidades Clave | Horas Asignadas | Tarifa Hora (USD) | Costo Subtotal (USD) |
 | :--- | :--- | :---: | :---: | ---: |
@@ -100,7 +78,7 @@ Esta reserva cubre eventos de riesgo identificados como:
 * Pruebas adicionales de usabilidad y conectividad offline para la PWA de conductores (RIE-002).
 * Auditorías de ciberseguridad adicionales para garantizar cumplimiento de la Ley N° 29733 (RIE-003).
 
-$$	ext{Reserva de Contingencia} = 	ext{SUBTOTAL DE PROYECTO} 	imes 12\% = \$ 120,000.00 	imes 0.12 = \$ 14,400.00 	ext{ USD}$$
+$\text{Reserva de Contingencia} = \text{SUBTOTAL DE PROYECTO} \times 12\% = \$ 120,000.00 \times 0.12 = \$ 14,400.00 \text{ USD}$
 
 ---
 
@@ -118,3 +96,19 @@ La siguiente tabla resume el consolidado presupuestario del proyecto **EcoLogís
 | **PRESUPUESTO TOTAL ESTIMADO** | **$ 134,400.00** | **112.0% del subtotal** |
 
 *Nota de conversión del modelo:* **USD 134 400 × 3,72 = S/499 968**, diferencia aritmética de S/32 respecto de S/500 000. La proximidad no valida el presupuesto ni demuestra ahorro. El tipo de cambio es un supuesto histórico; no se verificó como cotización actual ni se acredita aprobación o ejecución del gasto.
+
+Se adopta **solo para el ejercicio** BAC = USD 134 400 con contingencia incluida y distribuida entre los cinco paquetes del complemento. Personal: USD 105 000/3 000 h = USD 35/h de promedio ponderado; no es una tarifa de todos los integrantes ni un registro de horas ejecutadas.
+
+| Corte del ejercicio | Presupuesto acumulado PV USD | Incremento desde corte anterior USD |
+|---|---:|---:|
+| Semana 3: 14/09/2026 | 13 440 | 13 440 |
+| Semana 7: 12/10/2026 | 53 760 | 40 320 |
+| Semana 11: 09/11/2026 | 100 000 | 46 240 |
+| Semana 12: 16/11/2026 | 112 000 | 12 000 |
+| Fin semana 14: 30/11/2026 | 134 400 | 22 400 |
+
+La operación anual referencial de S/120 000 se reparte en infraestructura 36 000, mantenimiento 60 000, calidad/respaldos 12 000 y capacitación/continuidad 12 000. El LCC nominal a tres años es S/859 968. Se propone tolerancia de control de ±5 % sobre el BAC y alerta CPI o SPI menor que 0,95; son umbrales internos del ejercicio, sin aprobación institucional atribuida.
+
+Las referencias [31, 36, 44] requieren recuperar su bibliografía. Los montos de infraestructura, dominios y herramientas son asignaciones de planificación; su validación requiere proveedor, configuración, moneda, fecha e impuestos.
+
+[← Volver al README principal](../../README.md)

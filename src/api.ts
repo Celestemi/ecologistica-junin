@@ -31,7 +31,7 @@ function withAuth(init?: RequestInit): RequestInit {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, withAuth(init));
   if (response.status === 401 && loadSession()) {
-    clearSession();
+    clearSession(true);
     const pathName = window.location.pathname;
     if (!pathName.startsWith("/ingresar") && !pathName.startsWith("/seguimiento")) {
       window.location.assign("/ingresar");
@@ -290,7 +290,7 @@ export function fetchActiveRoute(plate?: string): Promise<ActiveRoute> {
 
 export function confirmDelivery(
   orderCode: string,
-  body: { operation_id: string; delivered_at: string },
+  body: { operation_id: string; delivered_at: string; comprobante_data_url?: string },
 ): Promise<Order> {
   return request<Order>(`/api/v1/pedidos/${encodeURIComponent(orderCode)}/entrega`, {
     method: "POST",
@@ -303,11 +303,31 @@ export function optimizeRoutes(fecha?: string): Promise<RouteOptimization> {
   return request<RouteOptimization>(`/api/v1/optimizar-rutas${fecha ? `?fecha=${encodeURIComponent(fecha)}` : ""}`, { method: "POST" });
 }
 
+export function reportBreakdown(vehiculo_id: number, fecha: string, motivo: string): Promise<{ mensaje: string }> {
+  return request("/api/v1/incidentes/averia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vehiculo_id, fecha, motivo }) });
+}
+
 export type LoginResult = {
   access_token: string;
   token_type: string;
   usuario: SessionUser;
 };
+
+export type DriverAccount = SessionUser & { vehiculo_id: number | null };
+export function fetchDrivers(): Promise<DriverAccount[]> { return request("/api/v1/conductores"); }
+export function assignDriver(id: number, vehiculo_id: number | null): Promise<DriverAccount> {
+  return request(`/api/v1/conductores/${id}/vehiculo`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vehiculo_id }) });
+}
+
+export async function downloadRouteSheet(plate: string, day: string): Promise<void> {
+  const response = await fetch(`/api/v1/rutas/hoja/pdf?placa=${encodeURIComponent(plate)}&fecha=${day}`, withAuth());
+  if (!response.ok) {
+    const body = await response.json() as { detail?: string };
+    throw new ApiError(body.detail ?? "No se pudo descargar la hoja de ruta.", response.status);
+  }
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a"); link.href = url; link.download = "hoja-ruta.pdf"; link.click(); URL.revokeObjectURL(url);
+}
 
 export function login(correo: string, clave: string): Promise<LoginResult> {
   return request<LoginResult>("/api/v1/auth/ingresar", {
@@ -315,6 +335,10 @@ export function login(correo: string, clave: string): Promise<LoginResult> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ correo, clave }),
   });
+}
+
+export function fetchPublicConfiguration(): Promise<{ cuentas_demo: boolean }> {
+  return request("/api/v1/sistema/configuracion");
 }
 
 export type AuditEvent = {

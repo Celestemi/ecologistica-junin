@@ -20,6 +20,7 @@ env/
 AUDITORIA/CORRECCIONES_EVIDENCIAS/runtime/
 .mypy_cache/
 .ruff_cache/
+.runtime/
 .scannerwork/
 .coverage
 en001_benchmark_last.json

@@ -1,6 +1,6 @@
 import L from "leaflet";
-import { useEffect, useMemo } from "react";
-import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
+import { Children, isValidElement, useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react";
+import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap, useMapEvents, type MarkerProps } from "react-leaflet";
 import { formatCo2, formatWindow, windowColor } from "../lib/format";
 import { ordersOutsideRoute } from "../lib/routePresentation";
 import { HUANCAYO_CENTER, ROUTE_COLORS, type Depot, type Order, type RouteFeature, type RouteOptimization, type Vehicle } from "../types";
@@ -26,11 +26,38 @@ function pinIcon(color: string, warehouse: boolean, label = ""): L.DivIcon {
     : `<span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:${color};color:#fff;font:700 11px Segoe UI,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(28,25,23,.45)">${label}</span>`;
   return L.divIcon({
     className: "eco-pin",
-    html: mark,
-    iconSize: warehouse ? [28, 28] : [22, 22],
-    iconAnchor: warehouse ? [14, 26] : [11, 11],
+    html: `<div style="display:flex;width:48px;height:48px;align-items:center;justify-content:center">${mark}</div>`,
+    iconSize: [48, 48],
+    iconAnchor: [24, 24],
     popupAnchor: [0, warehouse ? -24 : -14],
   });
+}
+
+function ClusterMarkers({ children }: { children: ReactNode }) {
+  const map = useMap();
+  const [, refresh] = useState(0);
+  useMapEvents({ zoomend: () => refresh((value) => value + 1), moveend: () => refresh((value) => value + 1) });
+  const markers = Children.toArray(children).filter((child): child is ReactElement<MarkerProps> => isValidElement<MarkerProps>(child));
+  if (typeof map.latLngToContainerPoint !== "function") return <>{children}</>;
+  const groups: ReactElement<MarkerProps>[][] = [];
+  for (const marker of markers) {
+    const point = map.latLngToContainerPoint(marker.props.position);
+    const group = groups.find((items) => point.distanceTo(map.latLngToContainerPoint(items[0]!.props.position)) < 72);
+    if (group) group.push(marker); else groups.push([marker]);
+  }
+  return <>{groups.map((group) => group.length === 1 ? group[0] : <Marker key={group.map((item) => item.key).join("|")}
+    position={group[0]!.props.position} icon={pinIcon("#14532d", false, String(group.length))}
+    title={`${group.length} puntos cercanos: abrir lista`} alt={`${group.length} puntos cercanos: abrir lista`} keyboard>
+    <Popup><div className="max-h-72 overflow-auto" tabIndex={0} role="region" aria-label="Puntos cercanos">
+      <p className="font-semibold">Puntos cercanos</p>
+      {group.map((item) => <div key={item.key} className="border-t py-2">
+        {item.props.eventHandlers?.click ? <button type="button" className="min-h-12 w-full text-left font-semibold underline"
+          onClick={() => item.props.eventHandlers?.click?.({} as L.LeafletMouseEvent)}>{item.props.title}</button>
+          : <p className="font-semibold">{item.props.title}</p>}
+        {isValidElement<{ children: ReactNode }>(item.props.children) ? item.props.children.props.children : null}
+      </div>)}
+    </div></Popup>
+  </Marker>)}</>;
 }
 
 function toLatLng(coordinates: [number, number]): LatLng {
@@ -91,7 +118,7 @@ export function MapView({ depot, orders, solution, vehicles, selectedPlate, onSe
         found.add(feature.properties.plate);
       }
     }
-    return [...found].sort();
+    return [...found].sort((left, right) => left.localeCompare(right));
   }, [solution]);
 
   const positions = useMemo(() => {
@@ -125,6 +152,7 @@ export function MapView({ depot, orders, solution, vehicles, selectedPlate, onSe
           eventHandlers={{ tileerror: onMapFailure }}
         />
         <FitTo boundsKey={boundsKey} positions={positions} />
+        <ClusterMarkers>
         {depot ? (
           <Marker position={toLatLng(depot.ubicacion.coordinates)} icon={pinIcon("#14532d", true)} title={`Depósito ${depot.nombre}`} alt={`Depósito ${depot.nombre}`} keyboard>
             <Popup>
@@ -195,6 +223,7 @@ export function MapView({ depot, orders, solution, vehicles, selectedPlate, onSe
                 </Marker>
               );
             })}
+        </ClusterMarkers>
         {lines.map((feature) => {
           if (feature.geometry.type !== "LineString") {
             return null;
@@ -294,3 +323,4 @@ function Legend({
 function Dot({ color }: { color: string }) {
   return <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: color }} />;
 }
+import "leaflet/dist/leaflet.css";

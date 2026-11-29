@@ -61,7 +61,7 @@ def main():
     report = {'head':git('rev-parse','HEAD').decode().strip(),'historical_blobs_checked':checked,
         'working_files_checked':working,'large_or_non_blob_skipped':skipped,'findings':findings,
         'limits':'Pattern scan only, not entropy/full credential validation. Deployment and private local environment not certified. No matching values reported.'}
-    destination=ROOT/'AUDITORIA/CORRECCIONES_EVIDENCIAS/secret-scan.json'
+    destination=ROOT/'.runtime/secrets.json'
     destination.parent.mkdir(parents=True,exist_ok=True)
     destination.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=True))

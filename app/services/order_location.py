@@ -45,12 +45,14 @@ def apply_geocoded_point(
     order.ubicacion = ubicacion_wkt
     order.altitud_msnm = altitud_msnm
     order.estado_ubicacion = EstadoUbicacion.GEOCODIFICADO
+    order.precision_ubicacion = "verificada"
 
 
 def mark_pending_validation(order: Pedido) -> None:
     order.ubicacion = None
     order.altitud_msnm = None
     order.estado_ubicacion = EstadoUbicacion.PENDIENTE_VALIDACION
+    order.precision_ubicacion = "pendiente"
 
 
 def is_routable(order: Pedido) -> bool:

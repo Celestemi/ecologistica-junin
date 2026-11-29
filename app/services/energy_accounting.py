@@ -21,6 +21,7 @@ class EnergyEstimate:
     kwh: float | None
     energy_pen: float
     maintenance_pen: float
+    cubic_meters: float | None = None
 
 
 def estimate_energy(fuel, km: float, co2_g: float, efficiency_km_gal: float | None = None) -> EnergyEstimate:
@@ -29,6 +30,10 @@ def estimate_energy(fuel, km: float, co2_g: float, efficiency_km_gal: float | No
     if kind == TipoCombustible.ELECTRIC:
         kwh = grams / 1000. / GRID_KG_CO2_PER_KWH
         return EnergyEstimate(None, kwh, kwh * PEN_PER_KWH, distance * .15)
+    if kind == TipoCombustible.GNV:
+        # 2,75 kg CO₂/m³ es un supuesto del caso, no un consumo medido.
+        cubic_meters = distance / efficiency_km_gal if efficiency_km_gal and efficiency_km_gal > 0 else grams / 2750.0
+        return EnergyEstimate(None, None, cubic_meters * 2.40, distance * .35, cubic_meters)
     gallons = distance / efficiency_km_gal if efficiency_km_gal and efficiency_km_gal > 0 else grams / GRAMS_PER_LITER[kind] / LITERS_PER_GALLON
     return EnergyEstimate(gallons, None, gallons * LITERS_PER_GALLON * PEN_PER_LITER[kind], distance * .35)
 
@@ -36,5 +41,6 @@ def estimate_energy(fuel, km: float, co2_g: float, efficiency_km_gal: float | No
 def vehicle_factors(plan, vehicle):
     """Usa snapshot congelado si existe; legado sin snapshot queda identificable."""
     data = (plan.metadatos_ga or {}).get('factores_vehiculos', {}).get(str(vehicle.id), {}) if hasattr(vehicle, 'id') else {}
-    return (data.get('tipo_combustible', getattr(vehicle,'tipo_combustible',TipoCombustible.DIESEL)),
-            data.get('rendimiento_km_gal', getattr(vehicle,'rendimiento_km_gal',None)))
+    fuel = data.get('tipo_combustible', getattr(vehicle,'tipo_combustible',TipoCombustible.DIESEL))
+    field = 'rendimiento_km_m3' if fuel == TipoCombustible.GNV else 'rendimiento_km_gal'
+    return fuel, data.get(field, getattr(vehicle, field, None))

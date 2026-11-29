@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from "react";
 import { confirmDelivery as sendDelivery, fetchActiveRoute, fetchVehicles } from "../../api";
-import { cachedRoute, cachedValue, cacheRoute, cacheValue, completedDeliveryCodes, enqueueDelivery, markDeliveryCompleted, pendingDeliveries, replacePendingDeliveries, type PendingDelivery } from "../../lib/offline";
+import { cachedRoute, cachedValue, cacheRoute, cacheValue, completedDeliveryCodes, enqueueDelivery, markDeliveryCompleted, pendingDeliveries, settleDelivery, type PendingDelivery } from "../../lib/offline";
 import { StaffHeader } from "../StaffHeader";
 import { formatKg, formatTime, formatWindow, fuelLabel } from "../../lib/format";
 import { loadSession } from "../../lib/session";
@@ -48,6 +48,7 @@ export function DriverApp() {
   const vehicleRef = useRef<Vehicle | null>(null);
   const sendPositionRef = useRef<() => void>(() => undefined);
   const deliveryTriggerRef = useRef<HTMLElement | null>(null);
+  const syncing = useRef(false);
 
   const vehicle = vehicles.find((item) => item.placa === plate) ?? null;
   const stops = route?.paradas ?? [];
@@ -107,17 +108,32 @@ export function DriverApp() {
       });
   }, [userId]);
 
-  const syncPending = useCallback(async () => {
-    if (!userId || !navigator.onLine) return;
-    const queued = await pendingDeliveries(userId);
-    const remaining: PendingDelivery[] = [];
-    for (const item of queued) {
-      try { await sendDelivery(item.orderCode, { operation_id: item.id, delivered_at: item.deliveredAt }); await markDeliveryCompleted(userId, item.orderCode); }
-      catch (error) { remaining.push({ ...item, attempts: item.attempts + 1, lastError: error instanceof Error ? error.message : "Error de sincronización" }); }
-    }
-    await replacePendingDeliveries(userId, remaining);
-    setPendingCount(remaining.length);
-    if (queued.length !== remaining.length) { setNotice(remaining.length ? "Algunas entregas siguen pendientes." : "Entregas pendientes sincronizadas."); void loadRoute(plate ?? ""); }
+  const syncPending = useCallback(async (): Promise<void> => {
+    if (!userId || !navigator.onLine || syncing.current) return;
+    syncing.current = true;
+    try {
+      const queued = await pendingDeliveries(userId);
+      let synchronized = 0;
+      let failed = false;
+      for (const item of queued) {
+        try {
+          await sendDelivery(item.orderCode, { operation_id: item.id, delivered_at: item.deliveredAt, comprobante_data_url: item.evidence });
+          await markDeliveryCompleted(userId, item.orderCode);
+          await settleDelivery(userId, item.id);
+          synchronized++;
+        } catch (error) {
+          failed = true;
+          const message = error instanceof Error ? error.message : "Error de sincronización";
+          await settleDelivery(userId, item.id, message);
+          setNotice(`Entrega conservada. No se pudo sincronizar: ${message}`);
+          break;
+        }
+      }
+      const remaining = await pendingDeliveries(userId);
+      setPendingCount(remaining.length);
+      if (remaining.length && !failed) window.setTimeout(() => void syncPending(), 0);
+      if (synchronized) { setNotice(remaining.length ? "Algunas entregas siguen pendientes." : "Entregas pendientes sincronizadas."); void loadRoute(plate ?? ""); }
+    } finally { syncing.current = false; }
   }, [loadRoute, plate, userId]);
 
   useEffect(() => {
@@ -174,7 +190,7 @@ export function DriverApp() {
       }
       const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
       socket = new WebSocket(
-        `${protocol}//${window.location.host}/ws/driver/${encodeURIComponent(plate)}`, [`bearer.${token}`],
+        `${protocol}//${window.location.host}/ws/driver/${encodeURIComponent(plate)}`, ["eco.v1", `bearer.${token}`],
       );
       socketRef.current = socket;
       socket.onopen = () => {
@@ -268,9 +284,9 @@ export function DriverApp() {
     );
   }
 
-  async function confirmDelivery(stop: DriverStop) {
+  async function confirmDelivery(stop: DriverStop, evidence: string) {
     if (!userId || !stop.codigo_pedido) return;
-    const operation: PendingDelivery = { id: crypto.randomUUID(), userId, orderCode: stop.codigo_pedido, deliveredAt: new Date().toISOString(), attempts: 0 };
+    const operation: PendingDelivery = { id: crypto.randomUUID(), userId, orderCode: stop.codigo_pedido, deliveredAt: new Date().toISOString(), attempts: 0, evidence };
     await enqueueDelivery(operation);
     await markDeliveryCompleted(userId, stop.codigo_pedido);
     const next = new Set(done);
@@ -389,7 +405,7 @@ export function DriverApp() {
       </main>
 
       {signing ? (
-        <DeliveryModal stop={signing} onClose={() => setSigning(null)} onConfirm={() => confirmDelivery(signing)} restoreFocus={deliveryTriggerRef.current} />
+        <DeliveryModal stop={signing} onClose={() => setSigning(null)} onConfirm={(evidence) => confirmDelivery(signing, evidence)} restoreFocus={deliveryTriggerRef.current} />
       ) : null}
     </div>
   );
@@ -429,7 +445,7 @@ function NextStop({ stop, eta, onDeliver }: { stop: DriverStop; eta: string | nu
           Waze
         </a>
       </div>
-      <button type="button" className="mt-3 min-h-16 w-full rounded-2xl bg-stone-950 text-lg font-semibold text-white" onClick={onDeliver}>
+      <button type="button" className="mt-3 min-h-16 w-full rounded-2xl bg-stone-950 text-lg font-semibold text-white" onClick={(event) => { event.currentTarget.focus(); onDeliver(); }}>
         Confirmar entrega
       </button>
     </section>
@@ -468,7 +484,7 @@ function DeliveryModal({
 }: {
   stop: DriverStop;
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm: (evidence: string) => Promise<void>;
   restoreFocus: HTMLElement | null;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -476,6 +492,31 @@ function DeliveryModal({
   const drawing = useRef(false);
   const [ink, setInk] = useState(false);
   const [photoName, setPhotoName] = useState<string | null>(null);
+  const [photoData, setPhotoData] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  async function readPhoto(file?: File) {
+    setPhotoName(null); setPhotoData(null); setError(null);
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      setError("Usa PNG, JPEG o WebP de hasta 2 MiB."); return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => { setPhotoData(String(reader.result)); setPhotoName(file.name); };
+    reader.onerror = () => setError("No se pudo leer el comprobante.");
+    reader.readAsDataURL(file);
+  }
+
+  async function submitProof() {
+    if (saving) return;
+    const evidence = photoData ?? (ink ? canvasRef.current?.toDataURL("image/png") : null);
+    if (!evidence) return;
+    setSaving(true); setError(null);
+    try { await onConfirm(evidence); }
+    catch { setError("No se pudo guardar la entrega en este dispositivo. Reintenta antes de cerrar."); }
+    finally { setSaving(false); }
+  }
 
   useEffect(() => {
     dialogRef.current?.focus();
@@ -494,7 +535,7 @@ function DeliveryModal({
     if (!focusable || focusable.length === 0) return;
     const first = focusable[0]!;
     const last = focusable[focusable.length - 1]!;
-    if (event.shiftKey && document.activeElement === first) {
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
@@ -595,20 +636,21 @@ function DeliveryModal({
             <input
               className="sr-only"
               type="file"
-              accept="image/*"
+              accept="image/png,image/jpeg,image/webp"
               capture="environment"
-              onChange={(event) => setPhotoName(event.target.files?.[0]?.name ?? null)}
+              onChange={(event) => void readPhoto(event.target.files?.[0])}
             />
           </label>
         </div>
         <button
           type="button"
-          disabled={!ink && !photoName}
+          disabled={saving || (!ink && !photoData)}
           className="mt-3 min-h-16 w-full rounded-2xl bg-[#14532d] text-lg font-semibold text-white disabled:opacity-40"
-          onClick={onConfirm}
+          onClick={() => void submitProof()}
         >
           Registrar entrega
         </button>
+        {error ? <p role="alert" className="mt-2 text-rose-800">{error}</p> : null}
         <button type="button" className="mt-2 min-h-12 w-full text-stone-600" onClick={onClose}>
           Cancelar
         </button>
@@ -629,7 +671,7 @@ function stopKey(stop: DriverStop): string {
 }
 
 function isDone(done: Set<string>, stop: DriverStop): boolean {
-  return done.has(stopKey(stop)) || (stop.codigo_pedido !== null && done.has(stop.codigo_pedido));
+  return stop.estado === "delivered" || done.has(stopKey(stop)) || (stop.codigo_pedido !== null && done.has(stop.codigo_pedido));
 }
 
 function parseMessage(raw: unknown): Record<string, unknown> | null {

@@ -304,9 +304,7 @@ def validate_for_publication(
 
 def hard_feasible(solution: RouteSolution) -> bool:
     return (
-        solution.late_minutes == 0.0
-        and solution.capacity_excess_kg == 0.0
-        and solution.capacity_excess_m3 == 0.0
-        and solution.shift_excess_minutes == 0.0
+        not any((solution.late_minutes, solution.capacity_excess_kg,
+            solution.capacity_excess_m3, solution.shift_excess_minutes))
         and not solution.unassigned_order_ids
     )

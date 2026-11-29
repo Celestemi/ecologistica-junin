@@ -14,6 +14,8 @@ class HttpsRedirectMiddleware(BaseHTTPMiddleware):
         settings = get_settings()
         if not settings.force_https:
             return await call_next(request)
+        if request.url.path in {"/health", "/health/db"} and request.client and request.client.host in {"127.0.0.1", "::1"}:
+            return await call_next(request)
         if request.url.scheme == "https":
             return await call_next(request)
         forwarded = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()

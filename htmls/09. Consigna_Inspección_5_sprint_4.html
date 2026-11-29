@@ -1,0 +1,366 @@
+<div style="font-family: Arial, sans-serif; color: #212322; line-height: 1.6; margin-bottom: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 20px;">
+
+  <!-- BANNER PRINCIPAL INSTITUCIONAL -->
+  <div style="background-color: #6802c1; color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 30px; font-family: 'Helvetica Neue', Arial, sans-serif;">
+    <h1 style="color: #ffffff; margin: 0 0 12px 0; font-size: 26px; font-weight: bold; border-bottom: 2px solid #63AEE6; padding-bottom: 10px; text-transform: uppercase;">
+      CONSIGNA DE EVALUACIÓN: IMPLEMENTACIÓN, CALIDAD, DESPLIEGUE Y CIERRE DEL SPRINT 4
+    </h1>
+    <p style="margin: 6px 0; font-size: 15px; color: #f8f9fa;">
+      <strong style="color: #ffd166;">Asignatura:</strong> Taller de Proyectos 2 &nbsp;|&nbsp;
+      <strong style="color: #ffd166;">Programa Académico:</strong> Ingeniería de Sistemas e Informática
+    </p>
+    <p style="margin: 6px 0 0 0; font-size: 14px; color: #e9ecef;">
+      <strong style="color: #63AEE6;">Entregable:</strong> Incremento Funcional, Pruebas Automatizadas, Evaluación de Usabilidad, CI/CD y Documentación de Cierre (<code style="background-color: #212322; color: #00e676; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">Sprint 4</code>)
+    </p>
+  </div>
+
+  <!-- SECCIÓN 1: PROPÓSITO DE LA ACTIVIDAD -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); margin-bottom: 25px;">
+    <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 0; font-size: 20px;">
+      1. Propósito de la Actividad
+    </h2>
+    <p style="margin: 0; font-size: 15px; color: #212322;">
+      Consolidar el cierre técnico y metodológico del <strong>Sprint 4</strong> mediante la entrega del producto de software operativo, validado mediante pruebas End-to-End (E2E) y métricas cuantitativas de usabilidad, automatizado a través de flujos de Integración y Despliegue Continuo (CI/CD), y respaldado por la documentación ágil debidamente versionada y enlazada en el repositorio del proyecto.
+    </p>
+  </div>
+
+  <!-- SECCIÓN 2: REQUERIMIENTOS TÉCNICOS Y DOCUMENTALES -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); margin-bottom: 25px;">
+    <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 0; font-size: 20px;">
+      2. Requerimientos Técnicos y Documentales
+    </h2>
+    <p style="font-size: 15px; margin-bottom: 15px;">
+      Todos los archivos de documentación solicitados deben redactarse en formato <strong>Markdown (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.md</code>)</strong> y alojarse estrictamente en la ruta <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">docs/03 Inplementación/Sprint 4/</code> dentro del repositorio oficial del equipo.
+    </p>
+
+    <!-- CAJA DE ALERTA / REGLA DE COMPLETITUD -->
+    <div style="background-color: #f8f9fa; border-left: 6px solid #6802c1; padding: 16px 20px; border-radius: 4px; margin-bottom: 25px;">
+      <strong style="color: #6802c1; font-size: 15px;">Regla de completitud obligatoria:</strong>
+      <p style="margin: 5px 0 0 0; font-size: 14px; color: #212322;">
+        Ningún documento debe contener marcadores pendientes (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">[ ? ]</code>, <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">[Nombre del proyecto]</code>, etc.). Cada sección debe reflejar información real, verificable y coherente con el desarrollo del equipo.
+      </p>
+    </div>
+
+    <!-- 2.1 REVISIÓN DEL SPRINT -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.1. Revisión del Sprint (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">01 Revisión del Sprint V_1_0_0.md</code>)
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 10px;">
+      Documente los resultados obtenidos durante la <em>Sprint Review</em> respetando exactamente la siguiente estructura:
+    </p>
+    <div style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-bottom: 20px;">
+      <div style="color: #63aee6; font-weight: bold;"># Revisión del sprint</div><br>
+      <div><strong style="color: #ffd166;">**Nombre del Proyecto:**</strong> [Nombre oficial del proyecto]</div><br>
+      <div><strong style="color: #ffd166;">**Líder del Proyecto:**</strong> [Apellidos y nombres del Scrum Master / Líder]</div><br>
+      <div style="color: #00e676; font-weight: bold;">## Historias de Usuario completadas en este Sprint</div>
+      <div style="color: #e9ecef;">[Liste el código, título, criterios de aceptación verificados y enlace al Pull Request o commit de cierre de cada Historia de Usuario terminada (Definition of Done)]</div><br>
+      <div style="color: #00e676; font-weight: bold;">## Demostración del trabajo completado</div>
+      <div style="color: #e9ecef;">[Describa el desarrollo de la demostración realizada a los stakeholders: funcionalidades exhibidas, entorno utilizado (staging/producción), retroalimentación recibida y actas o evidencias]</div><br>
+      <div style="color: #00e676; font-weight: bold;">## Pendientes</div>
+      <div style="color: #e9ecef;">[Detalle las Historias de Usuario no completadas o deuda técnica identificada, justificando su estado y su tratamiento posterior]</div>
+    </div>
+
+    <!-- 2.2 RETROSPECTIVA DEL SPRINT -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.2. Retrospectiva del Sprint (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">02 Retrospectiva del Sprint V_1_0_0.md</code>)
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 10px;">
+      Documente la sesión de mejora continua (<em>Sprint Retrospective</em>) aplicando exactamente la siguiente plantilla:
+    </p>
+    <div style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-bottom: 20px;">
+      <div style="color: #63aee6; font-weight: bold;"># Retrospectiva del sprint</div><br>
+      <div><strong style="color: #ffd166;">**Nombre del Proyecto:**</strong> [Nombre oficial del proyecto]</div><br>
+      <div><strong style="color: #ffd166;">**Líder del Proyecto:**</strong> [Nombre del líder del proyecto]</div><br>
+      <div style="color: #00e676; font-weight: bold;">## ¿Qué aprendimos?</div>
+      <div style="color: #e9ecef;">[Lecciones técnicas, arquitectónicas y de gestión adquiridas durante el Sprint 4]</div><br>
+      <div style="color: #00e676; font-weight: bold;">## ¿Qué estamos haciendo bien?</div>
+      <div style="color: #e9ecef;">[Prácticas ágiles, estándares de código o dinámicas de equipo que generaron alto valor]</div><br>
+      <div style="color: #00e676; font-weight: bold;">## ¿Qué podemos hacer mejor?</div><br>
+      <div style="color: #63aee6;">### Personas</div>
+      <div style="color: #e9ecef;">[Aspectos relacionados con habilidades individuales, carga de trabajo o compromiso]</div><br>
+      <div style="color: #63aee6;">### Relaciones</div>
+      <div style="color: #e9ecef;">[Comunicación interna, coordinación entre frontend/backend y relación con stakeholders]</div><br>
+      <div style="color: #63aee6;">### Procesos</div>
+      <div style="color: #e9ecef;">[Flujo de trabajo en Scrum, gestión de ramas Git, revisiones de código o estimaciones]</div><br>
+      <div style="color: #63aee6;">### Herramientas</div>
+      <div style="color: #e9ecef;">[Entornos de desarrollo, plataformas de pruebas, pipelines o gestión de tareas]</div><br>
+      <div style="color: #63aee6;">### Acciones a realizar</div>
+      <div style="color: #e9ecef;">[Compromisos concretos, responsables asignados y métricas de seguimiento para el cierre o mantenimiento]</div>
+    </div>
+
+    <!-- 2.3 PRUEBAS E2E Y MONITOREO CON PLAYWRIGHT -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.3. Pruebas E2E y Monitoreo con Playwright (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">03 Analisis PlayWrigth V_1_0_0.md</code>)
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 10px;">
+      Implemente una suite de pruebas automatizadas utilizando <strong>Playwright</strong> y elabore un informe técnico (estructura libre con títulos y subtítulos claros) que cubra obligatoriamente los siguientes aspectos:
+    </p>
+    <ul style="margin: 0 0 20px 20px; padding: 0; font-size: 14px;">
+      <li style="margin-bottom: 8px;"><strong>Configuración del entorno de pruebas:</strong> Arquitectura de carpetas de test, navegadores evaluados (Chromium, Firefox, WebKit) y configuración de <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">playwright.config.ts/js</code>.</li>
+      <li style="margin-bottom: 8px;"><strong>Pruebas End-to-End (E2E):</strong> Casos de prueba críticos (autenticación, flujos principales de negocio, validaciones de formularios), código fuente relevante y resultados de ejecución (tasas de éxito/fallo).</li>
+      <li style="margin-bottom: 8px;"><strong>Monitoreo de rendimiento:</strong> Medición de métricas Web Vitals y tiempos de carga (TTFB, FCP, LCP, tiempo de respuesta de APIs) mediante Playwright y/o trazas de red.</li>
+      <li style="margin-bottom: 0;"><strong>Disponibilidad y resiliencia:</strong> Verificación de códigos de estado HTTP, manejo de errores de red, tiempos de <em>uptime</em> en el entorno desplegado y capturas/evidencias de los reportes HTML generados.</li>
+    </ul>
+
+    <!-- 2.4 EVALUACIÓN CUANTITATIVA DE USABILIDAD -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.4. Evaluación Cuantitativa de Usabilidad (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">04 Usabilidad V_1_0_0.md</code>)
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 10px;">
+      Evalúe la calidad de experiencia de usuario del sistema desplegado aplicando la escala estándar <strong>SUS (<em>System Usability Scale</em>)</strong> (o un instrumento psicométrico equivalente debidamente justificado) sobre una muestra representativa de usuarios finales o <em>stakeholders</em>. El informe debe organizarse con títulos y subtítulos e incluir:
+    </p>
+    <ul style="margin: 0 0 20px 20px; padding: 0; font-size: 14px;">
+      <li style="margin-bottom: 8px;"><strong>Ficha técnica de la evaluación:</strong> Instrumento utilizado, escala de valoración (Likert 1–5), perfil y tamaño de la muestra (<em>n</em>), y tareas ejecutadas por los evaluadores antes de responder.</li>
+      <li style="margin-bottom: 8px;"><strong>Resultados cuantitativos:</strong> Tabla de puntuaciones brutas por participante, cálculo paso a paso del puntaje SUS individual y cálculo del puntaje SUS promedio global.</li>
+      <li style="margin-bottom: 0;"><strong>Análisis e interpretación:</strong> Ubicación del puntaje obtenido respecto al estándar de la industria (umbral de aceptación <strong>&ge; 68</strong>), clasificación por adjetivos/grados (A–F), identificación de cuellos de botella de interfaz y mejoras aplicadas o propuestas.</li>
+    </ul>
+
+    <!-- 2.5 AUTOMATIZACIÓN CI/CD CON GITHUB ACTIONS -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.5. Automatización CI/CD con GitHub Actions
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 12px;">
+      Configure la integración y despliegue continuo en la carpeta <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.github/workflows/</code> del repositorio mediante tres flujos de trabajo independientes y funcionales:
+    </p>
+    <div style="overflow-x: auto; margin-bottom: 20px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; border: 1px solid #E9ECEF;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff; text-align: left;">
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 22%;">Archivo de Workflow</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 48%;">Propósito Técnico Obligatorio</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 30%;">Disparadores Sugeridos (<code style="background-color: #212322; color: #ffd166; padding: 2px 5px; border-radius: 3px;">on</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #ffffff;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; font-weight: bold;">
+              <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">ci.yml</code>
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Verificación de estilo (<em>linting</em>), análisis estático, compilación (<em>build</em>) de frontend y backend, y validación de dependencias.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">push</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">pull_request</code> hacia <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">develop</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">main</code>.
+            </td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; font-weight: bold;">
+              <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">tests.yml</code>
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Ejecución automatizada de pruebas unitarias, de integración y suite E2E de Playwright en entorno headless con almacenamiento de reportes como artefactos (<em>artifacts</em>).
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">push</code> / <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">pull_request</code> o tras completar <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">ci.yml</code>.
+            </td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; font-weight: bold;">
+              <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">deploy-production.yml</code>
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Despliegue automático del código validado hacia el entorno de producción (Vercel, Render, Railway, AWS, Docker/VPS, etc.) utilizando <em>GitHub Secrets</em>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">push</code> hacia la rama <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">main</code> (o liberación de <em>tags</em> <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 5px; border-radius: 3px;">v*</code>).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2.6 ARQUITECTURA DE CÓDIGO Y CONTROL DE VERSIONES -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.6. Arquitectura de Código y Control de Versiones
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 10px;">
+      Organice el código fuente manteniendo una separación clara de responsabilidades entre cliente y servidor (por ejemplo, carpetas <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">/frontend</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">/backend</code>, o arquitectura monorepo limpia) y asegure la higiene del repositorio:
+    </p>
+    <ul style="margin: 0 0 20px 20px; padding: 0; font-size: 14px;">
+      <li style="margin-bottom: 8px;"><strong>Archivo <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.gitignore</code>:</strong> Configure correctamente el archivo <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.gitignore</code> en la raíz (y subproyectos si aplica) para excluir <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">node_modules/</code>, archivos de entorno (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.env</code>), compilados (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">dist/</code>, <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">build/</code>), reportes temporales (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">playwright-report/</code>, <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">test-results/</code>) y archivos basura del sistema. <em>(Nota: Verifique que no existan archivos residuales con tilde como <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.gitignore~</code> en el repositorio).</em></li>
+      <li style="margin-bottom: 0;"><strong>Coherencia y versionado documental:</strong> Revise los artefactos de fases anteriores (visión, arquitectura, backlog, sprints previos). Si se realizaron ajustes de alcance, modelo de datos o arquitectura durante el Sprint 4, actualice dichos documentos incrementando su versión (ej. <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">V_1_1_0</code> o <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">V_2_0_0</code>) y registrando el historial de cambios.</li>
+    </ul>
+
+    <!-- 2.7 TRAZABILIDAD Y NAVEGACIÓN BIDIRECCIONAL -->
+    <h3 style="color: #0202c6; font-weight: bold; font-size: 17px; margin-top: 25px; margin-bottom: 10px;">
+      2.7. Trazabilidad y Navegación Bidireccional (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">README.md</code>)
+    </h3>
+    <p style="font-size: 14px; margin-bottom: 10px;">
+      Garantice que toda la documentación sea navegable sin enlaces rotos:
+    </p>
+    <ul style="margin: 0 0 0 20px; padding: 0; font-size: 14px;">
+      <li style="margin-bottom: 8px;"><strong>Ida:</strong> El archivo <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">README.md</code> principal del repositorio debe incluir un índice estructurado hacia la carpeta <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">docs/03 Inplementación/Sprint 4/</code> con enlaces relativos directos a cada uno de los cuatro documentos entregables y al estado de los <em>workflows</em> (<em>badges</em> de GitHub Actions).</li>
+      <li style="margin-bottom: 0;"><strong>Vuelta:</strong> Cada documento ubicado dentro de <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">docs/03 Inplementación/Sprint 4/</code> debe incluir en su cabecera o pie de página un enlace de retorno directo al <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">README.md</code> principal (ej. <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">[&larr; Volver al README principal](../../../README.md)</code>).</li>
+    </ul>
+  </div>
+
+  <!-- SECCIÓN 3: ESTRUCTURA ESPERADA DEL REPOSITORIO -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); margin-bottom: 25px;">
+    <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 0; font-size: 20px;">
+      3. Estructura Esperada del Repositorio
+    </h2>
+    <div style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; line-height: 1.5;">
+      <div style="color: #63aee6; font-weight: bold;">proyecto-ingenieria-sistemas/</div>
+      <div>├── <span style="color: #ffd166;">.github/</span></div>
+      <div>│   └── <span style="color: #ffd166;">workflows/</span></div>
+      <div>│       ├── <span style="color: #00e676;">ci.yml</span></div>
+      <div>│       ├── <span style="color: #00e676;">tests.yml</span></div>
+      <div>│       └── <span style="color: #00e676;">deploy-production.yml</span></div>
+      <div>├── <span style="color: #ffd166;">backend/</span></div>
+      <div>│   ├── src/</div>
+      <div>│   ├── tests/</div>
+      <div>│   └── package.json</div>
+      <div>├── <span style="color: #ffd166;">frontend/</span></div>
+      <div>│   ├── src/</div>
+      <div>│   ├── e2e/</div>
+      <div>│   ├── playwright.config.ts</div>
+      <div>│   └── package.json</div>
+      <div>├── <span style="color: #ffd166;">docs/</span></div>
+      <div>│   ├── 01 Inicio/</div>
+      <div>│   ├── 02 Planificación/</div>
+      <div>│   └── <span style="color: #ffd166;">03 Inplementación/</span></div>
+      <div>│       └── <span style="color: #ffd166;">Sprint 4/</span></div>
+      <div>│           ├── <span style="color: #00e676;">01 Revisión del Sprint V_1_0_0.md</span></div>
+      <div>│           ├── <span style="color: #00e676;">02 Retrospectiva del Sprint V_1_0_0.md</span></div>
+      <div>│           ├── <span style="color: #00e676;">03 Analisis PlayWrigth V_1_0_0.md</span></div>
+      <div>│           └── <span style="color: #00e676;">04 Usabilidad V_1_0_0.md</span></div>
+      <div>├── <span style="color: #63aee6;">.gitignore</span></div>
+      <div>└── <span style="color: #63aee6;">README.md</span></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: RÚBRICA DE EVALUACIÓN DETALLADA -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); margin-bottom: 25px;">
+    <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 0; font-size: 20px;">
+      4. Rúbrica de Evaluación Detallada
+    </h2>
+    <div style="overflow-x: auto; margin-bottom: 18px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; border: 1px solid #E9ECEF;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff; text-align: left;">
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 24%;">Criterio / Indicador</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 17%;">Sobresaliente (3)</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 17%;">Suficiente (2)</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 17%;">En desarrollo (1)</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 17%;">Insatisfactorio (0)</th>
+            <th style="padding: 12px; border: 1px solid #E9ECEF; width: 8%; text-align: center;">Peso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #ffffff;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <strong style="color: #0202c6;">Gestión Ágil (Review y Retrospectiva):</strong> Cumplimiento estricto de las plantillas <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">01 Revisión del Sprint V_1_0_0.md</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">02 Retrospectiva del Sprint V_1_0_0.md</code>; trazabilidad real con Historias de Usuario completadas, evidencias de demostración y plan de mejora accionable sin marcadores vacíos (<code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">[ ? ]</code>).
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Respeta al 100% ambas plantillas sin marcadores pendientes, enlaza el 100% de las HU con commits/PRs verificables, adjunta evidencias multimedia de la demo y define acciones SMART con responsables y métricas claras.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Cumple con la estructura de ambos documentos sin campos <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">[ ? ]</code>, describe las HU terminadas, la demostración a stakeholders y propone acciones de mejora coherentes sin errores críticos.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Altera parcialmente las plantillas, omite enlaces de trazabilidad de las HU, describe de forma superficial la demostración o deja acciones de mejora genéricas sin responsables asignados.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              No entrega los documentos, mantiene marcadores <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">[ ? ]</code> sin rellenar o el contenido no guarda relación con el desarrollo real del Sprint 4.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold; color: #6802c1; font-size: 14px;">4</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <strong style="color: #0202c6;">Calidad de Software con Playwright:</strong> Implementación de suite automatizada E2E en múltiples navegadores; medición cuantitativa de rendimiento (TTFB, FCP, LCP, tiempos de API) y verificación de disponibilidad documentadas en <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">03 Analisis PlayWrigth V_1_0_0.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Ejecuta pruebas E2E en Chromium, Firefox y WebKit con 100% de éxito en flujos críticos, reporta métricas exactas de Web Vitals y tiempos de respuesta (&lt; 500 ms), valida resiliencia ante fallos HTTP e incluye capturas de reportes HTML.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Implementa y ejecuta pruebas E2E funcionales sobre flujos principales, registra tiempos de carga y disponibilidad básicos del sistema desplegado y documenta los resultados en el informe solicitado.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Presenta pruebas E2E incompletas o con fallos de ejecución, omite métricas clave de rendimiento o disponibilidad, o carece de evidencias reales de los reportes generados por Playwright.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              No implementa pruebas con Playwright ni entrega el informe de análisis, o el código de pruebas no es ejecutable.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold; color: #6802c1; font-size: 14px;">5</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <strong style="color: #0202c6;">Evaluación Cuantitativa de Usabilidad:</strong> Aplicación de escala SUS (Likert 1–5) sobre muestra representativa; cálculo exacto de puntajes individuales y promedio global (umbral &ge; 68) e interpretación crítica en <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">04 Usabilidad V_1_0_0.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Detalla ficha técnica completa (n &ge; 5 usuarios), presenta matriz de respuestas brutas y cálculo matemático exacto del puntaje SUS (0–100), clasifica el grado (A–F), identifica cuellos de botella de UX y aplica mejoras verificables.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Aplica el cuestionario SUS, calcula correctamente los puntajes individuales y el promedio global, compara el resultado frente al estándar de 68 puntos e incluye recomendaciones básicas de mejora.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Aplica la encuesta con muestra insuficiente, presenta errores aritméticos en la fórmula de conversión SUS (ítems pares/impares) o realiza una interpretación superficial sin propuestas concretas.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              No realiza la evaluación cuantitativa de usabilidad ni entrega el informe <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">04 Usabilidad V_1_0_0.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold; color: #6802c1; font-size: 14px;">3</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <strong style="color: #0202c6;">Automatización CI/CD:</strong> Configuración y ejecución exitosa de los flujos <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">ci.yml</code>, <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">tests.yml</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">deploy-production.yml</code> en <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.github/workflows/</code> con despliegue continuo operativo.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Los tres workflows se ejecutan en verde (passing) en GitHub Actions, almacenan reportes de pruebas como artifacts, gestionan credenciales mediante GitHub Secrets y despliegan automáticamente en producción con URL operativa.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Configura correctamente los tres archivos YAML solicitados, logrando la validación de compilación, ejecución de pruebas y despliegue funcional hacia el entorno de producción sin errores críticos.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Falta uno de los workflows requeridos, presenta fallos intermitentes en la ejecución de Actions, expone variables sensibles fuera de Secrets o el despliegue requiere intervención manual.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              No configura los flujos de GitHub Actions o los archivos YAML contienen errores de sintaxis que impiden su ejecución.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold; color: #6802c1; font-size: 14px;">4</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              <strong style="color: #0202c6;">Arquitectura, Coherencia y Trazabilidad:</strong> Separación modular de frontend/backend; limpieza de <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.gitignore</code> (sin residuales <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.gitignore~</code>); versionado documental coherente y enlaces bidireccionales desde <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">README.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Repositorio impecablemente estructurado, <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.gitignore</code> excluye el 100% de dependencias y temporales, documentos previos actualizados y versionados, badges de CI/CD activos y 100% de enlaces ida y vuelta operativos.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Mantiene carpetas frontend y backend separadas, <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.gitignore</code> funcional sin archivos residuales, documentos alojados en <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">docs/03 Inplementación/Sprint 4</code> y enlaces funcionales desde y hacia el <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">README.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Presenta desorden menor en directorios, sube archivos temporales o <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.gitignore~</code>, omite actualizar versiones de documentos previos o contiene enlaces relativos rotos en <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">README.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF;">
+              Código desorganizado sin separación cliente/servidor, sube <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">node_modules</code> o archivos <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">.env</code> al repositorio, o carece de enlaces en el <code style="background-color: #e9ecef; color: #6802c1; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">README.md</code>.
+            </td>
+            <td style="padding: 10px 12px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold; color: #6802c1; font-size: 14px;">4</td>
+          </tr>
+          <tr style="background-color: #e9ecef; font-weight: bold; color: #212322;">
+            <td colspan="5" style="padding: 12px; border: 1px solid #E9ECEF; text-align: right;">SUMA TOTAL DE PESOS (PUNTAJE MÁXIMO: 60 PTS &rarr; ESCALA VIGESIMAL 20 PTS):</td>
+            <td style="padding: 12px; border: 1px solid #E9ECEF; text-align: center; color: #6802c1; font-size: 15px;">20</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EXPLICACIÓN DE NIVELES DE EVALUACIÓN -->
+    <div style="background-color: #f8f9fa; border-left: 6px solid #6802c1; padding: 15px 20px; border-radius: 4px; font-size: 13px;">
+      <strong style="color: #6802c1; font-size: 14px; display: block; margin-bottom: 6px;">Escala de Niveles de Desempeño:</strong>
+      <ul style="margin: 0 0 0 18px; padding: 0; color: #212322;">
+        <li style="margin-bottom: 4px;"><strong>Sobresaliente (3 puntos):</strong> Cumple con todos los requisitos técnicos y documentales con excelencia, rigor cuantitativo y aporta mejoras adicionales verificables.</li>
+        <li style="margin-bottom: 4px;"><strong>Suficiente (2 puntos):</strong> Cumple con los requerimientos mínimos establecidos en la consigna de forma funcional y sin errores críticos.</li>
+        <li style="margin-bottom: 4px;"><strong>En desarrollo (1 punto):</strong> Presenta entregas parciales, omisiones relevantes de trazabilidad/métricas o fallos técnicos menores que requieren corrección.</li>
+        <li style="margin-bottom: 0;"><strong>Insatisfactorio (0 puntos):</strong> No presenta el entregable solicitado, incumple las reglas de integridad del repositorio o contiene errores graves de ejecución.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL -->
+  <div style="text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #E9ECEF; font-size: 13px; color: #6c757d;">
+    <strong>TALLER DE PROYECTOS 2</strong><br>
+    Programa Académico de Ingeniería de Sistemas e Informática
+  </div>
+
+</div>

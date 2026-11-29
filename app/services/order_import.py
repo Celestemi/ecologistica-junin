@@ -380,6 +380,7 @@ def _classify(
         altitud_msnm=altitude,
         peso_kg=weight,
         volumen_m3=volume,
+        precision_ubicacion="declarada" if wrote_coordinates else "aproximada",
         ventana_inicio=datetime.combine(fecha, start, tzinfo=LIMA),
         ventana_fin=datetime.combine(fecha, end, tzinfo=LIMA),
         estado=EstadoPedido.PENDING,

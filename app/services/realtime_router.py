@@ -174,7 +174,7 @@ class ConnectionManager:
         self._admins: set[WebSocket] = set()
 
     async def connect_driver(self, driver_id: str, websocket: WebSocket) -> None:
-        await websocket.accept()
+        await websocket.accept(subprotocol="eco.v1" if "eco.v1" in websocket.scope.get("subprotocols", []) else None)
         async with self._lock:
             previous = self._drivers.get(driver_id)
             self._drivers[driver_id] = websocket
@@ -187,7 +187,7 @@ class ConnectionManager:
                 self._drivers.pop(driver_id, None)
 
     async def connect_tracker(self, order_code: str, websocket: WebSocket, *, public: bool = False) -> None:
-        await websocket.accept()
+        await websocket.accept(subprotocol="eco.v1" if "eco.v1" in websocket.scope.get("subprotocols", []) else None)
         async with self._lock:
             if order_code == ADMIN_CHANNEL:
                 self._admins.add(websocket)
@@ -434,6 +434,8 @@ def reoptimize_live_route(
             population_size=population_size,
             seed=seed,
             distance_adjuster=adjust if incidents else None,
+            distance_adjuster_is_road=False,
+            time_budget_seconds=30,
             departure_not_before=origin.recorded_at,
         )
         sequence = _sequence_of(solution, int(vehicle.id))

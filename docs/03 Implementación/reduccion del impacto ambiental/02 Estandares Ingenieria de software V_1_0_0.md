@@ -1,156 +1,84 @@
 # Estándares de ingeniería de software y guía de desarrollo verde
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: criterios de aplicación y revisión
-
-| Ámbito | Propuesta de control para este proyecto | Evidencia de revisión |
-|---|---|---|
-| Ingeniería de requisitos | Relacionar los 18 RF y cinco RNF con reglas, pruebas y responsable. | Matriz versionada con estado por condición. |
-| Calidad | Reportar cobertura por capa y denominador; revisar hallazgos contextuales. | Ejecución identificada, configuración y decisión. |
-| Seguridad | Modelar sesión, conductor/pedido, seguimiento y proveedor externo. | Matriz de amenazas, SCA y pruebas por objeto/rol. |
-| Accesibilidad | Conservar AA y 48 × 48 px en controles del conductor. | Auditoría automática más recorrido manual/lector. |
-| Sostenibilidad digital | Comparar cargas equivalentes y medir consumo atribuible. | kWh, intensidad de carbono y unidad funcional documentados. |
-| Continuidad | Copia y restauración en entorno aislado. | Versión, fecha, resultado y responsable. |
-
-Lighthouse Performance móvil ≥70/100 se conserva como **objetivo propuesto**, sin reemplazar “no medido” por una puntuación creada. Los estándares citados orientan la evaluación; aplicar esta matriz no equivale a certificación. Responsable de consolidación propuesto: QA; ventana de revisión 23–25/11/2026.
-<!-- complemento-r4:fin -->
-
----
-
-
-**Proyecto:** EcoLogística Huancayo
-**Versión:** 1.0.0
-**Fecha:** 10 de noviembre de 2026
+**Proyecto:** EcoLogística Huancayo  
+**Versión:** 1.1.0  
+**Fecha:** 28 de noviembre de 2026  
 **Stack:** React, TypeScript, Vite, FastAPI, SQLAlchemy asíncrono, PostgreSQL/PostGIS
-**Estado:** guía técnica adaptada al repositorio; no constituye certificación.
 
 ## 1. Propósito y alcance
 
-Este documento convierte las referencias del informe HTML en prácticas concretas para este repositorio. La referencia propone ISO/IEC 25010, Green Software Foundation (GSF) y W3C Web Sustainability Guidelines (WSG), junto con normas separadas de backend, frontend y CI/CD. Aquí se conserva esa estructura, sustituyendo las prescripciones MERN por las tecnologías reales.
-
-La guía distingue tres estados: **implementado** cuando hay código/configuración visible, **verificado** cuando además existe una comprobación ejecutada y **pendiente** cuando se requiere evidencia de ejecución o decisión del equipo. No se afirma conformidad completa con una norma ni se asigna una reducción de carbono sin medición.
+Relacionar las ocho áreas de eficiencia con calidad de producto, sostenibilidad digital y prácticas verificables. La guía se aplica al stack real; los ejemplos MERN de la consigna no constituyen tecnologías del proyecto. Las mediciones locales y estimaciones de transferencia no equivalen a certificación ambiental ni a medición de energía.
 
 ## 2. Relación con los estándares y marcos
 
 ### 2.1 ISO/IEC 25010:2023 — modelo de calidad del producto
 
-ISO/IEC 25010:2023 define un modelo de calidad de producto aplicable a productos TIC y software, compuesto por nueve características que sirven de referencia para especificar, medir y evaluar calidad. Para esta iniciativa se relacionan especialmente eficiencia de desempeño, mantenibilidad, fiabilidad, seguridad e interacción con el usuario.
-
-**Aplicación local:** tamaños de build, consultas acotadas, división de pantallas, límites de concurrencia, respuestas HTTP privadas y políticas de caché. Cada requisito de calidad necesita una métrica de aceptación acordada; el build por sí solo no prueba una mejora de experiencia o eficiencia energética.
+Se relacionan eficiencia de desempeño, mantenibilidad, fiabilidad, seguridad e interacción con el usuario con presupuestos de carga, modularidad, recuperación offline, permisos y accesibilidad. La relación es una guía de evaluación, no una certificación del producto.
 
 ### 2.2 Principios de Green Software Foundation
 
-La GSF explica que las actividades que reducen las emisiones del software incluyen eficiencia energética, consciencia de carbono y eficiencia de hardware. Este repositorio tiene acciones visibles sobre trabajo y transferencia evitables, pero no dispone de medida de energía ni de intensidad de carbono horaria/regional.
-
-**Aplicación local:** evitar descargar módulos no usados, limitar solicitudes redundantes, agrupar consultas OSRM, acotar trabajo concurrente y prolongar el uso útil de assets versionados. No se implementa programación “carbon-aware” porque no existe integración con datos de intensidad de red ni una política operativa definida.
+Se reduce trabajo y transferencia evitables mediante paginación, carga diferida, caché selectiva y cómputo acotado. El proyecto no dispone de medidor energético ni intensidad eléctrica regional/horaria. Por ello no declara una puntuación SCI ni programación consciente de carbono. El indicador digital del informe compañero usa factores didácticos explícitos y bytes observados.
 
 ### 2.3 W3C Web Sustainability Guidelines (WSG)
 
-WSG ofrece pautas para planear, desarrollar y operar productos digitales. Contempla eficiencia de medios y transferencia, documentación reutilizable, presupuestos de desempeño/impacto y consideraciones de accesibilidad, privacidad y operación.
-
-**Aplicación local:** lazy loading, caché selectiva, compresión, paginación, inventario reproducible de artefactos y documentación de límites. No se declara conformidad parcial o total: se requiere evaluar criterios aplicables y mantener evidencia de cada uno.
+Las prácticas relacionadas incluyen medios adecuados, reducción de transferencia, reutilización de recursos, accesibilidad, privacidad y presupuestos de rendimiento. No se atribuyen números de pautas no contrastados ni conformidad integral con WSG.
 
 ## 3. Buenas prácticas de backend y datos
 
 ### 3.1 Consultas PostgreSQL/PostGIS y SQLAlchemy
 
-- Seleccionar solo las columnas que consume la operación (`load_only`, columnas explícitas o agregaciones SQL cuando sea adecuado).
-- Cargar relaciones de forma explícita para evitar N+1; revisar consultas con planes antes de agregar índices.
-- Limitar y ordenar de forma estable los listados que crecen. Usar cursores para historiales y límites máximos en API.
-- Evitar extraer filas completas si basta una columna o agregado. Aplicar filtros en SQL y validar cardinalidad con datos representativos.
-- No crear ni cambiar índices/esquema sin revisión de planes, migración y autorización del proyecto.
-
-**Evidencia actual:** proyección de campos de indicadores, detección de duplicados acotada a los códigos importados, jornadas con tamaño de página acotado e historiales con cursor. **Pendiente:** planes y latencias de PostgreSQL con volumen de operación.
+Seleccionar columnas necesarias, cargar relaciones explícitamente y revisar cardinalidad para evitar N+1. Usar límites y orden estable en listados; conservar filtros en SQL. Los índices de jornada, solución activa, bitácora y geometría se aplican mediante migraciones idempotentes. Los planes de consulta sobre datos sintéticos no sustituyen el perfil de producción. No ejecutar restauraciones destructivas de fixtures fuera de bases descartables identificadas.
 
 ### 3.2 Cómputo y dependencias de red
 
-- Mantener I/O y cálculos síncronos intensivos fuera del event loop de FastAPI.
-- Establecer un presupuesto total que incluya preparación de matrices y búsqueda; propagar timeout/error recuperable a la API.
-- Acotar concurrencia y cola de trabajo para que un aumento de solicitudes no cree consumo ilimitado de CPU/memoria.
-- Agrupar llamadas de red cuando el servicio lo permita; registrar fallos sin persistir payloads sensibles.
-- En integraciones externas, controlar timeout, dimensiones, estado HTTP, datos nulos y ruta alternativa.
-
-**Evidencia actual:** OSRM Table en bloques y worker con una ranura por proceso. **Pendiente:** perfil de duración/calidad y prueba de carga con OSRM real. El 503 de saturación es recuperable, pero debe verificarse en el flujo de usuario.
+Ejecutar el algoritmo genético en worker acotado, incluir preparación OSRM en el presupuesto, agrupar matrices por bloques y tratar timeout/saturación como errores recuperables. Diferenciar distancia vial y geodésica. Preservar factibilidad, asignación única y entregas completadas al reoptimizar. El escenario sintético 150 × 15 no garantiza los mismos tiempos en cualquier distribución geográfica.
 
 ### 3.3 API, seguridad y almacenamiento
 
-- Mantener caché compartida desactivada para respuestas autenticadas o de usuario (`private, no-store`).
-- Mantener tiempos de espera y límites explícitos; no devolver pilas de error ni datos personales en logs.
-- Mantener HTTPS en el despliegue público y revisar proxy WebSocket/API en cada entorno.
-- Preservar autorización por rol en el servidor aunque la UI oculte acciones.
-- Versionar contratos de paginación. El endpoint de jornada ahora devuelve un objeto con metadatos en lugar de un array; coordinar su adopción con cualquier consumidor externo.
+Mantener RBAC en servidor, respuestas privadas sin caché compartida, validación de payloads y ausencia de trazas sensibles. Respetar unidades de combustible y factores históricos. Conservar transacciones y bloqueo de migraciones. El perfil público exige HTTPS y secretos externos; las comprobaciones locales HTTP no acreditan TLS de producción.
 
 ## 4. Buenas prácticas de frontend
 
-- Importar pantallas y módulos de peso bajo demanda con `React.lazy`/`Suspense`; revisar el grafo de importación de cada entrada.
-- Añadir dependencias solo cuando resuelven una necesidad real y revisar imports antes de conservarlas.
-- Cancelar o ignorar solicitudes obsoletas al cambiar filtros, desmontar vistas o iniciar una lectura nueva.
-- Servir assets con nombre versionado y caché inmutable; revalidar HTML, manifest y Service Worker.
-- No almacenar en Service Worker respuestas privadas, APIs mutables o recursos de terceros sin una política explícita.
-- Preservar accesibilidad, legibilidad, navegación móvil y tiempos de interacción; reducción de bytes no sustituye una evaluación UX.
-- Optimizar imágenes propias con dimensiones y formatos adecuados al dispositivo cuando existan; no procesar ni cachear teselas de terceros por cuenta del proyecto.
-
-**Evidencia actual:** carga diferida, cancelación de lecturas de indicadores, cache shell selectiva, compresión/caché Nginx. **Pendiente:** auditoría real de teclado/lectores, dispositivos lentos y modo offline.
+Usar `React.lazy`/`Suspense` para módulos secundarios, CSS cartográfico bajo demanda y dependencias justificadas. Cancelar lecturas obsoletas. Versionar assets y Service Worker; no cachear API o teselas. IndexedDB conserva solo datos del ámbito del conductor y operaciones pendientes con identificador estable. No reemplazar la cola completa al confirmar una operación. Mantener etiquetas, foco, controles principales de 48 px y alternativa tabular del mapa.
 
 ## 5. Integración continua y calidad
 
-La CI del repositorio instala las dependencias backend de desarrollo, audita dependencias runtime, ejecuta pytest con cobertura, instala frontend con `npm ci`, ejecuta Vitest, compila y verifica el Service Worker e inventario de build. Son gates de calidad de código; su presencia no implica que la ejecución actual haya pasado.
+`ci.yml` instala con lockfiles, ejecuta lint, análisis estático, build, auditorías de dependencias/secretos y comprobaciones de SW y enlaces. `tests.yml` integra PostGIS, pytest, Vitest y Playwright en tres navegadores, almacena reportes y puede exigir Sonar. `deploy-production.yml` depende de calidad y pruebas; usa Secrets, copia de seguridad, migraciones y comprobación HTTPS. `green-audit.yml` ejecuta tres mediciones Lighthouse y conserva los informes. No se acredita ejecución remota de estos workflows.
 
-| Control | Evidencia configurada | Criterio para mantenerlo |
+### 5.1 Presupuesto de rendimiento
+
+| Indicador | Criterio | Resultado local y alcance |
 |---|---|---|
-| Instalación reproducible frontend | `npm ci`, lockfile versionado | No depender de módulos instalados localmente sin registrar. |
-| Backend runtime/dev separado | `pyproject.toml`, `backend/requirements.txt` | Mantener solo dependencias de ejecución en la imagen productiva; conservar XLSX porque es funcionalidad activa. |
-| Pruebas frontend/backend | Vitest y pytest en CI | Revisar resultado de CI para cada cambio; no omitir fallas. |
-| Build y auditoría de assets | `npm run build`, `scripts/audit-green-build.mjs` | Revisar existencia, tamaño, grafo y precache. Añadir umbrales solo desde baseline estable. |
-| Service Worker | `scripts/test-service-worker.mjs` en CI | Complementar simulación con navegación E2E real para claims offline. |
-| Dependencias | `pip-audit` sobre requisitos productivos y auditoría npm de instalación | Investigar advisories; actualizar lockfiles de forma revisable. |
-
-### 5.1 Presupuesto provisional de rendimiento
-
-Para que la primera versión tenga criterios cuantitativos de revisión, se proponen los siguientes presupuestos **estimados**. Son metas de planificación, no resultados ya alcanzados. Se basan en el tamaño de build disponible y en un escenario de móvil Android medio, caché fría y 4G variable; el equipo debe ajustarlos después de obtener Lighthouse y trazas reales.
-
-| Indicador | Presupuesto inicial propuesto | Estado actual conocido |
-|---|---:|---|
-| HTML + JavaScript inicial + CSS con Gzip | ≤80 KB | ~61 KB aproximados calculados a partir de artefactos actuales. |
-| Lighthouse Performance móvil | ≥70/100 | Aún no medido; estimación de la primera versión 64–78/100. |
-| FCP | ≤2,8 s | Estimación 1,7–2,8 s; no instrumentado. |
-| LCP | ≤4,0 s | Estimación 2,8–4,5 s; el mapa puede exceder el presupuesto. |
-| TBT | ≤400 ms | Estimación 190–430 ms; medir en los dispositivos objetivo. |
-| CLS | ≤0,15 | Estimación 0,05–0,15; validar visualmente las pantallas. |
-| p95 de primera página de jornada | ≤650 ms | Estimación 250–650 ms suponiendo BD cercana y baja concurrencia. |
-| Escenario digital ilustrativo | 0,1125 → 0,1013 g CO₂e/visita para 1 000 visitas | Solo cálculo con supuestos didácticos del informe acompañante; no es huella del proyecto ni meta verificada. |
-
-El presupuesto de LCP/TBT queda intencionalmente algo más amplio que un objetivo ideal porque la cartografía y las condiciones de red pueden dominar la experiencia. Debe revisarse tras 3–5 ejecuciones comparables en móvil y usar mediana/rango; no marcar como cumplido usando solo la estimación.
+| Lighthouse Performance | ≥80/100 en ingreso | Mediana 99/100 de tres ejecuciones móviles. |
+| Lighthouse Accessibility | 100 en ingreso | Mediana 100/100; no equivale a conformidad WCAG completa. |
+| FCP / LCP | Registrar y controlar regresiones | 810.0 / 1951.0 ms, ingreso frío con throttling simulado. |
+| TBT / CLS | Registrar y controlar regresiones | 0.0 ms / 0.0000. |
+| API ordinaria | Media <500 ms en escenario probado | Diez sondas por navegador; cifras y ventana en informe Playwright. |
+| Generación / reoptimización | ≤45 s / ≤30 s | Escenario sintético reproducible, OSRM desactivado; alcance detallado en informe Playwright. |
+| CO₂e digital | Método y unidades explícitos | 0.023694 g/visita modelados por transferencia; no energía medida. |
 
 ## 6. Matriz de mapeo: estándares, optimizaciones y evidencia
 
-| Área | Calidad de producto relacionada | GSF/WSG relacionado | Evidencia en EcoLogística | Brecha de aceptación |
+| Área | Calidad de producto relacionada | GSF/WSG relacionado | Evidencia en EcoLogística | Límite |
 |---|---|---|---|---|
-| Consultas y campos | Eficiencia de desempeño, mantenibilidad | Menos procesamiento/transferencia | Proyección de indicadores y filtro de códigos de importación | Planes y latencias reales. |
-| Paginación | Eficiencia, interacción | Entrega de datos a escala necesaria | Jornada e historiales paginados | API externa y uso en grandes volúmenes. |
-| Medios | Eficiencia, interacción | Optimización de medios | No hay imágenes raster propias identificadas; SVG y tiles externos | Reevaluar al añadir assets propios. |
-| Lazy loading | Desempeño, mantenibilidad | Menor trabajo/descarga inicial | Ocho pantallas en chunks | Auditoría navegador por ruta/rol. |
-| Dependencias | Mantenibilidad, seguridad | Uso eficiente de software | Recharts retirado; runtime/dev separado | Revisiones periódicas de uso y avisos. |
-| Solicitudes/cómputo | Desempeño, fiabilidad | Eficiencia energética | AbortController, OSRM Table, worker acotado | Carga, rutas y CPU medidos en entorno real. |
-| Caché | Desempeño, fiabilidad, seguridad | Evitar transferencia repetida | SW versionado y políticas por recurso | Actualización, privacidad y reconexión E2E. |
-| Compresión | Desempeño, capacidad | Eficiencia de red | Gzip y ETag verificados en contenedor | Verificar API tras proxy y tráfico representativo. |
+| Consultas e índices | Eficiencia, mantenibilidad | Menor procesamiento | Proyecciones, filtros e índices migrados; EXPLAIN en datos sintéticos | No carga productiva. |
+| Paginación | Eficiencia, capacidad | Entrega de datos necesaria | Jornada e historiales paginados | Perfil con volumen operativo pendiente. |
+| Medios | Eficiencia, interacción | Optimización de medios | SVG; comprobantes privados y limitados | No hay banners raster propios que convertir. |
+| Carga diferida | Desempeño, modularidad | Menor descarga inicial | Pantallas y CSS cartográfico bajo demanda | La precarga offline consume bytes adicionales. |
+| Dependencias | Mantenibilidad, seguridad | Eficiencia de recursos | Runtime/dev separados; imagen sin paquetes geográficos innecesarios | SCA puntual no garantiza ausencia futura de avisos. |
+| Solicitudes/cómputo | Desempeño, fiabilidad | Eficiencia energética | AbortController, WebSocket, OSRM Table y worker | No energía medida ni prueba de carga hostil. |
+| Caché | Desempeño, seguridad | Reutilización de transferencia | SW versionado, assets inmutables, API privada | Caché fría no representa todas las sesiones. |
+| Compresión | Desempeño, capacidad | Eficiencia de red | Gzip, ETag y límites de respuesta | No se atribuye Brotli. |
 
 ## 7. Criterios de aceptación para la siguiente revisión
 
-1. CI completa en rama objetivo con backend/PostGIS, frontend y auditoría de dependencias sin fallos no justificados.
-2. Recorrido de permisos y flujos principales con consola sin errores, sin regresión visual y con funcionalidad preservada.
-3. Paginación consistente (sin omisiones/duplicados bajo altas concurrentes razonables) y contrato de jornada confirmado con consumidores.
-4. Prueba de actualización del SW, disponibilidad offline de ruta previamente descargada y sincronización de entregas sin duplicados.
-5. Perfil de navegador reproducible por ruta con bytes transferidos, solicitudes, LCP/INP/CLS y estado de caché; guardar informes de Lighthouse y reemplazar los rangos de planeación del apartado 5.1.
-6. Latencias/recursos de API, consultas y solver medidos con datos de prueba representativos; derivar presupuestos de desempeño de esos resultados.
-7. Toda afirmación ambiental usa método, unidad, límite del sistema, factor, origen y fecha; separar dato medido de estimación.
-8. Cambios de esquema/índices se proponen aparte con evidencia y aprobación del proyecto.
+Conservar verificaciones reproducibles sin ocultar fallos, evaluar pantallas autenticadas con cartografía externa y dispositivos lentos, y completar lector de pantalla/zoom. Para afirmar huella de operación se necesitan energía atribuible, intensidad de carbono identificada y unidad funcional acordada. La aceptación del equipo, revisión por par y despliegue público requieren registros reales. Los resultados de transporte y software deben mantenerse separados.
 
 ## 8. Referencias
 
-- [ISO/IEC 25010:2023 — Product quality model](https://www.iso.org/standard/78176.html). Modelo de calidad de producto para TIC y software; la relación descrita aquí no es una evaluación de conformidad.
-- [W3C Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/). Guía para diseñar, desarrollar y operar productos digitales sostenibles.
-- [Green Software Foundation — Learn Green Software](https://learn.greensoftware.foundation/introduction/). Material sobre eficiencia energética, consciencia de carbono, eficiencia de hardware, medición y competencias relacionadas.
-- [Informe de reducción del impacto ambiental](01%20Informe%20de%20reduccion%20del%20impacto%20ambiental%20V_1_0_0.md). Auditoría y evidencia técnica específica de esta versión del proyecto.
+- [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html).
+- [Green Software Foundation — SCI](https://greensoftware.foundation/standards/sci/).
+- [W3C Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/).
+- [Informe de reducción del impacto ambiental](01%20Informe%20de%20reduccion%20del%20impacto%20ambiental%20V_1_0_0.md).
+
+[← Volver al README principal](../../../README.md)

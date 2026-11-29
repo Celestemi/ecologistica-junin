@@ -1,26 +1,5 @@
 # 03. Revisión del Sprint V_1_0_1.md
 
-<!-- complemento-r4:inicio -->
-> **Complementación documental r4 — 17/11/2026.** El apartado siguiente aporta propuestas y datos simulados para completar vacíos. No declara nuevas pruebas, gastos ni aprobaciones reales. [Escenario común](../../COMPLEMENTO_CONTEXTUAL_DEL_PROYECTO.md).
-
-## Complementación r4: guion de revisión y decisión de aceptación
-
-Se propone una revisión de 30 minutos: contexto y alcance (5), acceso/flota/importación (10), ventanas/ubicación/errores (10) y decisión (5). Participan por rol PM, Backend, Frontend, QA y evaluador; la fecha propuesta es 27/11/2026 dentro de la revisión consolidada, sin afirmar una sesión histórica.
-
-| Criterio | Demostración propuesta | Registro necesario |
-|---|---|---|
-| Integridad | Importar el mismo identificador dos veces. | Una entidad persistida y respuesta explícita de duplicado. |
-| Acceso | Conductor intenta una operación de administración. | Rechazo y registro de seguridad sin datos sensibles. |
-| Datos geográficos | Guardar, cerrar y reabrir un punto. | Coordenadas y marcador persistentes. |
-| Calidad | Revisar pruebas, cobertura, revisión y staging de una misma versión. | Evidencia vinculada a cada condición de DoD. |
-
-Se propone una ficha con criterio, observado, evidencia, revisor y decisión: aceptado, rechazado o condicionado con alcance. Una suite preparada o un workflow escrito no sustituye ejecución remota; no se añaden números de PR, aprobaciones o corridas inventados.
-<!-- complemento-r4:fin -->
-
----
-
-
-> **Control de versiones:** sustituye a `03_revision_del_sprint_v_1_0_0.md` (2026-10-26). La V_1_0_0 declaraba 100 % SP y DoD cumplida; esta versión alinea el acta con el código y con **REPORTE_VERIFICACION_DOD_SPRINT_1.md — fuente histórica no localizada**.
 
 # Revisión del sprint
 
@@ -67,17 +46,27 @@ Leyenda de **estado final:** *Implementado* = entregable técnico en repo; *Done
 
 ### Registro histórico (V_1_0_0)
 
-La revisión **V_1_0_0** describió una *Sprint Demo* en staging con escenarios de fuerza bruta, RBAC auditor, flota, importación de 150 pedidos y restricciones por placa. Ese texto se **conserva como acta académica previa** pero **no constituye evidencia verificable** en el repositorio al 2026-10-26 (sin artefactos de despliegue, grabación ni acta firmada adjunta).
+La revisión previa describió una demostración de acceso, flota, importación de 150 pedidos y restricciones por placa. Al 26/10/2026 no se dispone de artefactos de despliegue, grabación ni acta firmada que la sustenten.
 
 ### Evidencia verificable disponible (2026-10-26)
 
 1. **Inspección de código y OpenAPI:** endpoints de auth, flota, jornada/import, restricciones-placa, PATCH pedidos registrados en routers FastAPI (`/docs`).
 2. **Pruebas automatizadas:** inventario en `REPORTE_VERIFICACION_DOD_SPRINT_1.md` §3; 13 tests pasaron sin BD; integración pendiente de PostGIS.
-3. **CI definida:** `.github/workflows/ci.yml` (backend + frontend + Sonar opcional + job staging manual) — **ejecución remota no verificada** en la auditoría.
-
-**Observación:** cualquier demostración presencial posterior debe documentarse con fecha, ambiente y asistentes en anexo; no se sustituye por este párrafo.
+3. **CI definida:** `.github/workflows/ci.yml` (backend + frontend + Sonar opcional + job staging manual) — **ejecución remota no verificada** en la verificación del sprint.
 
 ---
+
+Se propone una revisión de 30 minutos: contexto y alcance (5), acceso/flota/importación (10), ventanas/ubicación/errores (10) y decisión (5). Participan por rol PM, Backend, Frontend, QA y evaluador; la fecha propuesta es 27/11/2026 dentro de la revisión consolidada, sin afirmar una sesión histórica.
+
+| Criterio | Demostración propuesta | Registro necesario |
+|---|---|---|
+| Integridad | Importar el mismo identificador dos veces. | Una entidad persistida y respuesta explícita de duplicado. |
+| Acceso | Conductor intenta una operación de administración. | Rechazo y registro de seguridad sin datos sensibles. |
+| Datos geográficos | Guardar, cerrar y reabrir un punto. | Coordenadas y marcador persistentes. |
+| Calidad | Revisar pruebas, cobertura, revisión y staging de una misma versión. | Evidencia vinculada a cada condición de DoD. |
+
+Se propone registrar criterio, resultado observado, evidencia, revisor y decisión: aceptado, rechazado o condicionado con alcance.
+
 
 ## Pendientes
 
@@ -102,6 +91,7 @@ Ver **REPORTE_VERIFICACION_DOD_SPRINT_1.md — fuente histórica no localizada**
 
 ## Referencias
 
+
 | Artefacto | Enlace |
 |-----------|--------|
 | Informe de estado | `01_informe_de_estado_del_proyecto_v_1_0_1.md` |
@@ -113,13 +103,3 @@ Ver **REPORTE_VERIFICACION_DOD_SPRINT_1.md — fuente histórica no localizada**
 ---
 
 [← Volver al README](../../../README.md)
-
-
-## Referencias históricas pendientes — aclaración del 17/11/2026
-
-Los enlaces siguientes apuntaban a archivos ausentes del repositorio. Se conservan sus destinos originales para trazabilidad, sin presentarlos como evidencia comprobada ni reconstruir documentos históricos:
-
-- `../../../Auditorias-EcoLogistica/03_Reportes_Verificacion/REPORTE_VERIFICACION_DOD_SPRINT_1.md`
-- `../../../Auditorias-EcoLogistica/02_Planes_Implementacion/PLAN_IMPLEMENTACION_SPRINT_1.md`
-
-[Revisión de datos y límites](../../REVISION_DATOS_Y_MEJORAS.md). El texto anterior conserva su corte histórico; esta aclaración no prueba aceptación ni ejecución de las actividades referidas.

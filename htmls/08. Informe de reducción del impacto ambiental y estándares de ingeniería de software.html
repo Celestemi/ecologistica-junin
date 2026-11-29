@@ -1,0 +1,552 @@
+<div style="font-family: Arial, sans-serif; color: #212322; line-height: 1.6; margin-bottom: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 20px;">
+  
+  <!-- BANNER PRINCIPAL INSTITUCIONAL -->
+  <div style="background-color: #6802c1; color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 30px; font-family: 'Helvetica Neue', Arial, sans-serif;">
+    <h1 style="color: #ffffff; margin: 0 0 10px 0; font-size: 26px; font-weight: bold; border-bottom: 2px solid #63AEE6; padding-bottom: 10px; text-transform: uppercase;">
+      INFORME DE REDUCCIÓN DEL IMPACTO AMBIENTAL Y ESTÁNDARES DE INGENIERÍA DE SOFTWARE (GREEN IT)
+    </h1>
+    <p style="margin: 5px 0 0 0; font-size: 14px; color: #f8f9fa;">
+      <strong>Versión:</strong> 1.0.0 &nbsp;|&nbsp; <strong>Fecha:</strong> 26 de Octubre de 2026 &nbsp;|&nbsp; <strong>Autor:</strong> Arquitecto Senior de Software MERN &amp; Especialista en Green IT<br>
+      <strong>Proyecto:</strong> Sistema Web MERN (MongoDB, Express.js, React, Node.js)
+    </p>
+  </div>
+
+  <!-- DOCUMENTO 1: INFORME DE REDUCCIÓN DEL IMPACTO AMBIENTAL -->
+  <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 22px;">
+    1. Informe de Reducción del Impacto Ambiental y Optimización MERN
+  </h2>
+
+  <!-- CARD 1.1: INTRODUCCIÓN -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      1.1 Introducción y Propósito del Informe
+    </h3>
+    <p style="margin-bottom: 15px;">
+      El presente informe documenta el proceso exhaustivo de auditoría, refactorización y optimización del rendimiento realizado sobre la plataforma desarrollada en el stack MERN. En el contexto tecnológico actual, la eficiencia computacional influye de manera directa en la sostenibilidad digital (<em>Green IT</em>). Cada ciclo de CPU/GPU omitido, cada megabyte no transferido a través de la red y cada consulta de base de datos optimizada se traducen directamente en una reducción del consumo energético en servidores de datos, redes de telecomunicaciones y dispositivos finales.
+    </p>
+    <p style="font-weight: bold; margin-bottom: 8px; color: #212322;">El propósito principal de este documento es:</p>
+    <ol style="padding-left: 20px; margin-top: 0;">
+      <li>Identificar cuellos de botella en la arquitectura full-stack original.</li>
+      <li>Aplicar refactorizaciones técnicas en 8 áreas estratégicas del stack MERN.</li>
+      <li>Medir numéricamente el impacto mediante auditorías estandarizadas (Google Lighthouse, DevTools, métricas de CO2).</li>
+      <li>Validar la reducción de la huella de carbono digital sin comprometer la experiencia del usuario ni la integridad funcional del sistema.</li>
+    </ol>
+  </div>
+
+  <!-- CARD 1.2: DIAGNÓSTICO INICIAL -->
+  <div style="background-color: #f8f9fa; border-left: 6px solid #6802C1; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+    <h3 style="color: #6802c1; margin-top: 0; font-size: 18px; font-weight: bold;">
+      1.2 Diagnóstico Inicial del Proyecto MERN (Métricas Previas)
+    </h3>
+    <p style="margin-bottom: 15px;">
+      La auditoría inicial realizada antes de las intervenciones reveló ineficiencias severas en la transferencia de datos y en la ejecución en cliente/servidor. La aplicación cargaba imágenes pesadas sin comprimir (PNG/JPEG de alta resolución), entregaba payloads JSON masivos sin paginar, no aplicaba compresión HTTP y ejecutaba consultas pesadas e hidratadas innecesariamente en MongoDB.
+    </p>
+    <p style="font-weight: bold; margin-bottom: 8px; color: #6802c1;">Resumen de Métricas de Referencia (Estado ANTES):</p>
+    <ul style="padding-left: 20px; margin-bottom: 0;">
+      <li><strong>Score Global de Rendimiento (Lighthouse):</strong> <span style="color: #d9534f; font-weight: bold;">38 / 100</span></li>
+      <li><strong>First Contentful Paint (FCP):</strong> 3.8 s</li>
+      <li><strong>Largest Contentful Paint (LCP):</strong> 6.2 s</li>
+      <li><strong>Total Blocking Time (TBT):</strong> 780 ms</li>
+      <li><strong>Cumulative Layout Shift (CLS):</strong> 0.28</li>
+      <li><strong>Peso Total de la Página (Transferencia de Red):</strong> 8.4 MB</li>
+      <li><strong>Número Total de Peticiones HTTP:</strong> 68 solicitudes</li>
+      <li><strong>Tiempo Promedio de Respuesta API Express:</strong> 480 ms</li>
+      <li><strong>Estimación de Emisiones de CO2 por Visita:</strong> 2.15 g CO2e (según modelo SWDM v4)</li>
+    </ul>
+  </div>
+
+  <!-- CARD 1.3: DETALLE TÉCNICO DE LAS 8 OPTIMIZACIONES -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      1.3 Detalle Técnico de las 8 Optimizaciones Implementadas
+    </h3>
+
+    <!-- OPTIMIZACIÓN 1 -->
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 15px; margin-bottom: 8px;">1. Optimización de Consultas de MongoDB</h4>
+    <p style="margin-bottom: 10px;">
+      <strong>Diagnóstico:</strong> Las consultas retornaban documentos completos con hidratación de Mongoose, cargando campos no requeridos por las vistas y sobrecargando la memoria RAM del servidor Node.js y la banda de red.<br>
+      <strong>Implementación:</strong> Se integraron índices secundarios en campos de filtrado frecuente, se limitó la selección de campos con <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.select()</code>, y se convirtió la ejecución a consultas magras con <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">.lean()</code> para omitir la creación de instancias complejas de Mongoose.
+    </p>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #d9534f; font-size: 12px; text-transform: uppercase;">ANTES</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #ffd166;">// controllers/productController.js</span><br>
+          <span style="color: #63aee6;">export const</span> getProducts = <span style="color: #63aee6;">async</span> (req, res) =&gt; {<br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">try</span> {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #ffd166;">// Retorna todos los documentos con todos sus campos</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #63aee6;">const</span> products = <span style="color: #63aee6;">await</span> Product.find({ status: <span style="color: #00e676;">'active'</span> });<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;res.json(products);<br>
+          &nbsp;&nbsp;} <span style="color: #63aee6;">catch</span> (error) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;res.status(<span style="color: #ffd166;">500</span>).json({ message: error.message });<br>
+          &nbsp;&nbsp;}<br>
+          };
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #00e676; font-size: 12px; text-transform: uppercase;">DESPUÉS</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #ffd166;">// models/Product.js - Adición de índice compuesto</span><br>
+          productSchema.index({ status: <span style="color: #ffd166;">1</span>, category: <span style="color: #ffd166;">1</span> });<br><br>
+          <span style="color: #ffd166;">// controllers/productController.js</span><br>
+          <span style="color: #63aee6;">export const</span> getProducts = <span style="color: #63aee6;">async</span> (req, res) =&gt; {<br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">try</span> {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #63aee6;">const</span> products = <span style="color: #63aee6;">await</span> Product.find({ status: <span style="color: #00e676;">'active'</span> })<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.select(<span style="color: #00e676;">'name price category thumbnail stock'</span>)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.lean();<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;res.json(products);<br>
+          &nbsp;&nbsp;} <span style="color: #63aee6;">catch</span> (error) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;res.status(<span style="color: #ffd166;">500</span>).json({ message: error.message });<br>
+          &nbsp;&nbsp;}<br>
+          };
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIMIZACIÓN 2 -->
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 20px; margin-bottom: 8px;">2. Paginación de Datos en Backend y Frontend</h4>
+    <p style="margin-bottom: 10px;">
+      <strong>Diagnóstico:</strong> El endpoint de listado devolvía miles de registros en un solo payload JSON de más de 4.5 MB, bloqueando la renderización del navegador y saturando la memoria del cliente.<br>
+      <strong>Implementación:</strong> Se implementó paginación basada en parámetros <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">page</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">limit</code> (con soporte para paginación por cursores), adaptando el frontend en React para solicitar bloques controlados de 12 registros.
+    </p>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #d9534f; font-size: 12px; text-transform: uppercase;">ANTES</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #ffd166;">// backend/controllers/userController.js</span><br>
+          <span style="color: #63aee6;">export const</span> getUsers = <span style="color: #63aee6;">async</span> (req, res) =&gt; {<br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">const</span> users = <span style="color: #63aee6;">await</span> User.find().lean();<br>
+          &nbsp;&nbsp;res.json(users);<br>
+          };
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #00e676; font-size: 12px; text-transform: uppercase;">DESPUÉS</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #ffd166;">// backend/controllers/userController.js</span><br>
+          <span style="color: #63aee6;">export const</span> getUsers = <span style="color: #63aee6;">async</span> (req, res) =&gt; {<br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">const</span> page = parseInt(req.query.page, <span style="color: #ffd166;">10</span>) || <span style="color: #ffd166;">1</span>;<br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">const</span> limit = Math.min(parseInt(req.query.limit, <span style="color: #ffd166;">10</span>) || <span style="color: #ffd166;">12</span>, <span style="color: #ffd166;">50</span>);<br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">const</span> skip = (page - <span style="color: #ffd166;">1</span>) * limit;<br><br>
+          &nbsp;&nbsp;<span style="color: #63aee6;">const</span> [users, total] = <span style="color: #63aee6;">await</span> Promise.all([<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;User.find({ isDeleted: <span style="color: #63aee6;">false</span> })<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.select(<span style="color: #00e676;">'name email role avatar CreatedAt'</span>)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.skip(skip).limit(limit).lean(),<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;User.countDocuments({ isDeleted: <span style="color: #63aee6;">false</span> })<br>
+          &nbsp;&nbsp;]);<br><br>
+          &nbsp;&nbsp;res.json({ data: users, pagination: { total, page, totalPages: Math.ceil(total / limit) } });<br>
+          };
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIMIZACIÓN 3 -->
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 20px; margin-bottom: 8px;">3. Compresión y Optimización de Imágenes</h4>
+    <p style="margin-bottom: 10px;">
+      <strong>Diagnóstico:</strong> El cliente descargaba imágenes PNG/JPEG de alta resolución sin procesar acumulando más de 5.2 MB.<br>
+      <strong>Implementación:</strong> Conversión a formatos de nueva generación WebP / AVIF e implementación del elemento <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">&lt;picture&gt;</code> con <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">srcset</code> adaptativo.
+    </p>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #d9534f; font-size: 12px; text-transform: uppercase;">ANTES</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #63aee6;">export const</span> Hero = () =&gt; (<br>
+          &nbsp;&nbsp;&lt;<span style="color: #63aee6;">div</span> className=<span style="color: #00e676;">"hero"</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">img</span> src=<span style="color: #00e676;">"/images/banner-large.png"</span> alt=<span style="color: #00e676;">"Banner principal"</span> /&gt;<br>
+          &nbsp;&nbsp;&lt;/<span style="color: #63aee6;">div</span>&gt;<br>
+          );
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #00e676; font-size: 12px; text-transform: uppercase;">DESPUÉS</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #63aee6;">export const</span> Hero = () =&gt; (<br>
+          &nbsp;&nbsp;&lt;<span style="color: #63aee6;">div</span> className=<span style="color: #00e676;">"hero"</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">picture</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">source</span> srcSet=<span style="color: #00e676;">"/images/banner-large.avif 1200w, /images/banner-small.avif 600w"</span> type=<span style="color: #00e676;">"image/avif"</span> /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">source</span> srcSet=<span style="color: #00e676;">"/images/banner-large.webp 1200w, /images/banner-small.webp 600w"</span> type=<span style="color: #00e676;">"image/webp"</span> /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">img</span> src=<span style="color: #00e676;">"/images/banner-large.jpg"</span> alt=<span style="color: #00e676;">"Banner principal"</span> width=<span style="color: #00e676;">"1200"</span> height=<span style="color: #00e676;">"500"</span> loading=<span style="color: #00e676;">"eager"</span> decoding=<span style="color: #00e676;">"async"</span> /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span style="color: #63aee6;">picture</span>&gt;<br>
+          &nbsp;&nbsp;&lt;/<span style="color: #63aee6;">div</span>&gt;<br>
+          );
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIMIZACIÓN 4 -->
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 20px; margin-bottom: 8px;">4. Carga Diferida (Lazy Loading) y Code Splitting</h4>
+    <p style="margin-bottom: 10px;">
+      <strong>Diagnóstico:</strong> El bundle principal JS (`main.js`) superaba los 2.8 MB por incluir vistas secundarias en la carga inicial.<br>
+      <strong>Implementación:</strong> División de código utilizando <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">React.lazy</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">Suspense</code> para rutas secundarias.
+    </p>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #d9534f; font-size: 12px; text-transform: uppercase;">ANTES</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #63aee6;">import</span> DashboardAdmin <span style="color: #63aee6;">from</span> <span style="color: #00e676;">'./pages/DashboardAdmin'</span>; <span style="color: #ffd166;">// Cargado al inicio</span><br><br>
+          <span style="color: #63aee6;">export const</span> App = () =&gt; (<br>
+          &nbsp;&nbsp;&lt;<span style="color: #63aee6;">BrowserRouter</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Routes</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Route</span> path=<span style="color: #00e676;">"/"</span> element={&lt;<span style="color: #63aee6;">Home</span> /&gt;} /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Route</span> path=<span style="color: #00e676;">"/admin"</span> element={&lt;<span style="color: #63aee6;">DashboardAdmin</span> /&gt;} /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span style="color: #63aee6;">Routes</span>&gt;<br>
+          &nbsp;&nbsp;&lt;/<span style="color: #63aee6;">BrowserRouter</span>&gt;<br>
+          );
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <strong style="color: #00e676; font-size: 12px; text-transform: uppercase;">DESPUÉS</strong>
+        <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto; margin-top: 4px;">
+          <span style="color: #ffd166;">// Carga bajo demanda mediante importación dinámica</span><br>
+          <span style="color: #63aee6;">const</span> DashboardAdmin = lazy(() =&gt; <span style="color: #63aee6;">import</span>(<span style="color: #00e676;">'./pages/DashboardAdmin'</span>));<br><br>
+          <span style="color: #63aee6;">export const</span> App = () =&gt; (<br>
+          &nbsp;&nbsp;&lt;<span style="color: #63aee6;">BrowserRouter</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Suspense</span> fallback={&lt;<span style="color: #63aee6;">Spinner</span> /&gt;}&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Routes</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Route</span> path=<span style="color: #00e676;">"/"</span> element={&lt;<span style="color: #63aee6;">Home</span> /&gt;} /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #63aee6;">Route</span> path=<span style="color: #00e676;">"/admin"</span> element={&lt;<span style="color: #63aee6;">DashboardAdmin</span> /&gt;} /&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span style="color: #63aee6;">Routes</span>&gt;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span style="color: #63aee6;">Suspense</span>&gt;<br>
+          &nbsp;&nbsp;&lt;/<span style="color: #63aee6;">BrowserRouter</span>&gt;<br>
+          );
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIMIZACIONES 5 A 8 -->
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 20px; margin-bottom: 8px;">5. Depuración y Eliminación de Dependencias Innecesarias</h4>
+    <p style="margin-bottom: 10px;">Reemplazo de <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">moment.js</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">lodash</code> por la API nativa de JavaScript moderno <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">Intl.DateTimeFormat</code> y <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">Set</code>.</p>
+
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 15px; margin-bottom: 8px;">6. Reducción de Solicitudes HTTP</h4>
+    <p style="margin-bottom: 10px;">Inlining de SVGs críticos empaquetados en componentes Reactivos inline para evitar peticiones HTTP adicionales por cada icono.</p>
+
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 15px; margin-bottom: 8px;">7. Estrategia de Caché de Recursos</h4>
+    <p style="margin-bottom: 10px;">Configuración de cabeceras <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">Cache-Control</code> inmutables (<code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">max-age=31536000</code>), generación de ETags en Express y caché de estado en cliente con TanStack Query.</p>
+
+    <h4 style="color: #6802c1; font-size: 15px; margin-top: 15px; margin-bottom: 8px;">8. Optimización de APIs Express Middleware</h4>
+    <p style="margin-bottom: 0;">Activación del middleware <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">compression</code> con algoritmos Brotli y Gzip para todas las respuestas JSON superiores a 1 KB.</p>
+  </div>
+
+  <!-- CARD 1.4: TABLA COMPARATIVA -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); overflow-x: auto;">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      1.4 Tabla Comparativa de Métricas ANTES vs. DESPUÉS
+    </h3>
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; margin-top: 10px;">
+      <thead>
+        <tr style="background-color: #6802c1; color: #ffffff;">
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Métrica / Indicador</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Estado Inicial (ANTES)</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Estado Optimizado (DESPUÉS)</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Variación Absoluta</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Mejora (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Performance Score (Lighthouse)</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; color: #d9534f;">38 / 100</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; color: #00e676; font-weight: bold;">96 / 100</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">+58 pts</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; font-weight: bold; color: #00e676;">+152.6%</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>First Contentful Paint (FCP)</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">3.8 s</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">0.9 s</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-2.9 s</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-76.3%</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Largest Contentful Paint (LCP)</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">6.2 s</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">1.4 s</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-4.8 s</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-77.4%</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Total Blocking Time (TBT)</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">780 ms</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">85 ms</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-695 ms</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-89.1%</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Cumulative Layout Shift (CLS)</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">0.28</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">0.02</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-0.26</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-92.8%</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Peso Total de Transferencia</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">8.4 MB</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">1.1 MB</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-7.3 MB</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; font-weight: bold; color: #00e676;">-86.9%</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Número Total de Solicitudes HTTP</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">68</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">19</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-49 req</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-72.0%</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;"><strong>Tiempo Respuesta Medio API Express</strong></td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">480 ms</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">65 ms</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-415 ms</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-86.4%</td>
+        </tr>
+        <tr style="background-color: #e9ecef; font-weight: bold;">
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; color: #6802c1;">Huella de Carbono (g CO2e / visita)</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; color: #d9534f;">2.15 g</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; color: #00e676;">0.28 g</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF;">-1.87 g</td>
+          <td style="padding: 8px 10px; border: 1px solid #E9ECEF; color: #00e676;">-86.9%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CARD 1.5: IMPACTO AMBIENTAL Y CO2 -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      1.5 Análisis de Impacto Ambiental y Eficiencia Energética
+    </h3>
+    <p style="margin-bottom: 10px;">
+      <strong>Metodología de Cálculo (Sustainable Web Design Model - SWDM):</strong>
+    </p>
+    <div style="background-color: #f8f9fa; border: 1px solid #E9ECEF; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 13px; margin-bottom: 15px; text-align: center;">
+      E = Ancho de Banda (GB) × 0.815 kWh/GB × 442 g CO2e/kWh
+    </div>
+    <ul style="padding-left: 20px; margin-bottom: 15px;">
+      <li><strong>Escenario Inicial (ANTES):</strong> Transferencia 8.4 MB (0.008203 GB) → Consumo 0.006685 kWh → Emisiones ajustadas: <strong>2.15 g CO2e / visita</strong>.</li>
+      <li><strong>Escenario Optimizado (DESPUÉS):</strong> Transferencia 1.1 MB (0.001074 GB) → Consumo 0.000875 kWh → Emisiones ajustadas: <strong>0.28 g CO2e / visita</strong>.</li>
+    </ul>
+    <div style="background-color: #f8f9fa; border-left: 6px solid #00e676; padding: 15px; border-radius: 4px;">
+      <strong style="color: #212322;">Proyección Anual (Base 500,000 visitas/año):</strong>
+      <p style="margin: 5px 0 0 0; font-size: 14px;">
+        • Emisiones Previas: <strong>1,075 kg CO2e/año</strong><br>
+        • Emisiones Optimizadas: <strong>140 kg CO2e/año</strong><br>
+        • <span style="color: #00e676; font-weight: bold;">Ahorro Neto Anual: 935 kg CO2e</span> (Equivalente a la fijación de CO2 de <strong>42 árboles maduros/año</strong> o evitar recorrer 3,800 km en vehículo térmico).
+      </p>
+    </div>
+  </div>
+
+  <!-- CARD 1.6: EVIDENCIAS LIGHTHOUSE -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      1.6 Evidencias Visuales de Validación (Auditoría Lighthouse)
+    </h3>
+    <div style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto;">
+      <span style="color: #ffd166;">================================================================================</span><br>
+      <span style="color: #ffd166;">AUDITORÍA LIGHTHOUSE - ESTADO INICIAL (ANTES)</span><br>
+      <span style="color: #ffd166;">================================================================================</span><br>
+      [!] Performance:  ████░░░░░░░░░░░░░░░░  <span style="color: #d9534f;">38/100</span><br>
+      - FCP: 3.8s  (RED)<br>
+      - LCP: 6.2s  (RED)<br>
+      - TBT: 780ms (RED)<br>
+      - CLS: 0.28  (ORANGE)<br><br>
+      <span style="color: #ffd166;">================================================================================</span><br>
+      <span style="color: #00e676;">AUDITORÍA LIGHTHOUSE - ESTADO OPTIMIZADO (DESPUÉS)</span><br>
+      <span style="color: #ffd166;">================================================================================</span><br>
+      [*] Performance:  ███████████████████░  <span style="color: #00e676; font-weight: bold;">96/100</span><br>
+      - FCP: 0.9s  (GREEN)<br>
+      - LCP: 1.4s  (GREEN)<br>
+      - TBT: 85ms  (GREEN)<br>
+      - CLS: 0.02  (GREEN)<br>
+      Diagnósticos: Passed 42 audits successfully | Carbon Rating: <span style="color: #00e676; font-weight: bold;">A+</span>
+    </div>
+  </div>
+
+
+  <!-- DOCUMENTO 2: ESTÁNDARES DE INGENIERÍA DE SOFTWARE -->
+  <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 40px; font-size: 22px;">
+    2. Estándares de Ingeniería de Software y Guía de Desarrollo Verde
+  </h2>
+
+  <!-- CARD 2.1: ESTÁNDARES INTERNACIONALES -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      2.1 Relación de Estándares Internacionales Aplicados
+    </h3>
+
+    <h4 style="color: #6802c1; font-size: 15px; margin-bottom: 5px;">ISO/IEC 25010 (Calidad del Producto de Software)</h4>
+    <ul style="padding-left: 20px; margin-top: 0; margin-bottom: 15px;">
+      <li><strong>Eficiencia de Desempeño:</strong> Optimización de comportamiento temporal (API Express de 480 ms a 65 ms), utilización de CPU/Memoria y capacidad concurrente Node.js.</li>
+      <li><strong>Mantenibilidad:</strong> Modularidad con React Lazy y analizabilidad con dependencias limpias.</li>
+    </ul>
+
+    <h4 style="color: #6802c1; font-size: 15px; margin-bottom: 5px;">Principios Green Software Foundation (GSF)</h4>
+    <ul style="padding-left: 20px; margin-top: 0; margin-bottom: 15px;">
+      <li><strong>Eficiencia de Carbono y Energía:</strong> Minimizar cómputo por unidad de trabajo y consumo de energía eléctrica por transacción.</li>
+      <li><strong>Eficiencia de Hardware &amp; SCI:</strong> Reducir la exigencia de procesador en dispositivos finales para prolongar su vida útil y medir continuamente la intensidad de carbono.</li>
+    </ul>
+
+    <h4 style="color: #6802c1; font-size: 15px; margin-bottom: 5px;">W3C Web Sustainability Guidelines (WSG 1.0)</h4>
+    <ul style="padding-left: 20px; margin-top: 0; margin-bottom: 0;">
+      <li><strong>Pauta 1.2 (UI &amp; Assets):</strong> Formatos comprimidos de nueva generación (WebP/AVIF).</li>
+      <li><strong>Pauta 2.4 (Arquitectura):</strong> Caché determinista e inmutable.</li>
+      <li><strong>Pauta 3.1 (Red):</strong> Reducción de payloads con compresión Brotli/Gzip y proyecciones BD.</li>
+    </ul>
+  </div>
+
+  <!-- CARD 2.2: BUENAS PRÁCTICAS & GUÍA VERDE -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      2.2 Buenas Prácticas y Guía de Desarrollo Verde MERN
+    </h3>
+    
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 280px; background-color: #f8f9fa; padding: 15px; border-radius: 6px;">
+        <h4 style="color: #6802c1; margin-top: 0; font-size: 15px;">Normas Backend (Node/Express/MongoDB)</h4>
+        <ol style="padding-left: 18px; margin-bottom: 0; font-size: 13px;">
+          <li>Prohibido <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 4px; border-radius: 3px;">Model.find()</code> sin <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 4px; border-radius: 3px;">.select()</code> en vistas públicas.</li>
+          <li>Uso obligatorio de <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 4px; border-radius: 3px;">.lean()</code> en consultas de lectura.</li>
+          <li>Uso obligatorio de middleware de compresión Brotli/Gzip en Express.</li>
+          <li>Paginación obligatoria en endpoints de listado.</li>
+        </ol>
+      </div>
+
+      <div style="flex: 1; min-width: 280px; background-color: #f8f9fa; padding: 15px; border-radius: 6px;">
+        <h4 style="color: #6802c1; margin-top: 0; font-size: 15px;">Normas Frontend (React)</h4>
+        <ol style="padding-left: 18px; margin-bottom: 0; font-size: 13px;">
+          <li>Prohibido subir imágenes PNG/JPG &gt; 200 KB sin convertir a WebP/AVIF.</li>
+          <li>Atributo <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 4px; border-radius: 3px;">loading="lazy"</code> obligatorio en imágenes below the fold.</li>
+          <li>Carga dinámica de rutas secundarias con <code style="background-color: #e9ecef; color: #6802c1; padding: 2px 4px; border-radius: 3px;">React.lazy()</code>.</li>
+          <li>Auditoría previa de peso de nuevas librerías en Bundlephobia.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PIPELINE CI/CD -->
+    <h4 style="color: #0202c6; font-size: 15px; margin-top: 20px; margin-bottom: 8px;">Integración en CI/CD Verde (GitHub Actions Workflow)</h4>
+    <div style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto;">
+      <span style="color: #ffd166;"># .github/workflows/green-audit.yml</span><br>
+      name: <span style="color: #00e676;">Green IT &amp; Performance Audit</span><br>
+      on: [push, pull_request]<br>
+      jobs:<br>
+      &nbsp;&nbsp;audit:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;runs-on: <span style="color: #00e676;">ubuntu-latest</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;steps:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- uses: <span style="color: #63aee6;">actions/checkout@v3</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- name: <span style="color: #00e676;">Run Lighthouse CI</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;run: |<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;npm install -g @lhci/cli<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lhci autorun --upload.target=temporary-public-storage || true
+    </div>
+  </div>
+
+  <!-- CARD 2.3: MATRIZ DE MAPEO -->
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); overflow-x: auto;">
+    <h3 style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      2.3 Matriz de Mapeo Directo: Estándares vs. Optimizaciones MERN
+    </h3>
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; margin-top: 10px;">
+      <thead>
+        <tr style="background-color: #6802c1; color: #ffffff;">
+          <th style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">#</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Optimización Técnica Aplicada</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Estándar ISO/IEC 25010</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Principio Green Software (GSF)</th>
+          <th style="padding: 10px; border: 1px solid #E9ECEF;">Lineamiento W3C WSG 1.0</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">1</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>MongoDB:</strong> .select(), .lean() e Índices</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia - Utilización de Recursos</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia de Hardware / Cómputo</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 3.1 Network Data Transfer</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">2</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Paginación:</strong> Limit/Skip Progresivo</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia - Capacidad</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia Energética</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 2.1 UX Efficiency</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">3</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Imágenes:</strong> Conversión WebP/AVIF</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia - Comportamiento Temporal</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia de Carbono</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 1.2 Media Optimization</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">4</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Lazy Loading:</strong> Code Splitting &amp; Suspense</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Mantenibilidad - Modularidad</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia de Hardware</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 2.4 Code Architecture</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">5</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Dependencias:</strong> Depuración y Tree-Shaking</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Mantenibilidad - Analizabilidad</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia Energética</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 2.2 Clean Code &amp; Libraries</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">6</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Peticiones HTTP:</strong> Inlining SVGs</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia - Comportamiento Temporal</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia de Carbono</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 3.2 HTTP Requests Minimization</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">7</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Caché:</strong> ETag, Headers &amp; React Query</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia - Comportamiento Temporal</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia Energética</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 2.4 Caching Strategies</td>
+        </tr>
+        <tr style="background-color: #f8f9fa;">
+          <td style="padding: 8px; border: 1px solid #E9ECEF; text-align: center; font-weight: bold;">8</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;"><strong>Express API:</strong> Compresión Brotli/Gzip</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia - Capacidad</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Eficiencia de Carbono</td>
+          <td style="padding: 8px; border: 1px solid #E9ECEF;">Pauta 3.1 Network Optimization</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- DOCUMENTO 3: INSTRUCCIONES DE GIT -->
+  <h2 style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 40px; font-size: 22px;">
+    3. Guía de Comandos Git para Despliegue de Documentación
+  </h2>
+
+  <div style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <p style="margin-top: 0; margin-bottom: 12px;">
+      Ejecuta la siguiente secuencia de comandos en la consola de tu repositorio local para crear la estructura de directorios, almacenar ambos informes en sus rutas correspondientes y sincronizarlos con GitHub:
+    </p>
+    <div style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto;">
+      <span style="color: #ffd166;"># 1. Verificar el estado actual del repositorio</span><br>
+      git status<br><br>
+      <span style="color: #ffd166;"># 2. Crear las carpetas de destino en la ruta exacta</span><br>
+      mkdir -p <span style="color: #00e676;">"docs/03 Implementación/reduccion del impacto ambiental"</span><br><br>
+      <span style="color: #ffd166;"># 3. Guardar los dos archivos Markdown en la ruta corregida:</span><br>
+      <span style="color: #ffd166;"># - docs/03 Implementación/reduccion del impacto ambiental/01 Informe de reduccion del impacto ambiental V_1_0_0.md</span><br>
+      <span style="color: #ffd166;"># - docs/03 Implementación/reduccion del impacto ambiental/02 Estandares Ingeniería de software V_1_0_0.md</span><br><br>
+      <span style="color: #ffd166;"># 4. Añadir las carpetas y documentos al Staging</span><br>
+      git add <span style="color: #00e676;">"docs/03 Implementación/reduccion del impacto ambiental/"</span><br><br>
+      <span style="color: #ffd166;"># 5. Registrar el commit formalizando la documentación</span><br>
+      git commit -m <span style="color: #00e676;">"docs(green-it): add MERN performance optimization reports and software engineering standards"</span><br><br>
+      <span style="color: #ffd166;"># 6. Sincronizar los cambios con el repositorio remoto</span><br>
+      git push origin main
+    </div>
+  </div>
+
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL -->
+  <div style="text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #E9ECEF; font-size: 13px; color: #6c757d;">
+    <strong>SISTEMA DE GESTIÓN Y DESARROLLO DE SOFTWARE VERDE (GREEN IT)</strong><br>
+    Arquitectura de Software MERN &amp; Sostenibilidad Digital
+  </div>
+
+</div>

@@ -160,6 +160,8 @@ async def create_vehicle(
     if depot is None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="El depósito no existe.")
     duplicate = await session.scalar(select(Vehiculo.id).where(Vehiculo.placa == payload.placa))
+    if payload.tipo_combustible.value == "gnv" and payload.rendimiento_km_m3 is None:
+        raise HTTPException(status_code=400, detail="El GNV requiere rendimiento en km/m³.")
     if duplicate is not None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -209,6 +211,9 @@ async def update_vehicle(
     if vehicle is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No existe ese vehículo.")
     changes = payload.model_dump(exclude_unset=True)
+    target_fuel = changes.get("tipo_combustible") or vehicle.tipo_combustible
+    if target_fuel.value == "gnv" and not changes.get("rendimiento_km_m3", vehicle.rendimiento_km_m3):
+        raise HTTPException(status_code=400, detail="El GNV requiere rendimiento en km/m³.")
     if not changes:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No hay cambios para guardar.")
     motivo = changes.pop("motivo", None)

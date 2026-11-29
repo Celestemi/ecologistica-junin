@@ -20,6 +20,7 @@ const offline = vi.hoisted(() => ({
   markDeliveryCompleted: vi.fn(),
   pendingDeliveries: vi.fn(),
   replacePendingDeliveries: vi.fn(),
+  settleDelivery: vi.fn(),
 }));
 const loadSession = vi.hoisted(() => vi.fn());
 
@@ -97,6 +98,7 @@ describe("driver application", () => {
     offline.markDeliveryCompleted.mockResolvedValue(undefined);
     offline.pendingDeliveries.mockResolvedValue([]);
     offline.replacePendingDeliveries.mockResolvedValue(undefined);
+    offline.settleDelivery.mockResolvedValue(undefined);
     vi.spyOn(crypto, "randomUUID").mockReturnValue("00000000-0000-4000-8000-000000000001");
   });
 
@@ -123,6 +125,7 @@ describe("driver application", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirmar entrega" }));
     const file = new File(["evidencia"], "entrega.jpg", { type: "image/jpeg" });
     fireEvent.change(screen.getByLabelText(/Foto del comprobante/), { target: { files: [file] } });
+    await screen.findByText("entrega.jpg");
     const queued = { id: "00000000-0000-4000-8000-000000000001", userId: 22, orderCode: "PED-1", deliveredAt: "fecha", attempts: 0 };
     offline.pendingDeliveries.mockResolvedValueOnce([queued]).mockResolvedValueOnce([queued]).mockResolvedValue([]);
     fireEvent.click(screen.getByRole("button", { name: "Registrar entrega" }));

@@ -135,7 +135,7 @@ export function PlateRestrictions() {
                           onChange={(event) => {
                             setDays((current) =>
                               event.target.checked
-                                ? [...current, day.value].sort()
+                                ? [...current, day.value].sort((left, right) => left - right)
                                 : current.filter((item) => item !== day.value),
                             );
                           }}

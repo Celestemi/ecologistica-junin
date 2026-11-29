@@ -84,6 +84,9 @@ class DeliveryRow:
     distance_km: float
     co2_g: float
     version_plan: int | None = None
+    gallons: float | None = None
+    cubic_meters: float | None = None
+    kwh: float | None = None
 
 
 @dataclass(frozen=True)
@@ -167,6 +170,7 @@ async def load_sustainability_report(
     session: AsyncSession,
     period_start: date | None,
     period_end: date | None,
+    vehicle_plate: str | None = None,
 ) -> SustainabilityReport:
     """Arma el informe con las soluciones y las entregas completadas del periodo."""
     start, end = await _resolve_period(session, period_start, period_end)
@@ -195,10 +199,18 @@ async def load_sustainability_report(
     distance = sum(solution.distancia_total_km for solution in current)
     legs: list[tuple[TipoCombustible | str, float, float]] = []
     deliveries = _completed_deliveries(solutions, start, end)
+    if vehicle_plate is not None:
+        deliveries = [row for row in deliveries if row.plate == vehicle_plate]
+        filtered = [stop for plan in current for stop in plan.detalles if stop.vehiculo.placa == vehicle_plate]
+        emitted = sum(stop.co2_tramo_g for stop in filtered) / 1000
+        distance = sum(stop.distancia_tramo_km for stop in filtered)
+        avoided = 0.0
     for solution in current:
         for detail in solution.detalles:
             vehicle = detail.vehiculo
             if vehicle is None:
+                continue
+            if vehicle_plate is not None and vehicle.placa != vehicle_plate:
                 continue
             fuel, efficiency = vehicle_factors(solution, vehicle)
             legs.append((fuel, detail.distancia_tramo_km, detail.co2_tramo_g, efficiency))
@@ -210,7 +222,7 @@ async def load_sustainability_report(
         distance_km=distance,
         deliveries=tuple(deliveries),
         tco=build_tco(legs),
-        reference_comparable=all((plan.metadatos_ga or {}).get('referencia_comparable',True) for plan in current),
+        reference_comparable=vehicle_plate is None and all((plan.metadatos_ga or {}).get('referencia_comparable',True) for plan in current),
     )
 
 
@@ -625,8 +637,12 @@ def _completed_deliveries(
 def _delivery_row(detail: RutaDetalle) -> DeliveryRow:
     order = detail.pedido
     vehicle: Vehiculo | None = detail.vehiculo
-    assert order is not None
+    if order is None:
+        raise ValueError("Una fila de entrega requiere un pedido.")
     fuel = vehicle.tipo_combustible if vehicle is not None else TipoCombustible.DIESEL
+    plan = getattr(detail, "solucion", None)
+    fuel, efficiency = vehicle_factors(plan, vehicle) if vehicle is not None else (fuel, None)
+    energy = estimate_energy(fuel, detail.distancia_tramo_km, detail.co2_tramo_g, efficiency)
     return DeliveryRow(
         code=order.codigo_pedido,
         customer=order.cliente_nombre,
@@ -637,6 +653,9 @@ def _delivery_row(detail: RutaDetalle) -> DeliveryRow:
         distance_km=detail.distancia_tramo_km,
         co2_g=detail.co2_tramo_g,
         version_plan=detail.solucion_id,
+        gallons=energy.gallons,
+        cubic_meters=energy.cubic_meters,
+        kwh=energy.kwh,
     )
 
 

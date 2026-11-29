@@ -458,6 +458,7 @@ def solve_vrptw(
     routing_cache: Any | None = None,
     time_budget_seconds: float | None = None,
     departure_not_before: datetime | None = None,
+    distance_adjuster_is_road: bool = True,
 ) -> RouteSolution:
     """Resuelve el VRPTW y devuelve el itinerario, el CO2 y el ahorro frente al FIFO.
 
@@ -489,6 +490,8 @@ def solve_vrptw(
     if departure_not_before is not None and departure_not_before.tzinfo is None:
         raise ValueError('El inicio operativo debe incluir zona horaria.')
     problem.departure_not_before = departure_not_before
+    if distance_adjuster is not None and not distance_adjuster_is_road:
+        problem.distance_model = [[ModeloDistancia.GEODESICA for _ in row] for row in problem.distance_model]
     # La búsqueda usa la matriz; las calles se consultan solo para el ganador.
     problem.include_geometry = False
     if not problem.orders:
@@ -508,10 +511,8 @@ def solve_vrptw(
 
     def _is_feasible_evaluation(evaluation: _Evaluation) -> bool:
         return (
-            evaluation.late_minutes == 0.0
-            and evaluation.capacity_excess_kg == 0.0
-            and evaluation.capacity_excess_m3 == 0.0
-            and evaluation.shift_excess_minutes == 0.0
+            not any((evaluation.late_minutes, evaluation.capacity_excess_kg,
+            evaluation.capacity_excess_m3, evaluation.shift_excess_minutes))
             and not evaluation.unassigned_order_ids
         )
 
@@ -1339,10 +1340,8 @@ def _to_solution(
     savings_dist = savings_percent(sequential_distance_km, evaluation.distance_km)
     savings_co2 = savings_percent(sequential_co2_kg, co2_kg)
     feasible = (
-        evaluation.late_minutes == 0.0
-        and evaluation.capacity_excess_kg == 0.0
-        and evaluation.capacity_excess_m3 == 0.0
-        and evaluation.shift_excess_minutes == 0.0
+        not any((evaluation.late_minutes, evaluation.capacity_excess_kg,
+            evaluation.capacity_excess_m3, evaluation.shift_excess_minutes))
         and not evaluation.unassigned_order_ids
     )
     return RouteSolution(

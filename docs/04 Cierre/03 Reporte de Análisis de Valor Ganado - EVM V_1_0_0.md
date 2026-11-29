@@ -3,7 +3,7 @@
 
 # Reporte de Análisis de Valor Ganado - EVM (Earned Value Analysis Report)
 
-**Proyecto:** EcoLogística Junín / Huancayo. **Presupuesto hasta la Conclusión (BAC):** No disponible en los registros revisados como presupuesto aprobado. **Estado General:** borrador; no calculable con evidencia actual, cierre pendiente de aprobación. **Versión:** 1.0.0.
+**Proyecto:** EcoLogística Junín / Huancayo. **Presupuesto hasta la Conclusión (BAC):** No disponible en los registros revisados como presupuesto aprobado. **Estado General:** indicadores no calculables por falta de línea base aprobada y registros de costos y aceptación. **Versión:** 1.1.0.
 
 
 ## 1. Métricas de Desempeño EVM
@@ -18,7 +18,7 @@
 | Índice de Desempeño del Cronograma (SPI = EV / PV) | No calculable con evidencia actual. | No calculable con evidencia actual. | No calculable con evidencia actual. |
 | Índice de Desempeño del Costo (CPI = EV / AC) | No calculable con evidencia actual. | No calculable con evidencia actual. | No calculable con evidencia actual. |
 
-PV/EV/AC/SV/CV requieren misma moneda, baseline/corte y alcance; SPI/CPI son adimensionales. Un denominador cero se reportaría no definido, no se reemplaza por 0 o 1. No se suman ni promedian índices entre periodos. Ausencia de EV/AC no significa cero. Ni los 185 tests anteriores ni los 210 actuales, ni porcentajes de implementación histórica, son EV.
+PV/EV/AC/SV/CV requieren misma moneda, baseline/corte y alcance; SPI/CPI son adimensionales. Un denominador cero se reportaría no definido, no se reemplaza por 0 o 1. No se suman ni promedian índices entre periodos. Ausencia de EV/AC no significa cero. El EV se calcula sobre trabajo aceptado y valorado al presupuesto base.
 
 ## 2. Porcentajes de Avance Acumulado (Respecto al BAC)
 
@@ -40,4 +40,4 @@ El modelo suma USD 120.000+12% contingencia(14.400)=USD 134.400 y usa conversió
 - **Fórmula 1 (EAC = BAC / CPI):** No calculable con evidencia actual. Requiere BAC aprobado y CPI>0; proyectaría continuidad del desempeño de costo.
 - **Fórmula 2 (EAC = BAC / (CPI × SPI)):** No calculable con evidencia actual. Requiere BAC e índices positivos; justificar efecto combinado sobre la proyección.
 - **Fórmula 3 (EAC = AC + [(BAC - EV) / (CPI × SPI)]):** No calculable con evidencia actual. Requiere BAC/EV/AC sustentados e índices positivos; conserva lo incurrido y aplica desempeño combinado al remanente.
-- **EAC Seleccionado, Justificación y Explicación:** No se selecciona numéricamente ningún escenario sin datos. Debe elegirse por causas reales y comportamiento esperado del trabajo restante, no por el resultado más bajo.
+- **EAC Seleccionado, Justificación y Explicación:** La selección requiere datos de desempeño y una justificación basada en las causas de variación y el trabajo restante.

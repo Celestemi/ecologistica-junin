@@ -219,6 +219,7 @@ async def ensure_demo_driver_assignment(session) -> None:
 async def init_database() -> None:
     """Habilita PostGIS, crea el esquema y carga la semilla si aún no hay depósito."""
     async with engine.begin() as connection:
+        await connection.execute(text("SELECT pg_advisory_xact_lock(180324, 2)"))
         await connection.execute(text("CREATE EXTENSION IF NOT EXISTS postgis"))
         await connection.run_sync(Base.metadata.create_all)
         await connection.execute(
@@ -236,6 +237,10 @@ async def init_database() -> None:
             await ensure_demo_driver_assignment(session)
             await session.commit()
             logger.info("La semilla ya existe (%s depósitos). Usuarios de acceso verificados.", existing)
+            return
+
+        if not get_settings().allow_demo_accounts:
+            await session.commit()
             return
 
         depot = Deposito(

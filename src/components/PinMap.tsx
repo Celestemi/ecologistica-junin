@@ -74,3 +74,4 @@ export function PinMap({ pin: position, onPick, enabled = true }: PinMapProps) {
     </MapContainer>
   );
 }
+import "leaflet/dist/leaflet.css";

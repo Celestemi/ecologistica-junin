@@ -1,0 +1,7 @@
+codigo,cliente,direccion,peso_kg,volumen_m3,hora_inicio,hora_fin,lat,lon,altitud
+DEMO-ECO-001,Cliente de demostración 1,Plaza Constitución Huancayo,25,0.1,08:00,23:59,-12.06513,-75.20486,3271
+DEMO-ECO-002,Cliente de demostración 2,Jr Calixto Huancayo,40,0.1,08:00,23:59,-12.06940,-75.20749,3268
+DEMO-ECO-003,Cliente de demostración 3,Av Mariscal Castilla El Tambo,20,0.1,08:00,23:59,-12.03305,-75.23733,3290
+DEMO-ECO-004,Cliente de demostración 4,Chilca Alta,15,0.1,08:00,23:59,-12.09820,-75.18680,3410
+DEMO-ECO-005,Cliente de demostración 5,Av Ferrocarril El Tambo,30,0.1,08:00,23:59,-12.05200,-75.21200,3250
+DEMO-ECO-006,Cliente de demostración 6,Centro Huancayo,20,0.1,08:00,23:59,-12.06700,-75.20500,3271

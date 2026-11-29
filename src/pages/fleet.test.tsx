@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   fetchVehicleHistory: vi.fn(),
   createVehicle: vi.fn(),
   updateVehicle: vi.fn(),
+  fetchDrivers: vi.fn(),
 }));
 
 vi.mock("../lib/session", async (importOriginal) => ({
@@ -26,6 +27,7 @@ vi.mock("../api", async (importOriginal) => ({
   fetchVehicleHistory: mocks.fetchVehicleHistory,
   createVehicle: mocks.createVehicle,
   updateVehicle: mocks.updateVehicle,
+  fetchDrivers: mocks.fetchDrivers,
 }));
 vi.mock("../components/StaffHeader", () => ({ StaffHeader: ({ title }: { title: string }) => <header>{title}</header> }));
 
@@ -53,6 +55,7 @@ describe("fleet management page", () => {
     vi.clearAllMocks();
     mocks.loadSession.mockReturnValue({ usuario: { rol: "admin" } });
     mocks.fetchFleet.mockResolvedValue([vehicle]);
+    mocks.fetchDrivers.mockResolvedValue([]);
     mocks.fetchDepots.mockResolvedValue([{ id: 1, nombre: "Central" }]);
     mocks.fetchVehicleHistory.mockResolvedValue([]);
     mocks.createVehicle.mockResolvedValue({ ...vehicle, id: 2, placa: "NEW-456" });

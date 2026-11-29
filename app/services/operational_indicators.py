@@ -34,6 +34,7 @@ class IndicatorSummary:
     costo_estimado_pen: float | None = None
     base_metricas: str = 'plan_vigente_estimado'
     referencia_comparable: bool = True
+    consumo_estimado_m3: float | None = None
 
 
 def _valid(value: object) -> float | None:
@@ -57,6 +58,7 @@ def summarize_indicators(solutions: Iterable[SolucionRuta], start: date, end: da
     gallons = 0.0
     has_consumption = False
     kwh, has_electricity, cost = 0.0, False, 0.0
+    cubic_meters, has_gnv = 0.0, False
     sequential_km = 0.0
     sequential_co2 = 0.0
     comparable = bool(items)
@@ -82,6 +84,9 @@ def summarize_indicators(solutions: Iterable[SolucionRuta], start: date, end: da
             if energy.kwh is not None:
                 kwh += energy.kwh
                 has_electricity = True
+            if energy.cubic_meters is not None:
+                cubic_meters += energy.cubic_meters
+                has_gnv = True
             cost += energy.energy_pen + energy.maintenance_pen
     factor = get_settings().quinual_kg_co2_per_year
     valid_factor = factor if factor > 0 else None
@@ -96,6 +101,7 @@ def summarize_indicators(solutions: Iterable[SolucionRuta], start: date, end: da
         ahorro_distancia_pct_vs_secuencial=_saving(sequential_km if comparable else None, distance),
         ahorro_co2_pct_vs_secuencial=_saving(sequential_co2 if comparable else None, emitted),
         consumo_estimado_kwh=kwh if has_electricity else None,
+        consumo_estimado_m3=cubic_meters if has_gnv else None,
         costo_estimado_pen=cost if items else None,
         referencia_comparable=all((item.metadatos_ga or {}).get('referencia_comparable',True) for item in items),
     )

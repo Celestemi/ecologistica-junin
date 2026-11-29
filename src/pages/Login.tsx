@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { ApiError, login } from "../api";
+import { useEffect, useState, type FormEvent } from "react";
+import { ApiError, fetchPublicConfiguration, login } from "../api";
 import { Brand } from "../components/Brand";
 import { homeFor, rolePurpose, screenAllowed } from "../lib/access";
 import { loadSession, saveSession, type Role } from "../lib/session";
@@ -27,6 +27,12 @@ export function Login() {
   const [purpose, setPurpose] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetchPublicConfiguration().then((config) => { if (active) setShowDemo(config.cuentas_demo); }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   if (existing) {
     window.location.replace(destination(existing.usuario.rol));
@@ -90,7 +96,7 @@ export function Login() {
             {submitting ? "Comprobando…" : "Ingresar"}
           </button>
         </form>
-        <section className="mt-6">
+        {showDemo ? <section className="mt-6">
           <h3 className="text-sm font-semibold text-stone-700">Cuentas de demostración</h3>
           <ul className="mt-2 space-y-2">
             {DEMO.map((account) => (
@@ -113,7 +119,7 @@ export function Login() {
               </li>
             ))}
           </ul>
-        </section>
+        </section> : null}
       </div>
     </main>
   );

@@ -56,7 +56,8 @@ async def record(
 async def authenticate(session: AsyncSession, correo: str, clave: str) -> Usuario:
     """Valida la clave. Al tercer fallo bloquea la cuenta 15 minutos (RN-001)."""
     settings = get_settings()
-    user = await session.scalar(select(Usuario).where(Usuario.correo == correo))
+    # Serializa los intentos de una misma cuenta para no perder fallos concurrentes.
+    user = await session.scalar(select(Usuario).where(Usuario.correo == correo).with_for_update())
     now = _now()
 
     if user is None or not user.activo:

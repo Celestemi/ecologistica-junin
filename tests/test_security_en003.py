@@ -155,6 +155,8 @@ def test_non_demo_disables_api_documentation_by_default() -> None:
         app_environment="production",
         secret_key="x" * 40,
         allow_demo_accounts=False,
+        cors_origins="https://ecologistica.example.test",
+        auth_bcrypt_rounds=12,
     )
     assert settings.expose_api_docs is False
     validate_security_settings(settings)

@@ -1,0 +1,905 @@
+<div
+  style="font-family: Arial, sans-serif; color: #212322; line-height: 1.6; margin-bottom: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 20px;">
+  <!-- BANNER PRINCIPAL INSTITUCIONAL -->
+  <div
+    style="background-color: #6802c1; color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 30px; font-family: 'Helvetica Neue', Arial, sans-serif;">
+    <h1
+      style="color: #ffffff; margin: 0 0 10px 0; font-size: 26px; font-weight: bold; border-bottom: 2px solid #63AEE6; padding-bottom: 10px;">
+      CONSIGNA: PLANIFICACIÓN DEL PROYECTO</h1>
+  </div>
+  <!-- SECCIÓN 1 -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    1. TÍTULO Y PROPÓSITO DE LA ACTIVIDAD</h2>
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Título</h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">
+      <strong>Transformación Ágil, Configuración en Atlassian Jira y Modelado de
+        Artefactos de Gestión para el PFA.</strong></p>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 16px; font-weight: bold;">
+      Propósito Pedagógico y Profesional</h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">El objetivo
+      de esta actividad evaluativa es capacitar al estudiante en la transición
+      sistemática desde la especificación tradicional de requerimientos hacia la
+      formulación de backlog ágil, la configuración operativa de herramientas
+      ALM (<em>Application Lifecycle Management</em>) de nivel empresarial
+      (Atlassian Jira Software) y el modelado cuantitativo de riesgos y costos
+      de software.</p>
+    <p style="font-size: 14px; margin-bottom: 10px; color: #212322;">Al
+      finalizar el entregable, el equipo de estudiantes estará en capacidad de:
+    </p>
+    <ul style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 8px;">Descomponer dominios complejos en Épicas,
+        Historias de Usuario (<em>User Stories</em>) e Historias Técnicas
+        (<em>Enablers</em>).</li>
+      <li style="margin-bottom: 8px;">Especificar criterios de aceptación
+        formalmente mediante sintaxis BDD (<em>Behavior-Driven Development</em>
+        / Gherkin).</li>
+      <li style="margin-bottom: 8px;">Configurar un entorno de gestión de
+        proyectos Scrum en Jira Software acorde a estándares CMMI-DEV y PMBOK.
+      </li>
+      <li style="margin-bottom: 8px;">Diseñar la línea base de gestión de
+        riesgos y el presupuesto financiero del proyecto de software.</li>
+    </ul>
+  </div>
+  <!-- SECCIÓN 2 -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    2. INSTRUCCIONES DETALLADAS POR ARTEFACTO / ENTREGABLE</h2>
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">El equipo
+      deberá elaborar y publicar <strong>cuatro (4) artefactos
+        documentales</strong> independientes en formato Markdown dentro del
+      repositorio oficial de Git.</p>
+    <!-- ARTEFACTO 1 -->
+    <h3
+      style="color: #0202c6; margin-top: 20px; font-size: 18px; font-weight: bold;">
+      2.1 Artefacto 1: <code
+        style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">01
+        Transformando a ágil V_1_0_0.md</code></h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">Este
+      documento consolida la transformación de la línea base de requisitos en
+      elementos de trabajo ágiles.</p>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      A. Metodología de Transformación</h3>
+    <ol style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 8px;"><strong>Requerimientos Funcionales
+          (RF):</strong> Deben ser mapeados jerárquicamente hacia
+        <strong>Épicas</strong> y posteriormente descompuestos en
+        <strong>Historias de Usuario (US)</strong>.</li>
+      <li style="margin-bottom: 8px;"><strong>Requerimientos No Funcionales
+          (RNF):</strong> Deben transformarse en <strong>Historias Técnicas
+          (<em>Enablers</em>)</strong> de infraestructura, arquitectura,
+        seguridad o rendimiento, o integrarse transversalmente como Criterios de
+        Aceptación/DoD.</li>
+    </ol>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      B. Estructura Estándar de Historias de Usuario (US)</h3>
+    <p style="font-size: 14px; margin-bottom: 10px; color: #212322;">Cada US
+      debe redactarse obligatoriamente bajo la plantilla canónica:</p>
+    <div
+      style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-top: 10px; margin-bottom: 15px; line-height: 1.5;">
+      <div><span style="color: #63aee6;">ID:</span>US-001</div>
+      <div><span style="color: #63aee6;">Título:</span>[Título descriptivo]
+      </div>
+      <div><span style="color: #63aee6;">Épica Relacionada:</span>EP-01 [Nombre
+        de la Épica]</div>
+      <div><span style="color: #ffd166;">Redacción:</span></div>
+      <div><span style="color: #63aee6;">Como</span><span
+          style="color: #00e676;">[Rol / Tipo de Usuario]</span>,</div>
+      <div><span style="color: #63aee6;">quiero</span><span
+          style="color: #00e676;">[Acción / Funcionalidad deseada]</span>,</div>
+      <div><span style="color: #63aee6;">para</span><span
+          style="color: #00e676;">[Beneficio / Valor de Negocio
+          esperado]</span>.</div>
+    </div>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      C. Criterios de Aceptación bajo Sintaxis BDD (Gherkin)</h3>
+    <p style="font-size: 14px; margin-bottom: 10px; color: #212322;">Toda
+      Historia de Usuario y Enabler debe incluir al menos <strong>dos (2)
+        Criterios de Aceptación</strong> estructurados formalmente mediante
+      Gherkin (<em>Dado... Cuando... Entonces...</em>):</p>
+    <div
+      style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-top: 10px; margin-bottom: 15px; line-height: 1.5;">
+      <div><span style="color: #ffd166;">Escenario:</span><span
+          style="color: #00e676;">[Título descriptivo del escenario de
+          prueba]</span></div>
+      <div><span style="color: #63aee6;">Dado</span>[Contexto previo o
+        precondición del sistema]</div>
+      <div><span style="color: #63aee6;">Cuando</span>[Acción o evento ejecutado
+        por el usuario o sistema]</div>
+      <div><span style="color: #63aee6;">Entonces</span>[Resultado esperado o
+        estado final verificable]</div>
+    </div>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      D. Definition of Done (DoD) Global del Proyecto</h3>
+    <p style="font-size: 14px; margin-bottom: 10px; color: #212322;">Defina de
+      forma explícita y no ambigua el conjunto de criterios de calidad técnica
+      que <strong>toda</strong> Historia de Usuario debe cumplir para
+      considerarse finalizada ("Done"). El DoD global debe incluir como mínimo:
+    </p>
+    <ul style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 8px;">Cobertura de pruebas unitarias ≥ 80%.</li>
+      <li style="margin-bottom: 8px;">Análisis estático de código sin
+        vulnerabilidades críticas (<em>SonarQube / CodeQL</em>).</li>
+      <li style="margin-bottom: 8px;">Revisión de código (<em>Peer Review</em>)
+        aprobada por al menos un par técnico mediante <em>Pull Request</em>.
+      </li>
+      <li style="margin-bottom: 8px;">Despliegue automatizado ejecutable en
+        ambiente de <em>Staging</em> / Pruebas.</li>
+      <li style="margin-bottom: 8px;">Documentación de API/código actualizada
+        (OpenAPI/Swagger).</li>
+    </ul>
+    <hr style="border: 0; border-top: 1px solid #E9ECEF; margin: 25px 0;">
+    <!-- JIRA SOFTWARE -->
+    <h3
+      style="color: #0202c6; margin-top: 20px; font-size: 18px; font-weight: bold;">
+      2.2 Configuración y Gestión en Jira Software</h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">Antes de
+      redactar el Artefacto 2, el equipo debe configurar operativamente el
+      proyecto en <strong>Atlassian Jira Software</strong> aplicando las
+      siguientes directrices:</p>
+    <img class="img-fluid"
+      style="width: 500px; height: auto; display: block; margin: 0 auto 15px auto;"
+      src="./Epica.png" alt="Cómo elborar una épica">
+    <ol style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 12px;"><strong>Jerarquía del Trabajo:</strong>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 4px;"><strong>Épica (Epic):</strong> Módulos
+            o grandes bloques funcionales del PFA.</li>
+          <li style="margin-bottom: 4px;"><strong>Historia de Usuario
+              (Story):</strong> Funcionalidades del usuario final.</li>
+          <li style="margin-bottom: 4px;"><strong>Historia Técnica (Enabler /
+              Task):</strong> Tareas de arquitectura, DevOps o bases de datos.
+          </li>
+          <li style="margin-bottom: 4px;"><strong>Subtarea (Sub-task):</strong>
+            Unidades mínimas de trabajo técnico (≤ 8 horas).</li>
+          <li style="margin-bottom: 4px;"><strong>Error (Bug):</strong>
+            Incidencias detectadas durante o al final del Sprint.</li>
+        </ul>
+      </li>
+      <li style="margin-bottom: 12px;"><strong>Gestión del Producto:</strong>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 4px;"><strong>Backlog Priorizado:</strong>
+            Ordenar los elementos por valor de negocio y riesgo técnico. Asignar
+            estimación en Puntos de Historia (<em>Story Points</em>) mediante la
+            secuencia de Fibonacci (1, 2, 3, 5, 8, 13).</li>
+          <li style="margin-bottom: 4px;"><strong>Hoja de Ruta
+              (Roadmap):</strong> Alinear Épicas en una línea de tiempo
+            estimada.</li>
+          <li style="margin-bottom: 4px;"><strong>Versiones y Releases:</strong>
+            Crear la versión oficial del entregable en Jira (ejemplo: <code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">v1.0.0-MVP</code>).
+          </li>
+        </ul>
+      </li>
+      <li style="margin-bottom: 12px;"><strong>Ejecución del Sprint:</strong>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 4px;"><strong>Planificación del Sprint
+              1:</strong> Duración estandarizada de <strong>2 semanas</strong>.
+          </li>
+          <li style="margin-bottom: 4px;"><strong>Objetivo del Sprint
+              (<em>Sprint Goal</em>):</strong> Redactar la meta concreta del
+            Sprint 1 en Jira.</li>
+          <li style="margin-bottom: 4px;"><strong>Tablero Scrum Activo:</strong>
+            Configurar las columnas del flujo de trabajo: <code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">To
+              Do</code> → <code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">In
+              Progress</code> → <code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">In
+              Review / QA</code> → <code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">Done</code>.
+          </li>
+        </ul>
+      </li>
+    </ol>
+    <hr style="border: 0; border-top: 1px solid #E9ECEF; margin: 25px 0;">
+    <!-- ARTEFACTO 2 -->
+    <h3
+      style="color: #0202c6; margin-top: 20px; font-size: 18px; font-weight: bold;">
+      2.3 Artefacto 2: <code
+        style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">02
+        Artefactos Jira V_1_0_0.md</code></h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">Este
+      documento constituye el informe de evidencia visual y funcional de la
+      parametrización de Jira Software.</p>
+    <div
+      style="background-color: #f8f9fa; border-left: 6px solid #6802C1; padding: 20px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin: 20px 0;">
+      <p style="margin: 0; font-size: 14px; color: #212322;"><strong>POLÍTICA
+          ESTRICTA SOBRE CAPTURAS DE PANTALLA:</strong><br>Queda
+        <strong>estrictamente prohibido</strong> adjuntar capturas de pantalla
+        completa (escritorio, barras de tareas del SO, pestañas del navegador o
+        espacio sobrante). <strong>Toda evidencia debe recortarse de forma
+          exclusiva al contenedor/panel del elemento de Jira a
+          demostrar.</strong> Las capturas que incumplan esta norma restarán el
+        50% del puntaje asignado a la sección.</p>
+    </div>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      Evidencias Fotografías Requeridas en el Documento:</h3>
+    <ol style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 8px;"><strong>Evidencia 1: Roadmap del
+          Proyecto:</strong> Mapeo de Épicas en la línea de tiempo.</li>
+      <li style="margin-bottom: 8px;"><strong>Evidencia 2: Backlog
+          Priorizado:</strong> Vista general con <em>Story Points</em> estimados
+        y componentes asignados.</li>
+      <li style="margin-bottom: 8px;"><strong>Evidencia 3: Sprint Planning &amp;
+          Sprint Goal:</strong> Detalle de los ítems seleccionados para el
+        Sprint 1 y la meta redactada en la cabecera.</li>
+      <li style="margin-bottom: 8px;"><strong>Evidencia 4: Tablero Scrum
+          Activo:</strong> Flujo de trabajo con tarjetas distribuidas en las
+        columnas <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">To
+          Do</code>, <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">In
+          Progress</code>, <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">In
+          Review / QA</code> y <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">Done</code>.
+      </li>
+      <li style="margin-bottom: 8px;"><strong>Evidencia 5: Gestión de Versiones
+          / Release:</strong> Vista del módulo de <em>Releases</em> mostrando la
+        versión creada y su asociación de historias.</li>
+    </ol>
+    <hr style="border: 0; border-top: 1px solid #E9ECEF; margin: 25px 0;">
+    <!-- ARTEFACTO 3 -->
+    <h3
+      style="color: #0202c6; margin-top: 20px; font-size: 18px; font-weight: bold;">
+      2.4 Artefacto 3: <code
+        style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">03
+        Registro de riesgos V_1_0_0.md</code></h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">
+      Consolidación de la gestión de riesgos según estándares PMBOK / CMMI. Debe
+      presentarse mediante una <strong>Matriz de Evaluación de Riesgos</strong>
+      estructurada en formato de tabla.</p>
+    <p style="font-size: 14px; margin-bottom: 10px; color: #212322;">
+      <strong>Fórmulas de Cálculo:</strong><br><code
+        style="background-color: #e9ecef; color: #6802c1; padding: 4px 8px; border-radius: 4px; font-family: monospace; font-size: 13px; display: inline-block; margin-top: 5px;">Severidad
+        (Exposición) = Probabilidad (1 a 5) × Impacto (1 a 5)</code></p>
+    <ul style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 6px;"><strong>Probabilidad:</strong> 1 (Muy
+        baja) a 5 (Muy alta).</li>
+      <li style="margin-bottom: 6px;"><strong>Impacto:</strong> 1
+        (Insignificante) a 5 (Catastrófico).</li>
+      <li style="margin-bottom: 6px;"><strong>Severidad:</strong> Low (1-6),
+        Medium (8-12), High (15-25).</li>
+    </ul>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      Estructura Requerida para la Tabla:</h3>
+    <div style="overflow-x: auto; margin-top: 15px; margin-bottom: 20px;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              ID</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              Descripción del Riesgo</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              Categoría</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold; text-align: center;">
+              Prob.</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold; text-align: center;">
+              Imp.</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold; text-align: center;">
+              Severidad</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              Plan de Mitigación (Preventivo)</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              Plan de Contingencia (Reactivo)</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              Responsable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RSK-01</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              Indisponibilidad de servicios Cloud en el proveedor por límites de
+              cuota.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Técnica /
+              Infraestructura</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              2</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              4</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              <strong>8 (Media)</strong></td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Monitorear
+              consumo de cuotas e implementar alertas de umbral al 70%.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Migrar
+              temporalmente los contenedores a una cuenta secundaria de
+              respaldo.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">DevOps
+              Engineer</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RSK-02</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Curva de
+              aprendizaje elevada en el framework del frontend.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Recursos
+              Humanos / Capacidades</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              3</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              3</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              <strong>9 (Media)</strong></td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Realizar 2
+              jornadas de <em>Pair Programming</em> y pases de conocimiento al
+              inicio del Sprint.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Reasignar las
+              tareas de mayor complejidad al arquitecto de software.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Scrum Master
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #E9ECEF; margin: 25px 0;">
+    <!-- ARTEFACTO 4 -->
+    <h3
+      style="color: #0202c6; margin-top: 20px; font-size: 18px; font-weight: bold;">
+      2.5 Artefacto 4: <code
+        style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;">04
+        Presupuesto del proyecto V_1_0_0.md</code></h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">Modelado
+      financiero integral del PFA. Debe incluir el desglose proyectado del costo
+      total de desarrollo e infraestructura.</p>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      Estructura Desagregada del Presupuesto:</h3>
+    <ol style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 8px;"><strong>Costo de Recursos Humanos
+          (CAPEX):</strong> Desglose por roles (Project Manager, Software
+        Architect, Senior/Junior Developer, QA Engineer, UI/UX
+        Designer).<br>Cálculo: <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12px;">Costo
+          = Horas Asignadas × Tarifa Hora (USD)</code>.</li>
+      <li style="margin-bottom: 8px;"><strong>Costo de Licenciamiento y
+          Herramientas:</strong> Entornos IDE, Licencias Atlassian Jira,
+        herramientas de diseño (Figma), plugins SonarQube, etc.</li>
+      <li style="margin-bottom: 8px;"><strong>Costo de Infraestructura Cloud y
+          Servicios (OPEX):</strong> Instancias de cómputo (AWS/GCP/Azure),
+        bases de datos gestionadas, dominios, certificados SSL, servicios CI/CD.
+      </li>
+      <li style="margin-bottom: 8px;"><strong>Reserva de Contingencia
+          (Imprevistos):</strong> Margen de imprevistos derivado de la
+        evaluación de riesgos (se sugiere entre el 10% y 15% del subtotal).</li>
+    </ol>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 15px; font-weight: bold;">
+      Tabla Resumen Financiera:</h3>
+    <div style="overflow-x: auto; margin-top: 15px; margin-bottom: 20px;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th
+              style="padding: 12px; border: 1px solid #6802C1; font-weight: bold;">
+              Categoría</th>
+            <th
+              style="padding: 12px; border: 1px solid #6802C1; font-weight: bold; text-align: right;">
+              Costo Subtotal (USD)</th>
+            <th
+              style="padding: 12px; border: 1px solid #6802C1; font-weight: bold; text-align: right;">
+              Porcentaje del Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              1. Recursos Humanos (CAPEX)</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              $ 0,000.00</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              00.0%</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              2. Licenciamiento de Software</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              $ 0,000.00</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              00.0%</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              3. Infraestructura Cloud (OPEX)</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              $ 0,000.00</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              00.0%</td>
+          </tr>
+          <tr style="background-color: #e9ecef; font-weight: bold;">
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">SUBTOTAL DE
+              PROYECTO</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              $ 0,000.00</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              100.0%</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              4. Reserva de Contingencia (12%)</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              $ 0,000.00</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              N/A</td>
+          </tr>
+          <tr
+            style="background-color: #6802c1; color: #ffffff; font-weight: bold;">
+            <td style="padding: 10px; border: 1px solid #6802C1;">PRESUPUESTO
+              TOTAL ESTIMADO</td>
+            <td
+              style="padding: 10px; border: 1px solid #6802C1; text-align: right;">
+              $ 0,000.00</td>
+            <td
+              style="padding: 10px; border: 1px solid #6802C1; text-align: right;">
+              100.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- SECCIÓN 3 -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    3. COHERENCIA E INTERCONEXIÓN DOCUMENTAL</h2>
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <div
+      style="background-color: #f8f9fa; border-left: 6px solid #6802C1; padding: 20px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin: 0 0 20px 0;">
+      <p style="margin: 0; font-size: 14px; color: #212322;"><strong>POLÍTICA DE
+          CONTROL DE CAMBIOS Y TRAZABILIDAD:</strong><br>Si durante el proceso
+        de planificación ágil el equipo descubre inconsistencias, omisiones o
+        modificaciones requeridas en los requerimientos del Entregable 01 (Fase
+        de Requerimientos), <strong>deberá actualizar los documentos
+          correspondientes en <code
+            style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">docs/01
+            Requerimientos/</code> e incrementar su versión semántica</strong>
+        (ej. de <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">V_1_0_0.md</code>
+        a <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">V_1_1_0.md</code>).
+        Todos los cambios deben registrarse en la sección "Historial de Control
+        de Cambios" de cada archivo.</p>
+    </div>
+    <h3
+      style="color: #0202c6; margin-top: 15px; font-size: 16px; font-weight: bold;">
+      Nomenclatura Estricta</h3>
+    <p style="font-size: 14px; margin-bottom: 10px; color: #212322;">Se exige el
+      cumplimiento riguroso de la convención de versionado semántico para los
+      nombres de archivo:</p>
+    <ul style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 6px;">Nombre del archivo + espacio + Versión en
+        formato <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">V_X_Y_Z.md</code>.
+      </li>
+      <li style="margin-bottom: 6px;"><strong>Archivos obligatorios para esta
+          entrega:</strong>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 4px;"><code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">01
+              Transformando a ágil V_1_0_0.md</code></li>
+          <li style="margin-bottom: 4px;"><code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">02
+              Artefactos Jira V_1_0_0.md</code></li>
+          <li style="margin-bottom: 4px;"><code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">03
+              Registro de riesgos V_1_0_0.md</code></li>
+          <li style="margin-bottom: 4px;"><code
+              style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">04
+              Presupuesto del proyecto V_1_0_0.md</code></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <!-- SECCIÓN 4 -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    4. ESTRUCTURA E INTEGRACIÓN EN REPOSITORIO GIT</h2>
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">Los 4
+      archivos deben ser publicados formalmente en la rama <code
+        style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">main</code>
+      o <code
+        style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">master</code>
+      del repositorio oficial del proyecto bajo la siguiente ruta de
+      directorios:</p>
+    <div
+      style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-top: 15px; margin-bottom: 15px; line-height: 1.4;">
+      <div>[Raíz del Repositorio]</div>
+<div>├── README.md</div>
+<div>└── <span style="color: #63aee6;">docs/</span></div>
+
+<div>&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #6c757d;">01 Inicio/</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;└── <span style="color: #ffd166;">02 Planificación/</span></div>
+
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #00e676;">01 Transformando a ágil V_1_0_0.md</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #00e676;">02 Artefactos Jira V_1_0_0.md</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #00e676;">03 Registro de riesgos V_1_0_0.md</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span style="color: #00e676;">04 Presupuesto del proyecto V_1_0_0.md</span></div>
+
+</div>
+    <h3
+      style="color: #0202c6; margin-top: 20px; font-size: 16px; font-weight: bold;">
+      Directiva de Navegación Ágil (Enlaces Bidireccionales)</h3>
+    <ol style="font-size: 14px; padding-left: 20px; margin-bottom: 15px;">
+      <li style="margin-bottom: 8px;"><strong>Desde la Raíz hacia la
+          Planificación:</strong> El archivo <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">README.md</code>
+        ubicado en la raíz del repositorio debe incorporar una sección titulada
+        <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">##
+          Fase 02: Planificación del Proyecto</code>, que contenga enlaces
+        explícitos tipo Markdown hacia los 4 artefactos en <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">docs/02
+          Planificación/</code>.</li>
+      <li style="margin-bottom: 8px;"><strong>Desde la Planificación hacia la
+          Raíz:</strong> Cada uno de los 4 archivos creados dentro de <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">docs/02
+          Planificación/</code> debe incluir en su primera o última línea un
+        hipervínculo navegable de retorno directo al <code
+          style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">README.md</code>
+        principal:</li>
+    </ol>
+    <div
+      style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-top: 10px; margin-bottom: 15px;">
+      <div><span style="color: #00e676;">[← Volver al README
+          Principal](../../README.md)</span></div>
+    </div>
+  </div>
+  <!-- SECCIÓN 5 -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    5. RÚBRICA Y CRITERIOS DE EVALUACIÓN (CHECKLIST)</h2>
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <p style="font-size: 14px; margin-bottom: 15px; color: #212322;">La
+      evaluación se realizará de forma holística utilizando la siguiente lista
+      de cotejo. Asegúrese de cumplir al 100% cada ítem antes de la entrega
+      final.</p>
+    <div style="overflow-x: auto; margin-top: 15px; margin-bottom: 20px;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold; text-align: center; width: 40px;">
+              #</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold;">
+              Criterio de Evaluación / Entregable</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold; text-align: center; width: 70px;">
+              Estado</th>
+            <th
+              style="padding: 10px; border: 1px solid #6802C1; font-weight: bold; text-align: right; width: 90px;">
+              Puntaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #e9ecef; font-weight: bold;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              1</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Artefacto 1
+              (01 Transformando a ágil V_1_0_0.md)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;"> </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              [5.0 pts]</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              1.1</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Correcto mapeo
+              de RF/RNF a Épicas, Historias de Usuario (US) e Historias Técnicas
+              (Enablers).</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              1.2</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Formato
+              estándar de US (<em>Como... Quiero... Para...</em>) completo y sin
+              ambigüedades.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.0)</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              1.3</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Criterios de
+              Aceptación especificados en sintaxis BDD / Gherkin
+              (<em>Dado/Cuando/Entonces</em>).</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              1.4</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;"><em>Definition
+                of Done</em> (DoD) global definido formalmente con métricas
+              objetivas.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.0)</td>
+          </tr>
+          <tr style="background-color: #e9ecef; font-weight: bold;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              2</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Artefacto 2
+              (02 Artefactos Jira V_1_0_0.md)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;"> </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              [5.0 pts]</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              2.1</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Configuración
+              de Jira: Épicas, Backlog priorizado con Story Points, Roadmap y
+              Versión.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              2.2</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Planificación
+              de Sprint 1 activa, con <em>Sprint Goal</em> explícito y flujo de
+              trabajo en tablero Scrum.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              2.3</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <strong>Cumplimiento estricto de recortes limpios</strong> en
+              capturas de pantalla (sin escritorio/navegador).</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (2.0)</td>
+          </tr>
+          <tr style="background-color: #e9ecef; font-weight: bold;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              3</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Artefacto 3
+              (03 Registro de riesgos V_1_0_0.md)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;"> </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              [3.0 pts]</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              3.1</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Matriz de
+              riesgos completa con cálculo cuantitativo de Severidad (P × I).
+            </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              3.2</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Planes de
+              Mitigación (preventivos) y Contingencia (reactivos) coherentes por
+              riesgo.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #e9ecef; font-weight: bold;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              4</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Artefacto 4
+              (04 Presupuesto del proyecto V_1_0_0.md)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;"> </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              [3.0 pts]</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              4.1</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Desglose
+              financiero completo: CAPEX (RRHH), Licencias, OPEX (Cloud) e
+              Imprevistos.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              4.2</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Consolidación
+              presupuestaria clara y justificada según el alcance del PFA.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #e9ecef; font-weight: bold;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              5</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Integración,
+              Git y Calidad Documental</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;"> </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              [4.0 pts]</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              5.1</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Ubicación
+              correcta en <code
+                style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">docs/02
+                Planificación/</code> y cumplimiento del estándar de nombres
+              <code
+                style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">V_1_0_0</code>.
+            </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #f8f9fa;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              5.2</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <strong>Enlaces bidireccionales funcionales</strong> entre el
+              <code
+                style="background-color: #e9ecef; color: #6802c1; padding: 2px 6px; border-radius: 4px; font-family: monospace;">README.md</code>
+              principal y los 4 artefactos.</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.5)</td>
+          </tr>
+          <tr style="background-color: #ffffff;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              5.3</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Redacción
+              académica, ortografía impecable y formato Markdown/HTML avanzado.
+            </td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: center;">
+              [ ]</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; text-align: right;">
+              (1.0)</td>
+          </tr>
+          <tr
+            style="background-color: #6802c1; color: #ffffff; font-weight: bold;">
+            <td
+              style="padding: 10px; border: 1px solid #6802C1; text-align: center;">
+              TOTAL</td>
+            <td style="padding: 10px; border: 1px solid #6802C1;">Puntaje Máximo
+              Alcanzable</td>
+            <td style="padding: 10px; border: 1px solid #6802C1;"> </td>
+            <td
+              style="padding: 10px; border: 1px solid #6802C1; text-align: right;">
+              20.0 pts</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- PIE DE PÁGINA -->
+  <div
+    style="text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #E9ECEF; font-size: 13px; color: #6c757d;">
+    <strong>Taller de Proyectos 2</strong><br>Escuela Profesional de Ingeniería
+    de Sistemas e Informática</div>
+</div>

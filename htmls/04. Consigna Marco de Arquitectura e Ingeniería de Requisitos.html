@@ -1,0 +1,622 @@
+<!-- BANNER PRINCIPAL INSTITUCIONAL -->
+<div
+  style="background-color: #6802c1; color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 30px; font-family: 'Helvetica Neue', Arial, sans-serif;">
+  <h1
+    style="color: #ffffff; margin: 0 0 10px 0; font-size: 26px; font-weight: bold; border-bottom: 2px solid #63AEE6; padding-bottom: 10px;">
+    Consigna Marco de Arquitectura e Ingeniería de Requisitos</h1>
+  <p style="margin: 0; font-size: 15px; opacity: 0.95; line-height: 1.5;">
+    Especificaciones técnicas y estándar de entrega para los 9 documentos del
+    Proyecto Final de Asignatura (PFA).</p>
+</div>
+<!-- CONTENEDOR GENERAL DE CONTENIDO -->
+<div
+  style="font-family: Arial, sans-serif; color: #212322; line-height: 1.6; margin-bottom: 20px;">
+  <!-- SECCIÓN 1: DIRECTRICES GENERALES -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    1. Directrices Generales y Estándar de Trabajo</h2>
+  <p style="margin-bottom: 15px; color: #212322;">En el marco del Proyecto Final
+    de Asignatura (PFA), esta consigna formaliza las especificaciones técnicas
+    para la elaboración de los 9 documentos de arquitectura, ingeniería de
+    requisitos e impacto multidimensional del sistema.</p>
+  <!-- TARJETA DE REGLAS Y NORMAS -->
+  <div
+    style="background-color: #f8f9fa; border-left: 6px solid #6802C1; padding: 20px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin: 20px 0;">
+    <h3
+      style="color: #6802c1; margin-top: 0; font-size: 16px; font-weight: bold;">
+      📋 Normas Generales de Entrega</h3>
+    <ul style="margin: 10px 0 0 0; padding-left: 20px; color: #333333;">
+      <li style="margin-bottom: 8px;"><strong>Formato Estricto:</strong>
+        Markdown (<code>.md</code>) nativo, estructurado con encabezados
+        (<code>#</code>, <code>##</code>, <code>###</code>), tablas, diagramas
+        en bloques de código <code>mermaid</code> y fragmentos <code>sql</code>.
+      </li>
+      <li style="margin-bottom: 8px;"><strong>Nomenclatura y
+          Versionamiento:</strong> Los archivos deberán guardarse exactamente
+        con el nombre especificado en la ruta <code>/docs/01 Inicio/</code>. La
+        versión inicial de todo documento debe ser <code>V_1_0_0.md</code>.
+        Cualquier modificación sustancial posterior exigirá el incremento
+        semántico del archivo (ej. <code>V_1_1_0.md</code> para cambios menores,
+        <code>V_2_0_0.md</code> para revisiones estructurales), preservando el
+        archivo previo en el historial de versiones Git.</li>
+      <li style="margin-bottom: 0;"><strong>Calidad de Requisitos:</strong>
+        Ningún requisito funcional puede contener términos ambiguos ("fácil",
+        "eficiente", "adecuado") ni especificaciones de diseño técnico prematuro
+        en su descripción atómica.</li>
+    </ul>
+  </div>
+  <hr style="border: none; border-top: 1px solid #E9ECEF; margin: 30px 0;">
+  <!-- SECCIÓN 2: ESTRUCTURA DE ENTREGABLES -->
+  <h2
+    style="color: #6802c1; border-bottom: 2px solid #E9ECEF; padding-bottom: 8px; margin-top: 30px; font-size: 20px; font-weight: bold;">
+    2. Estructura Completa de los 9 Entregables</h2>
+  <!-- DOCUMENTO 01 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 01: Requisitos Funcionales y Elicitación Holística</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/06. Requisitos funcionales V_1_0_0.md</code></p>
+    <p style="margin-bottom: 10px;"><strong>Contenido Exigido:</strong></p>
+    <ol style="margin-top: 0; padding-left: 20px; color: #333333;">
+      <li style="margin-bottom: 5px;"><strong>Marco de Elicitación Holística y
+          Ética:</strong> Explicación detallada del proceso de recolección de
+        necesidades considerando grupos de usuarios diversos, contexto local
+        (glocal) y perspectiva ética.</li>
+      <li style="margin-bottom: 5px;"><strong>Especificación Atómica de
+          Requisitos Funcionales:</strong> Catálogo estructurado donde cada
+        requisito responde strictly al <strong>QUÉ</strong> realiza el sistema.
+      </li>
+    </ol>
+    <div
+      style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto; margin-top: 15px;">
+      <div style="color: #63aee6; font-weight: bold; margin-bottom: 8px;">###
+        Estructura de Ficha por Requisito Funcional:</div>
+      <p style="margin: 0 0 5px 0;"><span style="color: #63aee6;">###
+          RF-[00X]:</span> [Nombre del Requisito]</p>
+      <p style="margin: 0 0 5px 0;"><span style="color: #63aee6;">-
+          **Descripción Atómica:**</span> El sistema debe [Acción concreta e
+        inconfundible] cuando [Detonante/Condición].</p>
+      <p style="margin: 0 0 5px 0;"><span style="color: #63aee6;">-
+          **Prioridad:**</span> [Alta / Media / Baja]</p>
+      <p style="margin: 0 0 10px 0;"><span style="color: #63aee6;">- **Criterios
+          de Aceptación (Gherkin / BDD):**</span></p>
+      <p style="margin: 0 0 2px 0; color: #ffd166;">#### Ruta Gold (Camino Ideal
+        Principal)</p>
+      <p style="margin: 0 0 2px 0;">DADO [Contexto previo válido y usuario
+        autenticado con permisos]</p>
+      <p style="margin: 0 0 2px 0;">CUANDO [El usuario realiza la acción
+        principal con datos válidos]</p>
+      <p style="margin: 0 0 8px 0;">ENTONCES [El sistema procesa y confirma la
+        transacción correctamente]</p>
+      <p style="margin: 0 0 2px 0; color: #ffd166;">#### Ruta Feliz (Flujos
+        Alternativos Válidos)</p>
+      <p style="margin: 0 0 2px 0;">DADO [Contexto alternativo válido]</p>
+      <p style="margin: 0 0 2px 0;">CUANDO [El usuario opta por una vía
+        secundaria permitida]</p>
+      <p style="margin: 0 0 8px 0;">ENTONCES [El sistema completa la operación
+        satisfaciendo el objetivo]</p>
+      <p style="margin: 0 0 2px 0; color: #ffd166;">#### Ruta Infeliz (Casos
+        Borde y Manejo de Errores)</p>
+      <p style="margin: 0 0 2px 0;">DADO [Contexto de fallo o datos inválidos]
+      </p>
+      <p style="margin: 0 0 2px 0;">CUANDO [El usuario ingresa información
+        errónea o se interrumpe la conexión]</p>
+      <p style="margin: 0;">ENTONCES [El sistema deniega la acción, mantiene el
+        estado consistente y despliega un mensaje de error explícito]</p>
+    </div>
+  </div>
+  <!-- DOCUMENTO 02 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 02: Requisitos No Funcionales (RNF)</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/07. Requisitos no funcionales V_1_0_0.md</code></p>
+    <p style="margin-bottom: 15px;"><strong>Contenido Exigido:</strong>
+      Definición de atributos de calidad del sistema mediante el uso de
+      <strong>Escenarios de Calidad (ISO/IEC 25010 / arc42)</strong> y métricas
+      <strong>SMART</strong>. Queda prohibido el uso de adjetivos calificativos
+      sin umbral cuantitativo explícito.</p>
+    <div style="overflow-x: auto;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; margin-top: 10px;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th style="padding: 10px; border: 1px solid #6802C1;">ID</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Categoría ISO
+              25010</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Escenario de
+              Calidad (Fuente -&gt; Estímulo -&gt; Entorno -&gt; Artefacto -&gt;
+              Respuesta -&gt; Medida SLA)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RNF-001</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Rendimiento
+            </td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <strong>Fuente:</strong> Usuario concurrente.
+              <strong>Estímulo:</strong> Petición de generación de reporte
+              mensual. <strong>Entorno:</strong> Operación normal con carga
+              máxima (80% capacidad). <strong>Artefacto:</strong> Módulo de
+              Reportes. <strong>Respuesta:</strong> Procesar la solicitud y
+              retornar el payload. <strong>Medida:</strong> Latencia ≤ 1.5
+              segundos en el percentil 95 (P<sub>95</sub>).</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RNF-002</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Seguridad</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <strong>Fuente:</strong> Atacante externo.
+              <strong>Estímulo:</strong> Intento de inyección SQL en endpoint de
+              autenticación. <strong>Entorno:</strong> Producción.
+              <strong>Artefacto:</strong> API Gateway / WAF.
+              <strong>Respuesta:</strong> Bloquear petición, registrar evento de
+              auditoría y notificar al SOC. <strong>Medida:</strong> 0% de
+              vulnerabilidades críticas OWASP Top 10 ejecutables.</td>
+          </tr>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RNF-003</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Disponibilidad
+            </td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <strong>Fuente:</strong> Infraestructura cloud.
+              <strong>Estímulo:</strong> Caída de un nodo en la zona de
+              disponibilidad primaria. <strong>Entorno:</strong> Operación 24/7.
+              <strong>Artefacto:</strong> Cluster K8s / Base de Datos.
+              <strong>Respuesta:</strong> Failover automático hacia la zona
+              secundaria. <strong>Medida:</strong> RTO ≤ 30 segundos, RPO ≤ 5
+              segundos, SLA global ≥ 99.9% anual.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- DOCUMENTO 03 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 03: Identificación y Perfiles de Usuarios</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/08. Usuarios V_1_0_0.md</code></p>
+    <p style="margin-bottom: 10px;"><strong>Contenido Exigido:</strong></p>
+    <ol
+      style="margin-top: 0; padding-left: 20px; color: #333333; margin-bottom: 15px;">
+      <li style="margin-bottom: 5px;"><strong>Matriz de Roles y
+          Actores:</strong> Descripción detallada de los perfiles que
+        interactúan de forma directa e indirecta con el sistema.</li>
+      <li style="margin-bottom: 5px;"><strong>Historias de Uso
+          Resumidas:</strong> Mapa sintético de interacciones por perfil.</li>
+      <li style="margin-bottom: 5px;"><strong>Matriz de Control de Acceso (RBAC
+          / ABAC):</strong></li>
+    </ol>
+    <div style="overflow-x: auto;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th style="padding: 10px; border: 1px solid #6802C1;">Módulo /
+              Capacidad</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Rol:
+              Administrador</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Rol: Operador
+              / Técnico</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Rol: Usuario
+              Final</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Rol: Auditor
+              Externo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Configuración
+              de Parámetros</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              CRUD</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Lectura</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; color: #dc3545;">
+              Sin Acceso</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Lectura</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Registro de
+              Datos Transaccionales</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              CRUD</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              CRUD</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Crear /
+              Lectura</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Lectura</td>
+          </tr>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Depuración /
+              Eliminación Física</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold; color: #6802c1;">
+              D</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; color: #dc3545;">
+              Sin Acceso</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; color: #dc3545;">
+              Sin Acceso</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; color: #dc3545;">
+              Sin Acceso</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Exportación de
+              Logs de Auditoría</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Lectura</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; color: #dc3545;">
+              Sin Acceso</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; color: #dc3545;">
+              Sin Acceso</td>
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Lectura (Solo Lectura)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- DOCUMENTO 04 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 04: Reglas de Negocio y Trazabilidad</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/09. Reglas de negocio V_1_0_0.md</code></p>
+    <p style="margin-bottom: 10px;"><strong>Contenido Exigido:</strong></p>
+    <ol
+      style="margin-top: 0; padding-left: 20px; color: #333333; margin-bottom: 15px;">
+      <li style="margin-bottom: 5px;"><strong>Codificación de Reglas de
+          Negocio:</strong> Formulación explícita de las políticas,
+        restricciones y algoritmos de negocio (<code>RN-001</code>,
+        <code>RN-002</code>, etc.).</li>
+      <li style="margin-bottom: 5px;"><strong>Matriz de Trazabilidad
+          Cruzada:</strong></li>
+    </ol>
+    <div style="overflow-x: auto;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th style="padding: 10px; border: 1px solid #6802C1;">Código RN</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Descripción de
+              la Regla de Negocio</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Requisito
+              Funcional Asociado</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Requisito No
+              Funcional Asociado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RN-001</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Un usuario que
+              acumule 3 intentos fallidos de inicio de sesión debe ser bloqueado
+              por 15 minutos.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <code>RF-001</code> (Autenticación)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <code>RNF-002</code> (Seguridad)</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              RN-002</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Todo cálculo
+              de impuestos debe aplicar la tasa fija del 18% IGV vigente sobre
+              el subtotal neto.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <code>RF-005</code> (Facturación)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">
+              <code>RNF-004</code> (Precisión Funcional)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- DOCUMENTO 05 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 05: Evaluación e Identificación del Stack Tecnológico</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/10. Stack tecnológico V_1_0_0.md</code></p>
+    <p style="margin-bottom: 15px;"><strong>Contenido Exigido:</strong>
+      Evaluación rigurosa de al menos 3 alternativas de stack tecnológico
+      mediante criterios multidimensionales.</p>
+    <div style="overflow-x: auto;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; margin-bottom: 15px;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th style="padding: 10px; border: 1px solid #6802C1;">Criterio de
+              Evaluación</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Alternativa 1:
+              MERN (Node/Express + React + MongoDB)</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Alternativa 2:
+              Python / FastAPI + React + PostgreSQL</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Alternativa 3:
+              Java Spring Boot + Angular + PostgreSQL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Curva de Aprendizaje</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Baja
+              (JavaScript unificado)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Media (Python
+              backend, JS frontend)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Alta (Verboso,
+              Fuertemente tipado)</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Costo de Infraestructura</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Moderado (Node
+              async I/O)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Bajo (FastAPI
+              asíncrono, bajo consumo RAM)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Alto (Mayor
+              consumo de memoria JVM)</td>
+          </tr>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Soporte Comunitario</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Masivo / Muy
+              Alto</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Alto /
+              Crecimiento acelerado</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Masivo /
+              Corporativo consolidado</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Eficiencia Energética / Eco-Design</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Media</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Alta (Métricas
+              de cómputo eficientes)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Media-Baja
+              (Warm-up JVM prolongado)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div
+      style="background-color: #f8f9fa; border-left: 4px solid #0202C6; padding: 12px 15px; border-radius: 4px;">
+      <p style="margin: 0; font-size: 13px; color: #212322;">
+        <strong>Justificación Técnica Formal:</strong> El equipo debe incluir la
+        declaración formal sustentada de la combinación de tecnologías
+        seleccionada, alineando la decisión técnica con la capacidad de
+        escalabilidad, perfil del equipo y criterios de bajo consumo energético
+        en la nube.</p>
+    </div>
+  </div>
+  <!-- DOCUMENTO 06 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 06: Diseño e Ingeniería de Base de Datos</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/11. Base de datos V_1_0_0.md</code></p>
+    <p style="margin-bottom: 10px;"><strong>Contenido Exigido:</strong></p>
+    <ol
+      style="margin-top: 0; padding-left: 20px; color: #333333; margin-bottom: 15px;">
+      <li style="margin-bottom: 5px;"><strong>Modelo Conceptual:</strong>
+        Diagrama Entidad-Relación conceptual.</li>
+      <li style="margin-bottom: 5px;"><strong>Modelo Lógico:</strong>
+        Especificación de entidades, atributos, claves primarias
+        (<code>PK</code>), claves foráneas (<code>FK</code>) y nivel de
+        normalización (3FN).</li>
+      <li style="margin-bottom: 5px;"><strong>Modelo Físico (DDL SQL / NoSQL) e
+          Índices:</strong></li>
+    </ol>
+    <div
+      style="background-color: #212322; color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 13px; overflow-x: auto;">
+      <div style="color: #63aee6; font-weight: bold; margin-bottom: 8px;">--
+        Ejemplo de Estructura de Script DDL Requerida</div>
+      <p style="margin: 0;"><span style="color: #ffd166;">CREATE TABLE</span>
+        usuarios (</p>
+      <p style="margin: 0; padding-left: 20px;">usuario_id UUID <span
+          style="color: #ffd166;">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+      </p>
+      <p style="margin: 0; padding-left: 20px;">email VARCHAR(255) <span
+          style="color: #ffd166;">NOT NULL UNIQUE</span>,</p>
+      <p style="margin: 0; padding-left: 20px;">password_hash VARCHAR(255) <span
+          style="color: #ffd166;">NOT NULL</span>,</p>
+      <p style="margin: 0; padding-left: 20px;">estado VARCHAR(20) <span
+          style="color: #ffd166;">NOT NULL DEFAULT</span> <span
+          style="color: #00e676;">'ACTIVO'</span>,</p>
+      <p style="margin: 0; padding-left: 20px;">creado_en TIMESTAMP <span
+          style="color: #ffd166;">WITH TIME ZONE DEFAULT
+          CURRENT_TIMESTAMP</span></p>
+      <p style="margin: 0 0 10px 0;">);</p>
+      <p style="margin: 0;"><span style="color: #ffd166;">CREATE INDEX</span>
+        idx_usuarios_email <span style="color: #ffd166;">ON</span>
+        usuarios(email);</p>
+    </div>
+  </div>
+  <!-- DOCUMENTO 07 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 07: Arquitectura de Software - Modelo C4</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/12. Modelo C4 V_1_0_0.md</code></p>
+    <p style="margin-bottom: 15px;"><strong>Contenido Exigido:</strong>
+      Inclusión de diagramas generados en código <code>mermaid</code> para los
+      niveles requeridos.</p>
+    <!-- DIAGRAMAS MERMAID SINTETIZADOS -->
+    <div style="display: block; margin-bottom: 15px;">
+      <h4
+        style="color: #6802c1; margin: 10px 0 5px 0; font-size: 14px; font-weight: bold;">
+        Nivel 1: Diagrama de Contexto</h4>
+      <div
+        style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto;">
+        graph TD<br>    User[Usuario del Sistema] --&gt;|Utiliza via HTTPS|
+        System[Sistema PFA - TP2]<br>    System --&gt;|Consulta/Autentica|
+        ExtAuth[Servicio Externo OAuth2]<br>    System --&gt;|Envía
+        notificaciones| ExtMail[Servicio SMTP Cloud]</div>
+    </div>
+    <div style="display: block; margin-bottom: 15px;">
+      <h4
+        style="color: #6802c1; margin: 10px 0 5px 0; font-size: 14px; font-weight: bold;">
+        Nivel 2: Diagrama de Contenedores</h4>
+      <div
+        style="background-color: #212322; color: #f8f9fa; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 12px; overflow-x: auto;">
+        graph TD<br>    subgraph Sistema PFA<br>        WA[Single Page
+        Application - React] --&gt;|REST / JSON| API[API Backend - FastAPI /
+        Node]<br>        API --&gt;|Lectura / Escritura| DB[(Base de Datos
+        Relacional)]<br>        API --&gt;|Caché de Sesión| Cache[(Redis
+        Cache)]<br>    end</div>
+    </div>
+    <h4
+      style="color: #6802c1; margin: 10px 0 5px 0; font-size: 14px; font-weight: bold;">
+      Nivel 3: Diagrama de Componentes</h4>
+    <p style="margin: 0; font-size: 14px; color: #333333;">Estructuración
+      interna de los módulos que componen el contenedor de la API
+      (Controladores, Servicios, Repositorios, Middleware de Seguridad).</p>
+  </div>
+  <!-- DOCUMENTO 08 -->
+  <div
+    style="background-color: #ffffff; border: 1px solid #E9ECEF; border-radius: 6px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+    <h3
+      style="color: #0202c6; margin-top: 0; font-size: 18px; font-weight: bold;">
+      Documento 08: Análisis Multidimensional de Restricciones</h3>
+    <p
+      style="margin: 5px 0 15px 0; font-size: 13px; color: #63aee6; font-weight: bold;">
+      📁 Nombre de archivo: <code
+        style="background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; color: #212322;">docs/01
+        Inicio/13. Restricciones V_1_0_0.md</code></p>
+    <p style="margin-bottom: 15px;"><strong>Contenido Exigido:</strong> Matriz
+      de Análisis de Impacto, Mitigación y Cumplimiento Normativo a través de
+      las siguientes dimensiones:</p>
+    <div style="overflow-x: auto;">
+      <table
+        style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background-color: #6802c1; color: #ffffff;">
+            <th style="padding: 10px; border: 1px solid #6802C1;">Dimensión</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Descripción de
+              la Restricción</th>
+            <th style="padding: 10px; border: 1px solid #6802C1;">Estrategia de
+              Mitigación / Diseño</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Salud y Seguridad Pública</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Riesgo de
+              exposición no autorizada de datos sensibles de usuarios.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Implementación
+              de cifrado AES-256 en reposo y TLS 1.3 en tránsito. Anonimización
+              de logs.</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Análisis de Costo del Ciclo de Vida (LCC)</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Presupuesto
+              acotado para mantenimiento y hosting cloud a 3 años.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Arquitectura
+              serverless/containers con auto-scaling para tarificación por
+              demanda real.</td>
+          </tr>
+          <tr
+            style="background-color: #ffffff; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Cero Carbono Neto y Sostenibilidad</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Huella de
+              carbono generada por procesamiento en servidores cloud.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Selección de
+              proveedores cloud con centros de datos alimentados por energía
+              100% renovable y optimización de consultas SQL para reducir CPU
+              cycles.</td>
+          </tr>
+          <tr
+            style="background-color: #f8f9fa; border-bottom: 1px solid #E9ECEF;">
+            <td
+              style="padding: 10px; border: 1px solid #E9ECEF; font-weight: bold;">
+              Aspectos Culturales, Sociales y Económicos</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Barreras de
+              accesibilidad digital y brecha idiomática o regional.</td>
+            <td style="padding: 10px; border: 1px solid #E9ECEF;">Diseño UX/UI
+              bajo estándar WCAG 2.1 AA e internacionalización (i18n) para
+              contexto local (glocal).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -20,6 +20,7 @@ export function NewOrderForm({ fecha, disabled, onBusyChange, onCreated }: Props
   const [cliente, setCliente] = useState("");
   const [direccion, setDireccion] = useState("");
   const [peso, setPeso] = useState("");
+  const [volumen, setVolumen] = useState("");
   const [inicio, setInicio] = useState("09:00");
   const [fin, setFin] = useState("12:00");
   const [pin, setPin] = useState<[number, number] | null>(null);
@@ -48,6 +49,7 @@ export function NewOrderForm({ fecha, disabled, onBusyChange, onCreated }: Props
       const order = await createOrder({
         codigo_pedido: codigo.trim(), cliente_nombre: cliente.trim(), direccion_referencia: direccion.trim(),
         peso_kg: Number(peso), lat: pin[0], lon: pin[1], altitud_msnm: 3270, fecha, ...deliveryWindow,
+        ...(volumen ? { volumen_m3: Number(volumen) } : {}),
       });
       setSaved(order);
       onCreated(order);
@@ -66,7 +68,7 @@ export function NewOrderForm({ fecha, disabled, onBusyChange, onCreated }: Props
       <div className="flex flex-wrap gap-2">
         <a href="/" className="inline-flex min-h-11 items-center rounded-full bg-emerald-900 px-4 text-sm font-semibold text-white">Ver en el dashboard</a>
         <button type="button" className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-emerald-950" onClick={() => {
-          setSaved(null); setCodigo(newCode()); setCliente(""); setDireccion(""); setPeso(""); setPin(null); setError(null);
+          setSaved(null); setCodigo(newCode()); setCliente(""); setDireccion(""); setPeso(""); setVolumen(""); setPin(null); setError(null);
         }}>Agregar otro pedido</button>
       </div>
     </div>
@@ -81,6 +83,7 @@ export function NewOrderForm({ fecha, disabled, onBusyChange, onCreated }: Props
           <label className="text-sm font-semibold">Código del pedido<input className={inputClass} required minLength={3} maxLength={32} value={codigo} onChange={(event) => setCodigo(event.target.value)} /></label>
           <label className="text-sm font-semibold sm:col-span-2">Dirección o referencia<input className={inputClass} required minLength={3} maxLength={240} value={direccion} onChange={(event) => setDireccion(event.target.value)} placeholder="Calle, número y una referencia para la entrega" /></label>
           <label className="text-sm font-semibold">Peso (kg)<input className={inputClass} type="number" min="0.01" step="0.01" required value={peso} onChange={(event) => setPeso(event.target.value)} /></label>
+          <label className="text-sm font-semibold">Volumen (m³)<input className={inputClass} type="number" min="0.001" step="0.001" value={volumen} onChange={(event) => setVolumen(event.target.value)} /></label>
           <div className="grid grid-cols-2 gap-2">
             <label className="text-sm font-semibold">Desde<input className={inputClass} type="time" required value={inicio} onChange={(event) => setInicio(event.target.value)} /></label>
             <label className="text-sm font-semibold">Hasta<input className={inputClass} type="time" required value={fin} onChange={(event) => setFin(event.target.value)} /></label>
