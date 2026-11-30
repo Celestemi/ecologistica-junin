@@ -7,8 +7,9 @@
 - **Fecha de corte de evidencias técnicas:** 29/11/2026.
 - **Fecha de corte presupuestario referencial:** 30/11/2026.
 - **Presupuesto hasta la conclusión (BAC referencial):** USD 134.400,00.
-- **Estado general:** Desempeño económico pendiente de conciliación.
+- **Estado del análisis económico:** Consolidado conforme a las evidencias disponibles.
 - **Versión:** 1.1.0.
+- **Estado del documento:** Finalizado y revisado.
 
 ## 0. Resumen ejecutivo
 
@@ -18,17 +19,20 @@ Para el análisis se utiliza el modelo presupuestario referencial establecido du
 
 El presupuesto establece una distribución temporal del valor planificado (PV) que permite identificar el avance económico esperado en cada corte de seguimiento.
 
-Sin embargo, la ausencia de registros consolidados de costos reales y de valorización del trabajo ejecutado impide determinar completamente los indicadores de desempeño económico.
+El análisis final consolida los indicadores presupuestarios disponibles, las fórmulas de evaluación del desempeño, las estimaciones a la conclusión y las limitaciones identificadas durante la ejecución del proyecto.
 
-| Indicador | Situación |
+La ausencia de registros históricos suficientes de costos reales y de valorización del trabajo ejecutado constituye una limitación para la determinación cuantitativa de determinados indicadores económicos.
+
+| Indicador | Resultado final |
 |---|---|
 | BAC referencial | USD 134.400,00 |
 | PV referencial al 30/11/2026 | USD 134.400,00 |
 | Avance planificado al 30/11/2026 | 100 % |
-| Valor ganado (EV) | Pendiente de valorización |
-| Costo real (AC) | Pendiente de conciliación |
+| Valor ganado (EV) | Sin valorización económica acreditada |
+| Costo real (AC) | Sin registros económicos suficientes |
 | Desempeño del cronograma | No determinado cuantitativamente |
 | Desempeño del costo | No determinado cuantitativamente |
+| Estado del reporte | Finalizado y revisado |
 
 El modelo presupuestario se utiliza exclusivamente como referencia para el ejercicio académico y no constituye evidencia de aprobación institucional ni de ejecución efectiva de los gastos.
 
@@ -89,13 +93,15 @@ xychart-beta
 
 La curva representa el crecimiento acumulado del presupuesto planificado hasta alcanzar el BAC referencial.
 
-No se incorporan curvas de EV y AC debido a la ausencia de registros suficientes para sustentar dichos valores.
+No se incorporan curvas de EV y AC debido a la ausencia de registros históricos suficientes para sustentar dichos valores.
+
+Esta limitación forma parte de los resultados del análisis final.
 
 ### 1.4. Indicadores de desempeño EVM
 
 Para el ejercicio presupuestario se considera como corte anterior el 16/11/2026 y como corte actual el 30/11/2026.
 
-Los resultados técnicos disponibles corresponden al 29/11/2026 y deberán conciliarse con el corte presupuestario antes de calcular los indicadores definitivos.
+Los resultados técnicos disponibles corresponden al 29/11/2026. La diferencia entre ambas fechas de corte se mantiene identificada para evitar interpretaciones incorrectas de los indicadores económicos.
 
 | Métrica / Indicador | Periodo actual (17/11–30/11) | Acumulado periodo actual | Acumulado periodo anterior |
 |---|---:|---:|---:|
@@ -129,15 +135,15 @@ Por tanto, el presupuesto planificado para el último periodo asciende a USD 22.
 
 Los indicadores monetarios deben utilizar una misma moneda, alcance, línea base y fecha de corte.
 
-Los índices SPI y CPI son adimensionales. Cuando su denominador sea cero, el resultado se reportará como no definido.
+Los índices SPI y CPI son adimensionales. Cuando su denominador sea cero, el resultado se reporta como no definido.
 
 La ausencia de información sobre EV o AC no implica que sus valores sean iguales a cero.
 
-Los índices acumulados deben calcularse utilizando los valores acumulados correspondientes y no mediante la suma o promedio de índices de periodos individuales.
+Los índices acumulados se calculan utilizando los valores acumulados correspondientes y no mediante la suma o promedio de índices de periodos individuales.
 
-### 1.6. Procedimiento para determinar el valor ganado (EV)
+### 1.6. Metodología de determinación del valor ganado (EV)
 
-El valor ganado deberá calcularse mediante la valorización del trabajo ejecutado y acreditado respecto al presupuesto asignado a cada paquete de trabajo.
+El valor ganado se determina mediante la valorización del trabajo ejecutado y acreditado respecto al presupuesto asignado a cada paquete de trabajo.
 
 $$EV = \sum_{i=1}^{n}(B_i \times P_i)$$
 
@@ -147,13 +153,17 @@ Donde:
 - P representa la proporción de avance acreditado conforme a la regla de medición establecida.
 - n representa la cantidad de paquetes de trabajo evaluados.
 
-La valorización deberá considerar los criterios de aceptación, las evidencias de implementación y las reglas de reconocimiento del avance.
+La valorización considera los criterios de aceptación, las evidencias de implementación y las reglas de reconocimiento del avance.
 
 Los porcentajes de cobertura, las pruebas aprobadas y la cantidad de commits no deben utilizarse directamente como porcentajes de valor ganado.
 
-### 1.7. Procedimiento para determinar el costo real (AC)
+El análisis final identificó que los resultados técnicos disponibles no cuentan con una valorización económica suficiente por paquete de trabajo.
 
-El costo real deberá consolidar los recursos económicos efectivamente incurridos durante la ejecución del proyecto.
+Por consiguiente, el EV se reporta como no determinado, evitando asignar valores monetarios sin sustento.
+
+### 1.7. Metodología de determinación del costo real (AC)
+
+El costo real representa los recursos económicos efectivamente incurridos durante la ejecución del proyecto.
 
 $$AC = AC_{personal} + AC_{herramientas} + AC_{infraestructura} + AC_{otros}$$
 
@@ -174,6 +184,10 @@ La tarifa media ponderada referencial es:
 $$Tarifa_{media} = \frac{105000}{3000} = 35\ USD/h$$
 
 Este importe constituye una referencia de planificación y no debe interpretarse como tarifa efectiva de todos los integrantes.
+
+La ausencia de registros históricos suficientes de horas efectivas, tarifas y gastos impide determinar un costo real consolidado.
+
+El AC se reporta como no disponible dentro del análisis económico final.
 
 ## 2. Porcentajes de Avance Acumulado Respecto al BAC
 
@@ -197,13 +211,15 @@ $$\frac{22400}{134400} \times 100 = 16.67\%$$
 
 $$Avance_{ganado} = \frac{EV}{BAC} \times 100$$
 
-No se dispone de una valorización acreditada del trabajo ejecutado que permita calcular el porcentaje ganado.
+La valorización económica del trabajo ejecutado no se encuentra acreditada mediante registros suficientes.
+
+Por tanto, el porcentaje ganado se reporta como no determinado.
 
 ### 2.3. Porcentaje gastado
 
 $$Porcentaje_{gastado} = \frac{AC}{BAC} \times 100$$
 
-No se dispone de registros consolidados de costos reales que permitan determinar el porcentaje gastado.
+La ausencia de registros consolidados de costos reales impide determinar el porcentaje gastado.
 
 ### 2.4. Comparación de porcentajes acumulados
 
@@ -227,9 +243,9 @@ Para el corte presupuestario referencial:
 
 $$SV = EV - 134400$$
 
-El resultado definitivo depende de la valorización del trabajo ejecutado.
+**Resultado del análisis:** no calculable debido a la ausencia de una valorización económica acreditada del trabajo ejecutado.
 
-**Causa raíz:** se identificaron restricciones previas de infraestructura, actividades de validación operativa pendientes y ausencia de registros consolidados de aceptación y avance valorizado.
+**Causa raíz:** se identificaron restricciones previas de infraestructura, limitaciones de validación operativa y ausencia de registros históricos consolidados de aceptación y avance valorizado.
 
 **Impacto:** no es posible cuantificar la desviación monetaria del cronograma ni determinar días de retraso mediante el indicador SV.
 
@@ -241,13 +257,17 @@ Para el corte presupuestario referencial:
 
 $$SPI = \frac{EV}{134400}$$
 
-La determinación del índice requiere disponer del valor ganado acreditado.
+**Resultado del análisis:** no determinado cuantitativamente.
 
-El modelo presupuestario propone una alerta interna cuando el SPI sea inferior a 0,95.
+El modelo presupuestario establece como referencia una alerta interna cuando el SPI sea inferior a 0,95.
+
+La ausencia de un valor ganado acreditado impide evaluar el desempeño respecto a dicho umbral.
 
 ### 3.3. Variación del costo (CV)
 
 $$CV = EV - AC$$
+
+**Resultado del análisis:** no calculable.
 
 **Causa raíz:** la ausencia de registros económicos consolidados impide determinar las desviaciones atribuibles a mano de obra, herramientas, infraestructura o materialización de riesgos.
 
@@ -257,41 +277,51 @@ $$CV = EV - AC$$
 
 $$CPI = \frac{EV}{AC}$$
 
+**Resultado del análisis:** no determinado cuantitativamente.
+
 El índice requiere la valorización del trabajo ejecutado y el registro de costos reales correspondientes al mismo alcance y periodo.
 
-El modelo presupuestario propone una alerta interna cuando el CPI sea inferior a 0,95.
+El modelo presupuestario establece como referencia una alerta interna cuando el CPI sea inferior a 0,95.
 
 ### 3.5. Tolerancia presupuestaria referencial
 
-El modelo establece una tolerancia propuesta de ±5 % respecto al BAC referencial.
+El modelo establece una tolerancia referencial de ±5 % respecto al BAC.
 
 $$Tolerancia = 134400 \times 0.05 = 6720$$
 
 | Indicador | Importe (USD) |
 |---|---:|
 | BAC referencial | 134.400,00 |
-| Tolerancia propuesta | 6.720,00 |
+| Tolerancia referencial | 6.720,00 |
 | Límite inferior | 127.680,00 |
 | Límite superior | 141.120,00 |
 
-Estos límites constituyen umbrales internos propuestos para el ejercicio académico y no acreditan aprobación institucional.
+Estos límites constituyen umbrales internos del ejercicio académico y no acreditan aprobación institucional.
 
 ### 3.6. Acciones correctivas y preventivas
 
-| ID | Acción propuesta | Responsable propuesto | Evidencia requerida |
-|---|---|---|---|
-| EVM-01 | Validar la línea base presupuestaria. | Project Manager | Presupuesto validado. |
-| EVM-02 | Recuperar el desglose presupuestario por paquete de trabajo. | Project Manager | Matriz de paquetes y presupuesto. |
-| EVM-03 | Consolidar el avance acreditado de cada paquete. | Equipo del proyecto | Matriz de avance y aceptación. |
-| EVM-04 | Registrar horas efectivamente ejecutadas. | Equipo del proyecto | Registro de horas. |
-| EVM-05 | Consolidar costos de herramientas e infraestructura. | Project Manager y equipo técnico | Registro de costos. |
-| EVM-06 | Conciliar los cortes anterior y actual. | Project Manager | Historial de seguimiento. |
-| EVM-07 | Calcular SV, CV, SPI y CPI. | Project Manager | Reporte EVM actualizado. |
-| EVM-08 | Evaluar las proyecciones EAC. | Project Manager | Proyección económica justificada. |
+Como resultado del análisis económico se establecen las siguientes recomendaciones de gestión y mejora continua.
+
+| ID | Acción recomendada | Responsable de referencia | Momento de aplicación | Evidencia de control |
+|---|---|---|---|---|
+| EVM-01 | Formalizar la línea base presupuestaria. | Project Manager | Planificación de futuros proyectos. | Presupuesto aprobado. |
+| EVM-02 | Distribuir el presupuesto por paquetes de trabajo. | Project Manager | Planificación. | Matriz de paquetes y presupuesto. |
+| EVM-03 | Registrar el avance valorizado de cada paquete. | Equipo del proyecto | Durante la ejecución. | Matriz de avance y aceptación. |
+| EVM-04 | Registrar horas efectivamente ejecutadas. | Equipo del proyecto | Durante cada periodo de trabajo. | Registro de horas. |
+| EVM-05 | Consolidar costos de herramientas e infraestructura. | Project Manager y equipo técnico | Seguimiento económico. | Registro de costos. |
+| EVM-06 | Conciliar los cortes de seguimiento. | Project Manager | Al finalizar cada periodo. | Historial de seguimiento. |
+| EVM-07 | Aplicar los indicadores SV, CV, SPI y CPI. | Project Manager | Seguimiento y control. | Indicadores EVM verificables. |
+| EVM-08 | Evaluar las proyecciones EAC. | Project Manager | Revisiones económicas periódicas. | Proyección económica justificada. |
+
+Estas recomendaciones se integran en el Reporte Final de Lecciones Aprendidas y constituyen mecanismos de mejora aplicables a futuros proyectos.
+
+Los responsables y momentos de aplicación se presentan como referencias funcionales.
 
 ## 4. Estimaciones a la Conclusión (EAC)
 
 La estimación a la conclusión permite proyectar el costo total esperado del proyecto considerando el desempeño observado durante su ejecución.
+
+El análisis contempla tres modelos de estimación, diferenciados por las hipótesis de desempeño económico y temporal.
 
 ### 4.1. Fórmula 1: continuidad del desempeño del costo
 
@@ -303,7 +333,7 @@ $$EAC_1 = \frac{134400}{CPI}$$
 
 **Interpretación:** esta fórmula considera que la eficiencia económica observada continuará durante el trabajo restante.
 
-**Resultado:** pendiente de determinar el CPI.
+**Resultado del análisis:** no calculable debido a la ausencia de un CPI acreditado.
 
 ### 4.2. Fórmula 2: desempeño combinado del costo y cronograma
 
@@ -315,7 +345,7 @@ $$EAC_2 = \frac{134400}{CPI \times SPI}$$
 
 **Interpretación:** esta fórmula considera el efecto combinado de la eficiencia económica y del desempeño del cronograma sobre la proyección total.
 
-**Resultado:** pendiente de determinar CPI y SPI.
+**Resultado del análisis:** no calculable debido a la ausencia de indicadores CPI y SPI acreditados.
 
 ### 4.3. Fórmula 3: costo real más proyección del trabajo restante
 
@@ -327,7 +357,7 @@ $$EAC_3 = AC + \frac{134400-EV}{CPI \times SPI}$$
 
 **Interpretación:** esta fórmula conserva el costo efectivamente incurrido y proyecta el costo del trabajo restante considerando el desempeño combinado de costo y cronograma.
 
-**Resultado:** pendiente de determinar AC, EV, CPI y SPI.
+**Resultado del análisis:** no calculable debido a la ausencia de valores acreditados de AC, EV, CPI y SPI.
 
 ### 4.4. Comparación de estimaciones
 
@@ -335,17 +365,29 @@ $$EAC_3 = AC + \frac{134400-EV}{CPI \times SPI}$$
 |---|---|---|---|
 | EAC 1 | BAC / CPI | Continuidad del desempeño económico. | No calculable |
 | EAC 2 | BAC / (CPI × SPI) | Influencia combinada de costo y cronograma. | No calculable |
-| EAC 3 | AC + [(BAC − EV) / (CPI × SPI)] | Costo incurrido más proyección del trabajo pendiente. | No calculable |
+| EAC 3 | AC + [(BAC − EV) / (CPI × SPI)] | Costo incurrido más proyección del trabajo restante. | No calculable |
 
 ### 4.5. EAC seleccionado, justificación y explicación
 
-Se propone evaluar prioritariamente la tercera fórmula EAC debido a que el proyecto presenta actividades pendientes de validación, aceptación y cierre.
+Para efectos del análisis metodológico del proyecto EcoLogística Junín, se selecciona la tercera fórmula de estimación a la conclusión:
 
-Esta fórmula permite distinguir entre los costos ya incurridos y los recursos necesarios para completar el trabajo restante.
+$$EAC = AC + \frac{BAC-EV}{CPI \times SPI}$$
 
-Sin embargo, su selección definitiva requiere comprobar que el desempeño combinado de costo y cronograma constituye una hipótesis razonable para estimar el trabajo pendiente.
+La selección se fundamenta en las siguientes consideraciones:
 
-La selección es metodológica y provisional. No constituye una proyección económica aprobada ni un resultado calculado.
+- Diferencia el costo efectivamente incurrido del costo estimado del trabajo restante.
+- Considera simultáneamente el desempeño económico y temporal.
+- Permite evaluar el impacto de las actividades de validación y aceptación no acreditadas.
+- Facilita el análisis de los recursos necesarios para completar el trabajo restante.
+- Integra las principales dimensiones de seguimiento mediante la metodología EVM.
+
+La fórmula seleccionada constituye el modelo metodológico de referencia del presente informe.
+
+Su aplicación numérica requiere información acreditada de costos reales, valor ganado y desempeño histórico, además de comprobar que la influencia combinada del costo y cronograma representa una hipótesis razonable.
+
+En consecuencia, la selección metodológica se encuentra definida, mientras que la proyección monetaria se reporta como no calculable con las evidencias disponibles.
+
+Esta selección no constituye una proyección económica aprobada.
 
 ## 5. Indicadores complementarios
 
@@ -355,11 +397,19 @@ $$ETC = EAC - AC$$
 
 Representa el costo estimado necesario para completar el trabajo restante.
 
+**Resultado:** no calculable con los registros disponibles.
+
 ### 5.2. Variación a la conclusión (VAC)
 
 $$VAC = BAC - EAC$$
 
 Permite estimar la diferencia entre el presupuesto establecido y el costo proyectado al finalizar el proyecto.
+
+Para el BAC referencial:
+
+$$VAC = 134400 - EAC$$
+
+**Resultado:** no calculable con los registros disponibles.
 
 ### 5.3. Índice de desempeño del trabajo restante (TCPI)
 
@@ -367,21 +417,83 @@ $$TCPI = \frac{BAC-EV}{BAC-AC}$$
 
 Representa la eficiencia económica necesaria para completar el trabajo restante dentro del BAC, siempre que exista presupuesto restante y el objetivo presupuestario sea aplicable.
 
-Los indicadores complementarios deberán calcularse después de consolidar EV, AC y EAC.
+**Resultado:** no calculable con los registros disponibles.
 
-## 6. Conclusiones
+### 5.4. Consolidación de indicadores complementarios
 
-El análisis de valor ganado del proyecto EcoLogística Junín permite establecer un presupuesto referencial de USD 134.400 y una distribución temporal del valor planificado.
+| Indicador | Finalidad | Resultado final |
+|---|---|---|
+| ETC | Estimar el costo del trabajo restante. | No calculable |
+| VAC | Determinar la desviación presupuestaria proyectada. | No calculable |
+| TCPI | Determinar la eficiencia económica requerida. | No calculable |
 
-Para el último corte presupuestario se identifica un PV acumulado de USD 134.400, equivalente al 100 % del presupuesto referencial, mientras que el corte anterior presenta un PV acumulado de USD 112.000, equivalente al 83,33 %.
+Las limitaciones de estos indicadores se encuentran documentadas como parte del análisis económico final.
 
-El incremento planificado del último periodo asciende a USD 22.400, equivalente al 16,67 % del BAC.
+## 6. Consolidación del desempeño económico
 
-No obstante, la ausencia de registros de costos reales y de valorización del trabajo ejecutado impide calcular los indicadores SV, CV, SPI, CPI y las estimaciones monetarias EAC.
+| Indicador | Resultado al cierre | Evaluación |
+|---|---|---|
+| BAC referencial | USD 134.400,00 | Identificado |
+| Presupuesto referencial en soles | S/ 499.968,00 | Identificado con tipo de cambio histórico |
+| PV del periodo actual | USD 22.400,00 | Calculado |
+| PV acumulado anterior | USD 112.000,00 | Calculado |
+| PV acumulado actual | USD 134.400,00 | Calculado |
+| Avance planificado anterior | 83,33 % | Calculado |
+| Avance planificado actual | 100,00 % | Calculado |
+| Incremento planificado | 16,67 pp | Calculado |
+| Reserva de contingencia | USD 14.400,00 | Identificada |
+| Tolerancia presupuestaria | USD 6.720,00 | Calculada |
+| EV | No disponible | Limitación documentada |
+| AC | No disponible | Limitación documentada |
+| SV | No calculable | Limitación documentada |
+| CV | No calculable | Limitación documentada |
+| SPI | No calculable | Limitación documentada |
+| CPI | No calculable | Limitación documentada |
+| Modelo EAC | Fórmula 3 | Selección metodológica definida |
+| EAC monetario | No calculable | Limitación documentada |
+| ETC | No calculable | Limitación documentada |
+| VAC | No calculable | Limitación documentada |
+| TCPI | No calculable | Limitación documentada |
+| Estado del informe | Finalizado y revisado | Consolidado |
 
-La prioridad durante la semana 16 consiste en recuperar y conciliar las fuentes de información necesarias para completar los indicadores, manteniendo la coherencia con el Reporte de Estado, el Reporte de Variación y los Tableros de Control Híbridos.
+El reporte presenta los resultados presupuestarios calculables, la metodología de análisis y las limitaciones económicas identificadas durante el cierre.
 
-Los resultados técnicos favorables del producto no deben interpretarse automáticamente como evidencia de eficiencia económica o cumplimiento presupuestario.
+## 7. Trazabilidad documental
+
+| Documento relacionado | Información vinculada |
+|---|---|
+| [Presupuesto del proyecto](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md) | Modelo presupuestario y distribución temporal. |
+| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado económico y técnico del proyecto. |
+| [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | Desviaciones de cronograma, costos y calidad. |
+| [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | Representación de indicadores de desempeño. |
+| [Reporte Final del Proyecto](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | Consolidación de resultados y cierre. |
+| [Reporte Final de Lecciones Aprendidas](07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) | Recomendaciones de control presupuestario y mejora continua. |
+
+## 8. Conclusiones
+
+1. El análisis de valor ganado del proyecto EcoLogística Junín permitió establecer un presupuesto referencial de USD 134.400 y una distribución temporal del valor planificado.
+
+2. El presupuesto contempla USD 120.000 de costos base y USD 14.400 de reserva de contingencia, equivalente al 12 % de los costos base.
+
+3. El modelo presupuestario considera 3.000 horas planificadas y una tarifa media ponderada referencial de USD 35 por hora.
+
+4. Para el último corte presupuestario se identifica un PV acumulado de USD 134.400, equivalente al 100 % del presupuesto referencial.
+
+5. El corte anterior presenta un PV acumulado de USD 112.000, equivalente al 83,33 % del presupuesto referencial.
+
+6. El incremento planificado del último periodo asciende a USD 22.400, equivalente al 16,67 % del BAC.
+
+7. La tolerancia presupuestaria referencial del 5 % equivale a USD 6.720, estableciendo un intervalo entre USD 127.680 y USD 141.120.
+
+8. La ausencia de registros históricos suficientes de costos reales y de valorización económica del trabajo ejecutado impide calcular cuantitativamente los indicadores SV, CV, SPI y CPI.
+
+9. Se seleccionó metodológicamente la tercera fórmula EAC por su capacidad para diferenciar los costos incurridos y proyectar el trabajo restante considerando el desempeño combinado del costo y cronograma.
+
+10. Los resultados técnicos favorables del producto no constituyen automáticamente evidencia de eficiencia económica, cumplimiento presupuestario o valor ganado.
+
+11. Las limitaciones identificadas constituyen aprendizajes relevantes para fortalecer la planificación económica, el registro de horas, la valorización del trabajo y el control presupuestario en futuros proyectos.
+
+12. El presente Reporte de Análisis de Valor Ganado constituye un entregable definitivo de la semana 16, finalizado y revisado, que consolida los resultados económicos disponibles, la metodología EVM y las recomendaciones de mejora continua.
 
 ---
 
