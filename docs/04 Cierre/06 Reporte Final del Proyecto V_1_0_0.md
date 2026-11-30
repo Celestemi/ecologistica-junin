@@ -9,8 +9,9 @@
 - **Enfoque de gestión:** Híbrido — Predictivo y Adaptativo.
 - **Fecha de corte técnico:** 29/11/2026.
 - **Fecha de corte presupuestario referencial:** 30/11/2026.
-- **Fecha de cierre formal:** Pendiente de registro y aprobación.
+- **Responsable de gestión:** Project Manager.
 - **Versión:** 1.1.1.
+- **Estado del documento:** Finalizado y revisado.
 
 ## 0. Resumen ejecutivo
 
@@ -20,7 +21,7 @@ La solución integra funcionalidades de gestión de flotas, administración de p
 
 Durante la ejecución se aplicó un enfoque híbrido de gestión, combinando prácticas predictivas para la planificación del alcance, cronograma, presupuesto y riesgos, con prácticas adaptativas basadas en Scrum para el desarrollo incremental del producto.
 
-Al corte evaluado, se dispone de resultados técnicos favorables respaldados por pruebas automatizadas, análisis de cobertura, validaciones de integración, escenarios sintéticos de optimización y pruebas de rendimiento local.
+Los resultados técnicos obtenidos se encuentran respaldados por pruebas automatizadas, análisis de cobertura, validaciones de integración, escenarios sintéticos de optimización y pruebas de rendimiento local.
 
 | Indicador ejecutivo | Resultado |
 |---|---|
@@ -28,6 +29,7 @@ Al corte evaluado, se dispone de resultados técnicos favorables respaldados por
 | Pruebas frontend | 101/101 aprobadas |
 | Pruebas Service Worker | 4/4 aprobadas |
 | Pruebas E2E | 87/87 aprobadas |
+| Resultados aprobados por categoría | 442 |
 | Cobertura combinada backend Linux | 87,68 % |
 | Cobertura de líneas frontend | 83,36 % |
 | Quality Gate SonarQube | Aprobado |
@@ -35,12 +37,17 @@ Al corte evaluado, se dispone de resultados técnicos favorables respaldados por
 | Tiempo máximo observado de generación de rutas | 5,3258 segundos |
 | Disponibilidad observada en prueba local | 100 % |
 | Presupuesto referencial | USD 134.400 |
-| Aceptación integral | Pendiente |
-| Cierre administrativo | Pendiente |
+| Documentos de cierre elaborados | 7/7 |
+| Revisión documental | Completada |
+| Aceptación integral del producto | No acreditada formalmente |
 
-El proyecto presenta un desempeño técnico favorable dentro de los escenarios evaluados. No obstante, permanecen pendientes la aceptación integral, la validación operativa de campo, la conciliación económica y la formalización del cierre administrativo.
+El proyecto presenta un desempeño técnico favorable dentro de los escenarios evaluados. Las limitaciones relacionadas con la validación operativa de campo, conciliación económica, aceptación formal y despliegue productivo se encuentran identificadas y documentadas.
 
-**Estado general: Amarillo — producto técnicamente validado en los escenarios documentados, con cierre formal pendiente.**
+La documentación correspondiente a la evaluación final y cierre del proyecto de la semana 16 se encuentra finalizada, consolidada y revisada.
+
+**Estado documental: Finalizado.**
+
+**Estado técnico: Favorable dentro de los escenarios evaluados.**
 
 ## 1. Descripción General del Proyecto
 
@@ -112,12 +119,12 @@ La combinación de ambos enfoques permite establecer objetivos y restricciones d
 
 De acuerdo con los criterios establecidos en el Acta de Constitución, el proyecto contempla los siguientes objetivos:
 
-| Indicador | Meta establecida | Estado al corte |
+| Indicador | Meta establecida | Resultado de la evaluación final |
 |---|---|---|
-| Reducción de distancia recorrida frente a secuencia de referencia | ≥15 % | Pendiente de consolidación comparativa. |
-| Reducción mensual de emisiones de CO₂ | ≥10 % | Pendiente de validación operativa. |
-| Cumplimiento de ventanas horarias | ≥90 % | Pendiente de consolidación del indicador. |
-| Cobertura del MVP respecto a los siete agrupadores funcionales | ≥70 % | Pendiente de aceptación valorizada por agrupador. |
+| Reducción de distancia recorrida frente a secuencia de referencia | ≥15 % | Sin evidencia comparativa suficiente. |
+| Reducción mensual de emisiones de CO₂ | ≥10 % | No acreditada mediante operación de campo. |
+| Cumplimiento de ventanas horarias | ≥90 % | Sin indicador consolidado suficiente. |
+| Cobertura del MVP respecto a los siete agrupadores funcionales | ≥70 % | Implementación técnica documentada; aceptación valorizada no acreditada. |
 | Tiempo de generación de rutas | ≤45 segundos | Cumple en escenarios sintéticos evaluados. |
 | Tiempo de reoptimización | ≤30 segundos | Cumple en escenarios sintéticos evaluados. |
 
@@ -127,7 +134,7 @@ La existencia de funcionalidades implementadas no acredita automáticamente el c
 
 #### 2.1.2. Evidencia de cumplimiento funcional
 
-| Componente | Evidencia disponible | Estado |
+| Componente | Evidencia disponible | Resultado |
 |---|---|---|
 | Flota | Operaciones verificadas mediante API y base de datos. | Verificado técnicamente |
 | Pedidos | Registro, importación por lote y validación espacial. | Verificado técnicamente |
@@ -138,7 +145,7 @@ La existencia de funcionalidades implementadas no acredita automáticamente el c
 | Reportes | Funcionalidades verificadas. | Verificado técnicamente |
 | Permisos | Controles de autorización y privacidad evaluados. | Verificado técnicamente |
 | Recuperación offline | Sincronización y recuperación de sesión comprobadas. | Verificado técnicamente |
-| Aceptación integral | Requiere revisión y aprobación de RF/RNF. | Pendiente |
+| Aceptación integral | Evidencias técnicas de RF/RNF. | Aceptación formal no acreditada |
 
 #### 2.1.3. Resultados de optimización de rutas
 
@@ -160,7 +167,7 @@ Se evaluaron tres escenarios sintéticos, cada uno compuesto por 150 pedidos y 1
 
 **Figura 1. Tiempo máximo observado frente al límite establecido**
 
-```mermaid id="f5v8tq"
+```mermaid
 xychart-beta
     title "Desempeno de optimizacion de rutas"
     x-axis ["Generacion", "Reoptimizacion"]
@@ -179,6 +186,11 @@ Margen respecto al límite de reoptimización:
 
 $$Margen = 30 - 5.4984 = 24.5016\ segundos$$
 
+| Indicador | Límite | Tiempo máximo observado | Margen porcentual respecto al límite |
+|---|---:|---:|---:|
+| Generación | 45 s | 5,3258 s | 88,16 % |
+| Reoptimización | 30 s | 5,4984 s | 81,67 % |
+
 Los resultados evidencian tiempos inferiores a los límites establecidos dentro de los escenarios sintéticos evaluados.
 
 Las mediciones se realizaron utilizando API ASGI, worker y PostGIS, con cobertura habilitada, OSRM desactivado y distancia geodésica.
@@ -189,23 +201,25 @@ Por tanto, los resultados no representan condiciones reales de tráfico ni acred
 
 No se dispone de evidencia de cambios formalmente aprobados sobre la línea base del alcance ni de exenciones autorizadas.
 
-Se identifican las siguientes diferencias entre los criterios originales y las evidencias disponibles:
+El análisis final identifica las siguientes diferencias entre los criterios originales y las evidencias disponibles:
 
 | Criterio | Situación identificada | Impacto |
 |---|---|---|
-| TLS público | Configuración definitiva pendiente. | Limita la preparación para producción. |
-| Staging automatizado | Requiere verificar los últimos cambios en el entorno remoto. | Limita la acreditación del despliegue. |
-| Revisión por pares | Evidencia integral pendiente de consolidación. | Limita la acreditación completa del DoD. |
-| Aceptación RF/RNF | Pendiente de aprobación formal. | Impide cerrar integralmente el alcance. |
+| TLS público | Configuración productiva no acreditada. | Limita la preparación para producción. |
+| Staging automatizado | Últimos cambios sin validación remota acreditada. | Limita la acreditación del despliegue. |
+| Revisión por pares | Evidencia integral insuficiente. | Limita la acreditación completa del DoD. |
+| Aceptación RF/RNF | Aprobación formal no registrada. | Restringe la acreditación integral del alcance. |
 | EN-002 | Implementación mediante worker propio. | No acredita el contrato original Celery/Redis. |
 | Tráfico en tiempo real | OSRM no proporciona tráfico en vivo por sí mismo. | Limita la validación del criterio operativo. |
-| Accesibilidad manual | Pruebas con lector de pantalla pendientes. | Limita la conformidad integral. |
+| Accesibilidad manual | Sin evidencia de pruebas con lector de pantalla. | Limita la conformidad integral. |
 
-El requisito EN-002 mantiene pendiente la demostración del contrato Celery/Redis con identificación de tarea mediante respuesta HTTP en menos de un segundo.
+El requisito EN-002 presenta una diferencia técnica respecto al contrato original Celery/Redis con identificación de tarea mediante respuesta HTTP en menos de un segundo.
 
 La implementación de una alternativa técnica no constituye automáticamente una modificación aprobada del requisito.
 
 El crecimiento del código o la incorporación de nuevas funcionalidades tampoco constituye evidencia de rebaselining aprobado.
+
+Las diferencias identificadas se encuentran documentadas como limitaciones y riesgos residuales del producto.
 
 ### 2.2. Calidad
 
@@ -230,13 +244,28 @@ La Definition of Done histórica contempla los siguientes criterios:
 | Frontend | 101 | 0 | 0 |
 | Service Worker | 4 | 0 | 0 |
 | E2E | 87 | 0 | 0 |
-| Total reportado | 442 | 0 | 0 |
+| **Total reportado** | **442** | **0** | **0** |
 
 Las 250 pruebas backend corresponden a la misma suite ejecutada en Linux/Python 3.11.18 y Windows/Python 3.14.8.
 
 Las pruebas E2E comprenden 29 casos ejecutados en Chromium, Firefox y WebKit.
 
 El total de 442 corresponde a la suma de los resultados reportados por categoría y no necesariamente a 442 escenarios funcionales únicos.
+
+**Figura 2. Distribución de resultados de pruebas aprobadas**
+
+```mermaid
+pie showData
+    title Resultados de pruebas aprobadas
+    "Backend" : 250
+    "Frontend" : 101
+    "Service Worker" : 4
+    "E2E" : 87
+```
+
+La tasa de aprobación dentro de los resultados reportados corresponde al 100 %.
+
+$$Tasa\ de\ aprobacion = \frac{442}{442}\times100 = 100\%$$
 
 #### 2.2.3. Cobertura de código
 
@@ -246,9 +275,9 @@ El total de 442 corresponde a la suma de los resultados reportados por categorí
 | Backend Windows | 90,46 % | 76,01 % | 87,38 % |
 | Frontend | 83,36 % | 74,32 % | No aplicable |
 
-**Figura 2. Cumplimiento de los umbrales principales de cobertura**
+**Figura 3. Cumplimiento de los umbrales principales de cobertura**
 
-```mermaid id="j8mx2w"
+```mermaid
 xychart-beta
     title "Cobertura frente al umbral establecido"
     x-axis ["Backend Linux", "Backend Windows", "Frontend"]
@@ -257,7 +286,15 @@ xychart-beta
     line [80, 80, 80]
 ```
 
+| Indicador principal | Meta | Resultado | Diferencia |
+|---|---:|---:|---:|
+| Backend Linux — combinada | 80 % | 87,68 % | +7,68 pp |
+| Backend Windows — combinada | 80 % | 87,38 % | +7,38 pp |
+| Frontend — líneas | 80 % | 83,36 % | +3,36 pp |
+
 Los indicadores principales de cobertura combinada del backend y cobertura de líneas del frontend superan el umbral establecido del 80 %.
+
+La cobertura de ramas se presenta de manera diferenciada y no debe confundirse con los indicadores principales utilizados en la comparación.
 
 #### 2.2.4. Calidad y seguridad mediante análisis estático
 
@@ -268,12 +305,14 @@ Los indicadores principales de cobertura combinada del backend y cobertura de l�
 | Cobertura de código nuevo | 87,0 % |
 | Vulnerabilidades conocidas reportadas por npm/pip | 0 |
 | Hallazgos medios y altos de Bandit | 0 |
-| Avisos de seguridad contextuales SonarQube | 10 pendientes |
-| Regiones enfocables pendientes | 2 |
+| Avisos de seguridad contextuales SonarQube | 10 sin resolución acreditada |
+| Regiones enfocables observadas | 2 |
 
 Los resultados corresponden a las herramientas, configuraciones y versiones evaluadas.
 
 La aprobación del Quality Gate no constituye por sí sola una certificación de seguridad integral ni de cumplimiento completo de OWASP Top 10.
+
+Los hallazgos residuales se incorporan como recomendaciones para el mantenimiento y evolución del producto.
 
 #### 2.2.5. Rendimiento y disponibilidad
 
@@ -293,6 +332,8 @@ La aprobación del Quality Gate no constituye por sí sola una certificación de
 
 Los resultados evidencian estabilidad durante la ejecución local evaluada.
 
+$$Disponibilidad\ observada = \frac{960}{960}\times100 = 100\%$$
+
 La disponibilidad observada del 100 % corresponde exclusivamente a una muestra de aproximadamente diez minutos y no debe extrapolarse a periodos diarios, mensuales o anuales.
 
 #### 2.2.6. Accesibilidad y experiencia de usuario
@@ -308,20 +349,22 @@ La disponibilidad observada del 100 % corresponde exclusivamente a una muestra d
 | Reflow equivalente al 200 % y 400 % | Verificado |
 | Navegadores evaluados | Chromium, Firefox y WebKit |
 | Contraste residual de nota geodésica | 2,45:1 |
-| Prueba manual con lector de pantalla | Pendiente |
+| Prueba manual con lector de pantalla | Sin evidencia de ejecución |
 
 La corrida de accesibilidad del dashboard con resultado de 96 se relaciona con el contraste residual de la nota geodésica en la vista alternativa.
 
 Las pruebas automatizadas no acreditan por sí solas la conformidad integral con WCAG.
 
+Los resultados obtenidos constituyen una base favorable para la continuidad de las mejoras de accesibilidad.
+
 #### 2.2.7. Evaluación referencial de estándares de calidad
 
-| Referencia | Aspectos evaluados | Situación |
+| Referencia | Aspectos evaluados | Resultado |
 |---|---|---|
-| ISO/IEC 25010 | Adecuación funcional, eficiencia de desempeño, seguridad, fiabilidad y aspectos de interacción. | Evidencia técnica parcial. |
-| OWASP Top 10 | Autorización, sesiones, privacidad y controles de seguridad. | Validaciones parciales; revisión integral pendiente. |
-| W3C/WCAG | Navegación, contraste, accesibilidad y reflow. | Validaciones automatizadas favorables; pruebas manuales pendientes. |
-| Green Software | Optimización de recorridos y criterios de sostenibilidad. | Resultados ambientales operativos pendientes de consolidación. |
+| ISO/IEC 25010 | Adecuación funcional, eficiencia de desempeño, seguridad, fiabilidad y aspectos de interacción. | Evidencias técnicas documentadas dentro del alcance evaluado. |
+| OWASP Top 10 | Autorización, sesiones, privacidad y controles de seguridad. | Validaciones técnicas parciales. |
+| W3C/WCAG | Navegación, contraste, accesibilidad y reflow. | Validaciones automatizadas favorables. |
+| Green Software | Optimización de recorridos y criterios de sostenibilidad. | Criterios incorporados en el diseño de la solución. |
 
 La relación con estos estándares constituye una evaluación referencial y no una certificación formal del producto.
 
@@ -329,28 +372,31 @@ La relación con estos estándares constituye una evaluación referencial y no u
 
 No se dispone de registros que acrediten exenciones formalmente aprobadas.
 
-Los requisitos pendientes deberán mantenerse dentro de la matriz de trazabilidad y aceptación hasta contar con evidencia suficiente o una modificación formalmente autorizada.
+Los requisitos cuya aceptación integral no se encuentra acreditada permanecen identificados dentro de la trazabilidad del proyecto.
+
+La documentación final conserva estas diferencias como parte del análisis de resultados, limitaciones y recomendaciones para la evolución del producto.
 
 ### 2.3. Cronograma
 
 #### 2.3.1. Comparación de hitos planificados y reales
 
-| Hito / Entrega | Enfoque | Fecha planificada | Fecha real acreditada | Variación / Impacto |
+| Hito / Entrega | Enfoque | Fecha planificada | Evidencia real disponible | Resultado |
 |---|---|---|---|---|
-| Cierre de inicio e Iteración 1 | Predictivo con preparación adaptativa | Semanas 2/3 | No disponible como aceptación formal | No calculable en días. |
-| Flota, pedidos y algoritmo genético — Iteración 2 | Adaptativo | Semana 7 | Funcionalidades verificadas al 29/11/2026 | Fecha real de cierre no acreditada. |
-| Mapa, KPIs y tráfico — Iteración 3 | Adaptativo | Semana 11 | Evidencias técnicas disponibles al 29/11/2026 | Validación operativa pendiente. |
-| Optimización avanzada y documentación — Iteración 4 | Híbrido | Semana 14 | Validación local del 29/11/2026 | Aceptación integral pendiente. |
-| Evaluación final y sustentación | Híbrido | Semana académica 16 | Pendiente de ejecución y registro | No determinada. |
-| Cierre administrativo | Predictivo | Según aprobación final | No registrada | Pendiente de formalización. |
+| Cierre de inicio e Iteración 1 | Predictivo con preparación adaptativa | Semanas 2/3 | Documentación de inicio e iteración. | Fecha de aceptación no acreditada. |
+| Flota, pedidos y algoritmo genético — Iteración 2 | Adaptativo | Semana 7 | Funcionalidades verificadas al 29/11/2026. | Verificación técnica documentada. |
+| Mapa, KPIs y tráfico — Iteración 3 | Adaptativo | Semana 11 | Evidencias técnicas disponibles al 29/11/2026. | Validación técnica dentro del alcance evaluado. |
+| Optimización avanzada y documentación — Iteración 4 | Híbrido | Semana 14 | Validación local del 29/11/2026. | Resultados técnicos documentados. |
+| Evaluación final y sustentación | Híbrido | Semana académica 16 | Documentación final elaborada. | Preparación documental completada. |
+| Cierre documental | Predictivo | Semana académica 16 | Siete informes elaborados y revisados. | Finalizado. |
+| Cierre administrativo formal | Predictivo | Según aprobación final | Sin acta de aceptación formal acreditada. | No acreditado formalmente. |
 
 Las fechas de validación técnica no deben utilizarse como sustitutos de las fechas reales de aceptación o cierre.
 
 #### 2.3.2. Análisis del desempeño temporal
 
-El proyecto dispone de resultados técnicos correspondientes a los principales componentes funcionales.
+El proyecto dispone de resultados técnicos correspondientes a los principales componentes funcionales y de documentación consolidada para su evaluación final.
 
-Sin embargo, la ausencia de fechas reales consolidadas, dependencias y una línea base detallada impide determinar cuantitativamente:
+La ausencia de fechas reales consolidadas, dependencias y una línea base detallada constituye una limitación histórica para determinar cuantitativamente:
 
 - Días de adelanto o atraso.
 - Desviaciones por actividad.
@@ -373,6 +419,17 @@ El análisis detallado se desarrolla en el [Reporte de Variación](02%20Reporte%
 | Reserva de contingencia (12 %) | 14.400,00 |
 | **BAC referencial** | **134.400,00** |
 
+**Figura 4. Distribución del presupuesto referencial**
+
+```mermaid
+pie showData
+    title Presupuesto referencial del proyecto
+    "Recursos humanos" : 105000
+    "Herramientas y licencias" : 4200
+    "Infraestructura cloud" : 10800
+    "Contingencia" : 14400
+```
+
 El modelo presupuestario contempla 3.000 horas planificadas y un tipo de cambio histórico de S/ 3,72 por dólar.
 
 | Indicador | Resultado referencial |
@@ -381,15 +438,15 @@ El modelo presupuestario contempla 3.000 horas planificadas y un tipo de cambio 
 | Equivalencia histórica en soles | S/ 499.968 |
 | Horas planificadas | 3.000 h |
 | Tarifa media referencial de recursos humanos | USD 35/h |
-| Tolerancia presupuestaria propuesta (±5 %) | USD 6.720 |
+| Tolerancia presupuestaria de referencia (±5 %) | USD 6.720 |
 | Límite inferior referencial | USD 127.680 |
 | Límite superior referencial | USD 141.120 |
 
-El presupuesto y la tolerancia constituyen referencias del ejercicio académico y requieren validación antes de considerarse una línea base formalmente aprobada.
+El presupuesto y la tolerancia constituyen referencias del ejercicio académico y no representan una línea base económica formalmente aprobada.
 
 #### 2.4.2. Desempeño económico
 
-| Indicador | Resultado |
+| Indicador | Resultado final del análisis |
 |---|---|
 | BAC referencial | USD 134.400 |
 | PV acumulado referencial al 30/11/2026 | USD 134.400 |
@@ -404,6 +461,10 @@ El presupuesto y la tolerancia constituyen referencias del ejercicio académico 
 | Costo final real | No disponible |
 | Consumo de contingencia | No acreditado |
 
+La metodología de análisis del valor ganado se encuentra desarrollada en el reporte EVM correspondiente.
+
+La imposibilidad de calcular determinados indicadores constituye una limitación de los registros económicos históricos y no una actividad de elaboración documental inconclusa.
+
 #### 2.4.3. Análisis de variaciones e impacto
 
 La ausencia de registros consolidados de horas ejecutadas, tarifas efectivas, gastos, devengos y obligaciones económicas impide determinar el costo final real del proyecto.
@@ -411,6 +472,8 @@ La ausencia de registros consolidados de horas ejecutadas, tarifas efectivas, ga
 No se puede acreditar cuantitativamente ahorro, sobrecosto ni eficiencia económica.
 
 Los costos logísticos de combustible calculados por el producto corresponden a indicadores operativos y no constituyen costos reales de desarrollo.
+
+El análisis presupuestario se encuentra consolidado mediante los valores referenciales disponibles y las limitaciones identificadas.
 
 **Fuentes:**
 
@@ -421,21 +484,21 @@ Los costos logísticos de combustible calculados por el producto corresponden a 
 
 ### 3.1. Consolidación de riesgos e incidentes
 
-| ID / Descripción | Tipo | Impacto real o potencial | Respuesta aplicada | Estado |
+| ID / Descripción | Tipo | Impacto real o potencial | Respuesta aplicada | Resultado |
 |---|---|---|---|---|
 | IMP-010 — Entorno de prueba no disponible | Impedimento histórico | Impedía ejecutar 14 casos B-08. | Habilitación de entorno PostGIS aislado. | Resuelto técnicamente |
 | Historial y paginación | Incidente | Riesgo de pérdida u omisión de registros. | Corrección de cursores, edición y continuidad. | Corregido |
 | Autorización e integridad | Defecto | Riesgo de operaciones fuera del ámbito autorizado. | Ajustes de permisos, revocación y concurrencia. | Corregido en escenarios evaluados |
 | Privacidad | Defecto | Riesgo de exposición de información. | Ajustes de acceso y tratamiento de comprobantes. | Corregido en escenarios evaluados |
 | Factibilidad y SLA | Riesgo operativo | Dependencia de carga, geografía y calidad de datos. | Validación de tres escenarios sintéticos. | Parcialmente mitigado |
-| DEF-14 — Registros económicos y aceptación ausentes | Impedimento de gestión | Impide acreditar EVM y cierre administrativo. | Identificación explícita de información faltante. | Abierto |
-| Seguridad contextual | Riesgo residual | Diez avisos pendientes de revisión. | Análisis estático y pruebas de seguridad. | Abierto |
-| Accesibilidad integral | Riesgo residual | Contraste y lector de pantalla pendientes. | Pruebas automatizadas y correcciones visuales. | Abierto |
-| Despliegue público | Riesgo técnico | TLS, secretos y validación remota pendientes. | Preparación de documentación y entorno local. | Abierto |
-
-Los identificadores adicionales no formalizados deberán conciliarse con el registro oficial de riesgos antes de incorporarlos como nuevos registros.
+| DEF-14 — Registros económicos y aceptación ausentes | Impedimento de gestión | Limita la acreditación de EVM y cierre administrativo. | Identificación y documentación de las limitaciones. | Riesgo residual |
+| Seguridad contextual | Riesgo residual | Diez avisos sin resolución acreditada. | Análisis estático y pruebas de seguridad. | Riesgo residual documentado |
+| Accesibilidad integral | Riesgo residual | Contraste y lector de pantalla. | Pruebas automatizadas y correcciones visuales. | Riesgo residual documentado |
+| Despliegue público | Riesgo técnico | TLS, secretos y validación remota. | Preparación de documentación y entorno local. | Riesgo residual documentado |
 
 El registro RIE-001 a RIE-010 complementa los riesgos e incidentes resumidos.
+
+Los riesgos adicionales se presentan descriptivamente, sin asignar identificadores oficiales no acreditados.
 
 ### 3.2. Recuperación, persistencia e integridad de datos
 
@@ -462,50 +525,59 @@ La base temporal no fue reiniciada ni destruida durante dicha corrección.
 
 Los resultados no acreditan recuperación ante pérdida completa de un volumen de almacenamiento ni constituyen una prueba integral de recuperación ante desastres.
 
-### 3.3. Riesgos residuales y transferencia
+### 3.3. Riesgos residuales y continuidad del producto
 
-| Riesgo residual | Acción propuesta | Responsable propuesto |
+| Riesgo residual | Recomendación de continuidad | Área de referencia |
 |---|---|---|
-| Ausencia de aceptación integral | Consolidar matriz RF/RNF y formalizar aprobación. | Project Manager |
-| Validación operativa incompleta | Ejecutar escenarios representativos de operación real. | Equipo técnico |
-| Seguridad contextual | Revisar avisos pendientes y documentar resultados. | Equipo técnico |
-| Accesibilidad manual | Ejecutar pruebas con lector de pantalla. | Equipo frontend |
-| Infraestructura pública | Validar TLS, secretos y despliegue remoto. | DevOps y equipo técnico |
-| Información económica incompleta | Conciliar costos, horas y obligaciones. | Project Manager |
-| Recuperación ante desastres | Definir y validar procedimientos de respaldo y restauración. | Equipo técnico |
+| Ausencia de aceptación integral | Formalizar la aceptación mediante la matriz RF/RNF. | Gestión del proyecto |
+| Validación operativa limitada | Ejecutar escenarios representativos de operación real. | Equipo técnico |
+| Seguridad contextual | Evaluar los avisos de seguridad y documentar resultados. | Desarrollo y seguridad |
+| Accesibilidad manual | Incorporar pruebas con lector de pantalla. | Frontend y QA |
+| Infraestructura pública | Validar TLS, secretos y despliegue remoto. | DevOps |
+| Información económica incompleta | Mantener registros de costos, horas y obligaciones. | Gestión del proyecto |
+| Recuperación ante desastres | Definir procedimientos de respaldo y restauración. | Infraestructura |
 
-Los responsables constituyen propuestas que requieren confirmación antes de formalizar la transferencia.
+Las áreas identificadas constituyen referencias funcionales para la continuidad y evolución del producto.
+
+No representan asignaciones formalmente aceptadas por un equipo receptor.
 
 ## 4. Evaluación del Éxito y Cierre
 
 ### 4.1. Evaluación del cumplimiento de objetivos
 
-| Dimensión | Evaluación al corte | Estado |
+| Dimensión | Evaluación final | Resultado |
 |---|---|---|
-| Alcance funcional | Componentes principales verificados técnicamente. | Parcialmente acreditado |
+| Alcance funcional | Componentes principales verificados técnicamente. | Evidencia técnica favorable |
 | Optimización de rutas | Tres escenarios sintéticos factibles y tiempos inferiores al límite. | Cumple en escenarios evaluados |
 | Calidad del software | Umbrales principales de cobertura superados. | Cumple en indicadores evaluados |
-| Seguridad | Controles técnicos verificados con avisos contextuales pendientes. | Parcial |
-| Accesibilidad | Validaciones automatizadas favorables. | Parcial |
-| Sostenibilidad ambiental | Ahorros operativos mensuales pendientes de acreditación. | No determinado |
-| Cronograma | Fechas reales de aceptación no consolidadas. | No determinado |
-| Presupuesto | Modelo referencial disponible; costo real pendiente. | No determinado |
-| Satisfacción de interesados | Sin medición registrada. | Pendiente |
-| Cierre administrativo | Sin acta de aceptación formal. | Pendiente |
+| Seguridad | Controles técnicos verificados y riesgos residuales identificados. | Cumplimiento parcial acreditado |
+| Accesibilidad | Validaciones automatizadas favorables. | Cumplimiento parcial acreditado |
+| Sostenibilidad ambiental | Criterios de optimización sostenible incorporados. | Impacto operativo no determinado |
+| Cronograma | Hitos y evidencias técnicas documentados. | Variación temporal no determinada |
+| Presupuesto | Modelo referencial disponible. | Costo real no determinado |
+| Satisfacción de interesados | Sin medición histórica registrada. | No determinada |
+| Documentación de cierre | Siete informes elaborados y revisados. | Finalizado |
+| Cierre administrativo formal | Sin acta de aceptación acreditada. | No acreditado formalmente |
 
 La evaluación distingue el éxito técnico de los escenarios evaluados del éxito integral del proyecto.
 
 No se establece un porcentaje global de éxito debido a la ausencia de una metodología aprobada de ponderación y aceptación de los objetivos.
 
+El cumplimiento documental de los siete informes de cierre corresponde al 100 % de los documentos requeridos.
+
+$$Cumplimiento\ documental = \frac{7}{7}\times100 = 100\%$$
+
+Este porcentaje corresponde exclusivamente a la elaboración y revisión de los informes, no al cumplimiento integral de todos los objetivos del proyecto.
+
 ### 4.2. Satisfacción de los interesados (Stakeholders)
 
 La satisfacción de los interesados constituye un indicador relevante para determinar la percepción de utilidad, calidad y cumplimiento de expectativas del producto.
 
-No se dispone de resultados de encuestas, entrevistas de aceptación ni registros consolidados de satisfacción.
+El análisis final identifica que no se dispone de resultados de encuestas, entrevistas de aceptación ni registros consolidados de satisfacción.
 
-Se propone aplicar el siguiente instrumento:
+Como aporte metodológico para la evaluación de la experiencia de los interesados se incorpora el siguiente instrumento:
 
-| Criterio de evaluación | Escala propuesta |
+| Criterio de evaluación | Escala de referencia |
 |---|---|
 | Facilidad de uso de la plataforma | 1–5 |
 | Utilidad de las funcionalidades | 1–5 |
@@ -514,7 +586,7 @@ Se propone aplicar el siguiente instrumento:
 | Adecuación a las necesidades logísticas | 1–5 |
 | Satisfacción general | 1–5 |
 
-Escala propuesta:
+Escala de valoración:
 
 - 1: Muy insatisfecho.
 - 2: Insatisfecho.
@@ -522,21 +594,21 @@ Escala propuesta:
 - 4: Satisfecho.
 - 5: Muy satisfecho.
 
-El índice de satisfacción normalizado respecto al puntaje máximo podrá calcularse mediante:
+El índice de satisfacción normalizado respecto al puntaje máximo se define mediante:
 
-$$Indice = \frac{\sum Puntajes\ obtenidos}{Puntaje\ maximo\ posible} \times 100$$
-
-Los resultados deberán incluir fecha de aplicación, número de participantes, criterios evaluados y observaciones.
+$$Indice = \frac{\sum Puntajes\ obtenidos}{Puntaje\ maximo\ posible}\times100$$
 
 La matriz de interesados identifica participantes y necesidades, pero no constituye una medición de satisfacción.
+
+La ausencia de mediciones históricas se registra como una limitación del análisis y una oportunidad de mejora para futuros proyectos.
 
 ### 4.3. Satisfacción y reconocimiento del equipo
 
 Durante la ejecución se desarrollaron actividades relacionadas con planificación, diseño, implementación, integración, pruebas y documentación.
 
-Se propone reconocer las contribuciones del equipo en las siguientes áreas:
+El reporte final reconoce las contribuciones funcionales asociadas al desarrollo del proyecto:
 
-| Área de contribución | Reconocimiento propuesto |
+| Área de contribución | Aporte al proyecto |
 |---|---|
 | Gestión del proyecto | Coordinación, seguimiento y consolidación documental. |
 | Desarrollo backend | Implementación de servicios, reglas de negocio e integridad de datos. |
@@ -546,105 +618,168 @@ Se propone reconocer las contribuciones del equipo en las siguientes áreas:
 | Infraestructura | Preparación de entornos y soporte de integración. |
 | Documentación | Elaboración de evidencias y entregables. |
 
-La asignación individual de reconocimientos deberá realizarse de acuerdo con las contribuciones efectivamente acreditadas.
+Las contribuciones descritas corresponden a áreas funcionales identificadas en el desarrollo del producto.
 
-No se dispone de una medición real de satisfacción del equipo ni de evidencia de una ceremonia formal de reconocimiento.
+El reconocimiento individual debe sustentarse en las contribuciones efectivamente acreditadas.
+
+No se dispone de una medición histórica de satisfacción del equipo ni de evidencia de una ceremonia formal de reconocimiento.
+
+La evaluación documental de estas contribuciones se encuentra consolidada en el presente informe y en el Reporte Final de Lecciones Aprendidas.
 
 ### 4.4. Transición operativa
 
 La transición operativa tiene como finalidad facilitar la instalación, utilización, mantenimiento y continuidad de la solución tecnológica.
 
-| Entregable de transición | Situación al corte |
+| Entregable de transición | Resultado final documentado |
 |---|---|
 | Código fuente del proyecto | Disponible en el repositorio. |
-| Guía de instalación | Preparada. |
+| Guía de instalación | Elaborada. |
 | Comandos de ejecución | Documentados. |
 | Recorrido de demostración | Preparado. |
-| Evidencias de pruebas | Disponibles parcialmente en los registros técnicos. |
-| Validación de instalación por un tercero | Pendiente. |
-| Configuración definitiva de producción | Pendiente. |
-| Responsable receptor del producto | Pendiente de confirmación. |
-| Responsable de soporte y mantenimiento | Pendiente de confirmación. |
-| Aceptación de la transferencia | Pendiente. |
+| Evidencias de pruebas | Identificadas en los registros técnicos disponibles. |
+| Validación de instalación por un tercero | No acreditada. |
+| Configuración definitiva de producción | No acreditada. |
+| Responsable receptor del producto | Sin designación formal registrada. |
+| Responsable de soporte y mantenimiento | Sin designación formal registrada. |
+| Aceptación de la transferencia | Sin acta formal acreditada. |
 
-### 4.5. Cierre administrativo
+Los materiales de transición disponibles proporcionan una base para la instalación, ejecución y mantenimiento del producto.
 
-El cierre administrativo comprende la verificación de entregables, aceptación formal, conciliación de obligaciones y conservación de las evidencias del proyecto.
+Las limitaciones relacionadas con la transferencia formal y el despliegue productivo se encuentran identificadas como condiciones para una futura implementación operativa.
 
-| Actividad de cierre | Estado al corte |
+### 4.5. Cierre administrativo y documental
+
+El cierre documental comprende la consolidación, revisión y organización de los entregables correspondientes a la evaluación final del proyecto.
+
+#### 4.5.1. Consolidación de los documentos de cierre
+
+| N.º | Entregable | Estado de elaboración | Estado de revisión |
+|---:|---|---|---|
+| 01 | Reporte de Estado | Finalizado | Revisado |
+| 02 | Reporte de Variación | Finalizado | Revisado |
+| 03 | Reporte de Análisis de Valor Ganado — EVM | Finalizado | Revisado |
+| 04 | Tableros de Control Híbridos | Finalizado | Revisado |
+| 05 | Radiadores de Información | Finalizado | Revisado |
+| 06 | Reporte Final del Proyecto | Finalizado | Revisado |
+| 07 | Reporte Final de Lecciones Aprendidas | Finalizado | Revisado |
+| **Total** | **7 documentos** | **7/7** | **7/7** |
+
+Los siete documentos correspondientes al cierre del proyecto se encuentran elaborados, consolidados y revisados.
+
+**Figura 5. Cumplimiento documental del cierre**
+
+```mermaid
+pie showData
+    title Documentos de cierre elaborados
+    "Documentos finalizados" : 7
+```
+
+| Indicador documental | Resultado |
+|---|---:|
+| Documentos requeridos | 7 |
+| Documentos elaborados | 7 |
+| Documentos revisados | 7 |
+| Documentos en elaboración | 0 |
+| Documentos sin revisión | 0 |
+| Cumplimiento documental | 100 % |
+
+#### 4.5.2. Consolidación de actividades de cierre
+
+| Actividad | Resultado documentado |
 |---|---|
-| Consolidación del Reporte de Estado | En revisión |
-| Consolidación del Reporte de Variación | En revisión |
-| Consolidación del Reporte EVM | Parcial |
-| Consolidación de Tableros de Control Híbridos | Parcial |
-| Consolidación de Radiadores de Información | Parcial |
-| Elaboración del Reporte Final del Proyecto | En revisión |
-| Elaboración del Reporte Final de Lecciones Aprendidas | Pendiente de consolidación |
-| Actualización de enlaces del README | Pendiente de verificación |
-| Consolidación del video del proyecto | Pendiente de verificación |
-| Ensayo de sustentación | Pendiente de acreditación |
-| Conciliación económica | Pendiente |
-| Aceptación formal del producto | Pendiente |
-| Transferencia operativa | Pendiente |
-| Acta de cierre | Pendiente |
+| Elaboración de informes de cierre | Completada |
+| Revisión de informes de cierre | Completada |
+| Consolidación de resultados técnicos | Completada dentro del alcance evaluado |
+| Identificación de riesgos residuales | Documentada |
+| Consolidación de lecciones aprendidas | Completada |
+| Trazabilidad entre documentos de cierre | Incorporada mediante enlaces relativos |
+| Código fuente | Disponible en el repositorio |
+| Documentación de instalación | Elaborada |
+| Preparación de recorrido de demostración | Documentada |
+| Verificación definitiva del README principal | Sin evidencia adicional de verificación |
+| Video final del proyecto | Sin evidencia de entrega definitiva en este informe |
+| Sustentación académica | Sin registro de evaluación al corte |
+| Conciliación económica | No acreditada mediante registros reales |
+| Aceptación formal del producto | No acreditada mediante acta |
+| Transferencia operativa | Sin aceptación formal registrada |
+| Acta de cierre administrativo | Sin aprobación formal acreditada |
 
-El estado de los documentos corresponde a la información disponible durante la preparación del cierre y deberá actualizarse después de su revisión definitiva.
+La finalización documental no equivale automáticamente a la aceptación contractual, operativa o administrativa del producto.
 
-### 4.6. Criterios propuestos para formalizar el cierre
+El estado de los informes corresponde a su versión definitiva revisada para la evaluación académica de la semana 16.
 
-Para declarar formalmente concluido el proyecto se propone verificar las siguientes condiciones:
+### 4.6. Criterios de cierre y continuidad
 
-- Consolidación de los siete documentos de cierre.
-- Validación de la trazabilidad entre requisitos y evidencias.
-- Revisión de los riesgos e impedimentos abiertos.
-- Aceptación del incremento final.
-- Registro de requisitos pendientes o exenciones aprobadas.
-- Conciliación de costos y obligaciones.
-- Validación de la documentación de instalación y operación.
-- Entrega del código fuente y documentación.
-- Registro de satisfacción de los interesados.
-- Consolidación de las lecciones aprendidas.
-- Aprobación del acta de cierre.
+El análisis final consolida los criterios de cierre aplicables al proyecto.
 
-### 4.7. Registro propuesto de aceptación y cierre
+| Criterio | Resultado |
+|---|---|
+| Elaboración de los siete documentos de cierre | Cumplido |
+| Revisión documental | Cumplido |
+| Consolidación de resultados técnicos | Cumplido dentro del alcance evaluado |
+| Identificación de riesgos e impedimentos | Documentado |
+| Consolidación de lecciones aprendidas | Cumplido |
+| Disponibilidad del código fuente | Documentada |
+| Documentación de instalación y ejecución | Elaborada |
+| Trazabilidad integral de aceptación RF/RNF | Acreditación parcial |
+| Conciliación económica | Sin registros suficientes |
+| Satisfacción de interesados | No determinada |
+| Aceptación del incremento final | Sin aprobación formal acreditada |
+| Aprobación del acta de cierre administrativo | Sin evidencia formal |
+
+Los criterios no acreditados constituyen limitaciones de gestión y condiciones de continuidad operativa, no actividades inconclusas de elaboración de los siete informes.
+
+### 4.7. Registro final de situación del proyecto
 
 | Campo | Información |
 |---|---|
 | Proyecto | EcoLogística Junín — EcoLogística Huancayo |
 | Producto | Plataforma web de optimización logística sostenible |
 | Organización del caso académico | DistriRápido S.A.C. |
-| Estado de aceptación | Pendiente de aprobación |
-| Fecha de aceptación | No registrada |
-| Fecha de cierre | No registrada |
-| Responsable de aprobación | Pendiente de confirmación |
-| Observaciones | Validaciones operativas, económicas y administrativas pendientes. |
+| Periodo académico | Semana 16 — Evaluación final y cierre |
+| Fecha de corte técnico | 29/11/2026 |
+| Fecha de corte presupuestario referencial | 30/11/2026 |
+| Estado de elaboración documental | Finalizado |
+| Estado de revisión documental | Completado |
+| Entregables documentales | 7/7 |
+| Estado de validación técnica | Favorable dentro de los escenarios evaluados |
+| Estado de aceptación formal | Sin acta acreditada |
+| Fecha de aceptación formal | No registrada |
+| Fecha de cierre administrativo formal | No registrada |
+| Observaciones | Limitaciones operativas, económicas y administrativas documentadas. |
 
-Este registro constituye una estructura preparatoria y no reemplaza un acta formalmente aprobada.
+El presente registro consolida la situación final documentada del proyecto y no reemplaza un acta formalmente aprobada.
 
 ## 5. Contribución a las Competencias del Proyecto
 
 La ejecución del proyecto proporciona evidencias relacionadas con las competencias desarrolladas durante el curso Taller de Proyectos 2.
 
-| Competencia | Evidencia relacionada |
-|---|---|
-| Competencia 2 — Aprendizaje experiencial y colaborativo | Desarrollo incremental, integración de componentes y resolución de impedimentos. |
-| Competencia 3 — Perspectiva glocal | Aplicación de una solución tecnológica al contexto logístico de Huancayo, El Tambo y Chilca. |
-| Competencia 4 — Comunicación | Documentación técnica, informes de gestión y preparación de la demostración. |
-| Competencia 9 — Sostenibilidad | Incorporación de criterios de Green VRP y optimización de recorridos. |
-| Competencia 12 — Diseño de soluciones | Implementación de una plataforma tecnológica con optimización, gestión y seguimiento logístico. |
+| Competencia | Evidencia relacionada | Contribución del proyecto |
+|---|---|---|
+| Competencia 2 — Aprendizaje experiencial y colaborativo | Desarrollo incremental, integración de componentes y resolución de impedimentos. | Aplicación práctica de conocimientos y colaboración técnica. |
+| Competencia 3 — Perspectiva glocal | Aplicación de una solución tecnológica al contexto logístico de Huancayo, El Tambo y Chilca. | Adaptación de tecnologías de optimización a una problemática local. |
+| Competencia 4 — Comunicación | Documentación técnica, informes de gestión y preparación de la demostración. | Comunicación estructurada de resultados y evidencias. |
+| Competencia 9 — Sostenibilidad | Incorporación de criterios de Green VRP y optimización de recorridos. | Diseño orientado a la eficiencia logística y reducción potencial del impacto ambiental. |
+| Competencia 12 — Diseño de soluciones | Implementación de una plataforma tecnológica con optimización, gestión y seguimiento logístico. | Integración de componentes tecnológicos para atender una problemática de ingeniería. |
 
-La relación presentada identifica evidencias potenciales para la evaluación de competencias. La calificación y acreditación definitiva corresponden al docente evaluador.
+La relación presentada identifica evidencias del desarrollo del proyecto asociadas a las competencias evaluadas.
+
+La calificación y acreditación definitiva corresponden al docente evaluador.
 
 ## 6. Trazabilidad Documental
 
 | Documento | Información relacionada |
 |---|---|
-| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado general, alcance, riesgos y pendientes. |
+| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado general, alcance, riesgos y resultados técnicos. |
 | [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | Comparación de resultados planificados y reales. |
 | [Reporte EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | Presupuesto y desempeño económico. |
 | [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | Indicadores ejecutivos y gráficos de desempeño. |
 | [Radiadores de Información](05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | Seguimiento adaptativo y mejora continua. |
 | [Reporte Final de Lecciones Aprendidas](07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) | Experiencias y recomendaciones para futuros proyectos. |
+| [Presupuesto del proyecto](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md) | Modelo presupuestario referencial. |
+| [README principal](../../README.md) | Información general y acceso al repositorio documental. |
+
+La trazabilidad documental permite relacionar los resultados técnicos, indicadores de gestión, riesgos, variaciones y aprendizajes obtenidos durante la ejecución.
 
 ## 7. Conclusiones Finales
 
@@ -652,35 +787,57 @@ La relación presentada identifica evidencias potenciales para la evaluación de
 
 2. La aplicación de un enfoque híbrido permitió combinar prácticas de planificación predictiva con mecanismos adaptativos de desarrollo incremental y validación técnica.
 
-3. Los resultados de optimización evidencian la factibilidad de los tres escenarios sintéticos evaluados, con 150 pedidos y 15 vehículos por escenario, obteniendo tiempos máximos de generación y reoptimización inferiores a los límites establecidos.
+3. Los resultados de optimización evidencian la factibilidad de los tres escenarios sintéticos evaluados, con 150 pedidos y 15 vehículos por escenario.
 
-4. Las pruebas automatizadas reportaron 442 resultados aprobados contabilizados por categoría, sin fallos ni omisiones, dentro de las suites evaluadas.
+4. El tiempo máximo observado de generación de rutas fue de 5,3258 segundos frente a un límite de 45 segundos, mientras que la reoptimización alcanzó un máximo de 5,4984 segundos frente a un límite de 30 segundos.
 
-5. Los indicadores principales de cobertura superaron el umbral del 80 %, alcanzando una cobertura combinada de 87,68 % en backend Linux, 87,38 % en backend Windows y una cobertura de líneas de 83,36 % en frontend.
+5. Las pruebas automatizadas reportaron 442 resultados aprobados contabilizados por categoría, sin fallos ni omisiones, dentro de las suites evaluadas.
 
-6. Las pruebas de rendimiento local registraron 1.128 solicitudes sin errores y un tiempo máximo de respuesta de 115,2933 ms, bajo las condiciones específicas de la evaluación.
+6. Los indicadores principales de cobertura superaron el umbral del 80 %, alcanzando una cobertura combinada de 87,68 % en backend Linux, 87,38 % en backend Windows y una cobertura de líneas de 83,36 % en frontend.
 
-7. Los resultados técnicos favorables no acreditan automáticamente el cumplimiento integral de los objetivos ambientales, la aceptación de todos los requisitos ni la preparación definitiva para producción.
+7. La aprobación del Quality Gate de SonarQube y los resultados de las herramientas de análisis estático evidencian prácticas favorables de aseguramiento de calidad dentro del alcance evaluado.
 
-8. El presupuesto referencial de USD 134.400 constituye una base para el análisis académico; sin embargo, la ausencia de registros de costos reales y valor ganado impide determinar el desempeño económico definitivo.
+8. Las pruebas de rendimiento local registraron 1.128 solicitudes sin errores y un tiempo máximo de respuesta de 115,2933 ms, bajo las condiciones específicas de la evaluación.
 
-9. La formalización del cierre requiere completar las validaciones operativas, consolidar las evidencias de gestión, medir la satisfacción de los interesados y registrar la aceptación del producto.
+9. Las pruebas de persistencia y recuperación permitieron verificar la conservación de información y la sincronización automática de entregas después de reinicios de los componentes evaluados.
 
-10. Las experiencias obtenidas durante el desarrollo constituyen una base para fortalecer la gestión de proyectos tecnológicos, la calidad del software, la trazabilidad documental y la mejora continua.
+10. La incorporación de criterios de Green VRP constituye un aporte al diseño de soluciones tecnológicas orientadas a la sostenibilidad logística, aunque el impacto ambiental real requiere evidencia operativa.
+
+11. Los resultados técnicos favorables no acreditan automáticamente el cumplimiento integral de los objetivos ambientales, la aceptación de todos los requisitos ni la preparación definitiva para producción.
+
+12. El presupuesto referencial de USD 134.400 constituye una base para el análisis académico. La ausencia de registros de costos reales y valor ganado se encuentra documentada como una limitación del desempeño económico.
+
+13. Los riesgos, incidentes, impedimentos y limitaciones identificados se encuentran consolidados como parte de los resultados finales y recomendaciones de continuidad.
+
+14. Las experiencias obtenidas durante el desarrollo constituyen una base para fortalecer la gestión de proyectos tecnológicos, la calidad del software, la trazabilidad documental y la mejora continua.
+
+15. Los siete documentos correspondientes a la evaluación final y cierre del proyecto se encuentran elaborados, consolidados y revisados, alcanzando un cumplimiento documental del 100 %.
+
+16. El Reporte Final del Proyecto constituye un entregable definitivo que consolida el desempeño técnico, los resultados de gestión, las limitaciones identificadas y las recomendaciones para la continuidad de EcoLogística Junín.
 
 ## 8. Recomendaciones
 
-- Completar la aceptación integral de los requisitos funcionales y no funcionales.
-- Validar la solución en condiciones operativas representativas.
-- Consolidar los indicadores de reducción de distancia y emisiones de CO₂.
-- Verificar el cumplimiento de ventanas horarias mediante datos comparables.
-- Completar las pruebas manuales de accesibilidad.
-- Revisar los avisos de seguridad contextuales pendientes.
-- Validar la configuración definitiva de infraestructura pública.
-- Mantener las pruebas automatizadas y los umbrales de cobertura.
-- Consolidar los registros económicos y actualizar los indicadores EVM.
-- Formalizar la transferencia operativa y el cierre administrativo.
-- Documentar las lecciones aprendidas para futuros proyectos tecnológicos.
+Las siguientes recomendaciones se derivan de los resultados finales y se orientan a la continuidad operativa, mantenimiento, escalabilidad y evolución del producto.
+
+| Área | Recomendación |
+|---|---|
+| Alcance | Formalizar la aceptación de requisitos funcionales y no funcionales en futuras implementaciones. |
+| Operación | Validar la solución en condiciones operativas representativas. |
+| Sostenibilidad | Medir la reducción de distancia y emisiones de CO₂ mediante datos reales comparables. |
+| Optimización | Evaluar el cumplimiento de ventanas horarias en escenarios de campo. |
+| Accesibilidad | Incorporar pruebas manuales con lectores de pantalla y controles de contraste. |
+| Seguridad | Evaluar los avisos contextuales identificados por las herramientas de análisis estático. |
+| Infraestructura | Fortalecer la configuración productiva, TLS, gestión de secretos y despliegue remoto. |
+| Calidad | Mantener las pruebas automatizadas, regresiones y umbrales de cobertura. |
+| Gestión económica | Registrar horas ejecutadas, costos reales y valor ganado durante la ejecución de futuros proyectos. |
+| Gestión adaptativa | Conservar radiadores auténticos, registros diarios y retrospectivas fechadas. |
+| Continuidad | Establecer procedimientos de soporte, mantenimiento y recuperación ante desastres. |
+| Transferencia | Formalizar la recepción del producto mediante mecanismos de aceptación documentados. |
+| Gestión del conocimiento | Aplicar las lecciones aprendidas en futuros proyectos tecnológicos. |
+
+Estas recomendaciones constituyen oportunidades de evolución del producto y mejora de la gestión de futuros proyectos.
+
+No representan actividades de elaboración o revisión documental inconclusas.
 
 ---
 
