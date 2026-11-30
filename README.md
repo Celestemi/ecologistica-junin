@@ -166,4 +166,3 @@ Las carpetas por sprint evitan sobrescribir entregables de nombre idéntico. Se 
 * **Software Architect & Lead Dev**: Dante Edgar Chuquirachi Martinez
 * **DevOps & Data Engineer**: Hernan Anibal Osorio Diaz
 * **Calidad y desarrollo backend**: Geraldine Paola Gómez Toribio
-* **Frontend Developer**: BryanY29
