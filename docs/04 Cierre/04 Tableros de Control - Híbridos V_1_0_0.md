@@ -6,9 +6,9 @@
 - **Periodo reportado:** Evaluación final y cierre del proyecto — Semana 16.
 - **Fecha de corte técnico:** 29/11/2026.
 - **Corte presupuestario referencial:** 30/11/2026.
-- **Frecuencia de actualización propuesta:** Diaria durante el cierre, al finalizar cada validación y revisión de sprint.
-- **Responsable propuesto:** Project Manager, con participación del equipo técnico.
+- **Responsable de gestión:** Project Manager, con participación del equipo técnico.
 - **Versión:** 1.1.1.
+- **Estado del documento:** Finalizado y revisado.
 
 ## 0. Resumen ejecutivo del tablero
 
@@ -16,29 +16,32 @@ El tablero de control híbrido integra indicadores predictivos y adaptativos par
 
 Su finalidad consiste en proporcionar información relevante, verificable y accionable para la toma de decisiones, evitando la saturación de indicadores mediante el principio Less is More.
 
+El presente tablero consolida los resultados obtenidos durante la ejecución del proyecto, las evidencias técnicas disponibles, los indicadores presupuestarios referenciales y las limitaciones identificadas durante el cierre.
+
 | Dimensión | Indicador principal | Resultado | Estado |
 |---|---|---|---|
-| Alcance | Aceptación integral RF/RNF | Pendiente | 🟡 |
-| Cronograma | Cumplimiento de hitos | Pendientes de cierre | 🟡 |
+| Alcance | Aceptación integral RF/RNF | Validación técnica favorable; aceptación formal no acreditada | 🟡 |
+| Cronograma | Cumplimiento de hitos | Desviación temporal no cuantificada | 🟡 |
 | Costos | BAC referencial | USD 134.400 | ⚪ |
-| Valor ganado | SPI y CPI | No calculables | 🔴 |
+| Valor ganado | SPI y CPI | No calculables con los registros disponibles | 🔴 |
 | Calidad backend | Cobertura combinada Linux | 87,68 % | 🟢 |
 | Calidad frontend | Cobertura de líneas | 83,36 % | 🟢 |
 | Integración | Pruebas E2E | 87/87 | 🟢 |
-| Seguridad | Validación integral | Pendientes contextuales | 🟡 |
-| Cierre administrativo | Acta y satisfacción | Pendientes | 🔴 |
+| Seguridad | Validación técnica | Favorable, con avisos contextuales residuales | 🟡 |
+| Documentación de cierre | Siete informes de gestión | Finalizados y revisados | 🟢 |
+| Cierre administrativo | Acta y satisfacción | Sin acreditación formal suficiente | 🔴 |
 
-**Estado general del proyecto: 🟡 Amarillo — desempeño técnico favorable con actividades de gestión y cierre pendientes.**
+**Estado general del proyecto: 🟡 Amarillo — desempeño técnico favorable y documentación finalizada, con limitaciones económicas, operativas y de aceptación formal.**
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
 ### 1.1. Necesidades de los interesados
 
-Los indicadores se seleccionan considerando las necesidades de información de los principales interesados del proyecto.
+Los indicadores se seleccionaron considerando las necesidades de información de los principales interesados del proyecto.
 
 | Interesado | Necesidad de información | Indicadores relevantes |
 |---|---|---|
-| Project Manager | Controlar desempeño, desviaciones y actividades pendientes. | RAG, PV, EV, AC, SPI, CPI y aceptación. |
+| Project Manager | Controlar desempeño, desviaciones y riesgos. | RAG, PV, EV, AC, SPI, CPI y aceptación. |
 | Docente evaluador | Verificar cumplimiento de entregables y funcionamiento del producto. | Evidencias, pruebas, documentación y criterios de aceptación. |
 | Equipo de desarrollo | Identificar defectos, bloqueantes y dependencias. | Pruebas, cobertura, incidencias y flujo de trabajo. |
 | Responsable de calidad | Verificar estabilidad, seguridad y cumplimiento técnico. | Quality Gate, cobertura, defectos y vulnerabilidades. |
@@ -62,7 +65,7 @@ Se evita utilizar indicadores de actividad, como cantidad de commits, como susti
 
 ### 1.3. Frecuencia de actualización y responsables
 
-| Indicador | Fuente | Frecuencia propuesta | Responsable propuesto |
+| Indicador | Fuente | Frecuencia de referencia | Responsable de referencia |
 |---|---|---|---|
 | Estado general RAG | Reporte de Estado | Diaria durante el cierre | Project Manager |
 | PV, EV y AC | Presupuesto y registros económicos | Semanal y por corte | Project Manager |
@@ -74,8 +77,9 @@ Se evita utilizar indicadores de actividad, como cantidad de commits, como susti
 | Rendimiento | Pruebas locales y operativas | Por escenario de validación | Equipo técnico |
 | Aceptación RF/RNF | Matriz de aceptación | Por revisión del incremento | Project Manager y equipo |
 | Satisfacción | Encuestas y retroalimentación | Al cierre | Project Manager |
+| Documentación de gestión | Repositorio del proyecto | Por versión documental | Project Manager y equipo |
 
-Las frecuencias y responsabilidades constituyen una propuesta de control para el periodo de cierre.
+Las frecuencias y responsabilidades constituyen criterios de referencia para el seguimiento, control y continuidad del producto. No representan evidencia de que todas las actualizaciones históricas se hayan ejecutado con dicha periodicidad.
 
 ## 2. Tabla Semáforo (RAG Chart) por Componente
 
@@ -84,8 +88,8 @@ Las frecuencias y responsabilidades constituyen una propuesta de control para el
 | Estado | Interpretación |
 |---|---|
 | 🟢 Verde | Existe evidencia suficiente de cumplimiento del indicador específico evaluado. |
-| 🟡 Amarillo | Existe evidencia parcial o permanecen actividades pendientes. |
-| 🔴 Rojo | Existe un bloqueante o falta información indispensable para completar la evaluación. |
+| 🟡 Amarillo | Existe evidencia parcial, limitaciones o riesgos residuales. |
+| 🔴 Rojo | Existe un bloqueante o falta información indispensable para completar la evaluación del indicador. |
 | ⚪ Gris | No se dispone de información suficiente para determinar el desempeño. |
 
 La clasificación representa una evaluación interna de control y no constituye aceptación formal del producto ni calificación oficial del docente.
@@ -95,19 +99,24 @@ La clasificación representa una evaluación interna de control y no constituye 
 | Componente / Entregable | Enfoque | Estado | Observación / Umbral |
 |---|---|---|---|
 | Validación backend | Adaptativo | 🟢 | 250/250 pruebas aprobadas. Cobertura combinada de 87,68 % en Linux y 87,38 % en Windows. |
-| Publicación B-08 | Adaptativo | 🟡 | 14/14 casos PostGIS aprobados; revisión del responsable pendiente. |
+| Incremento B-08 | Adaptativo | 🟢 | 14/14 casos PostGIS aprobados dentro del alcance técnico evaluado. |
 | Calidad frontend | Adaptativo | 🟢 | 101/101 pruebas aprobadas y cobertura de líneas de 83,36 %. |
+| Service Worker | Adaptativo | 🟢 | 4/4 pruebas aprobadas. |
 | Integración frontend-backend | Adaptativo | 🟢 | 87/87 pruebas E2E aprobadas en tres navegadores. |
-| Seguridad e integridad | Híbrido | 🟡 | Controles técnicos verificados; diez avisos contextuales pendientes de revisión. |
-| Accesibilidad | Híbrido | 🟡 | Resultados automatizados favorables; lector de pantalla manual y contraste residual pendientes. |
-| Cronograma | Predictivo | 🟡 | Actividades de aceptación y cierre pendientes; desviación temporal no cuantificada. |
-| Presupuesto | Predictivo | ⚪ | Existe un modelo referencial, pero faltan costos reales y aprobación acreditada. |
-| Análisis EVM | Predictivo | 🔴 | PV referencial disponible; EV y AC pendientes de conciliación. |
-| Radiadores de información | Adaptativo | 🔴 | Faltan series históricas y evidencias auténticas del periodo evaluado. |
-| Aceptación integral RF/RNF | Híbrido | 🟡 | Validaciones técnicas realizadas; aceptación formal pendiente. |
-| Cierre administrativo | Híbrido | 🔴 | Acta, satisfacción y transferencia formal pendientes. |
+| Seguridad e integridad | Híbrido | 🟡 | Controles técnicos verificados; diez avisos contextuales identificados. |
+| Accesibilidad | Híbrido | 🟡 | Resultados automatizados favorables, con limitaciones de contraste y validación manual. |
+| Cronograma | Predictivo | 🟡 | Desviación temporal no cuantificada. |
+| Presupuesto | Predictivo | ⚪ | Modelo referencial disponible, sin costos reales ni aprobación presupuestaria acreditada. |
+| Análisis EVM | Predictivo | 🔴 | PV referencial disponible; EV y AC no acreditados. |
+| Radiadores de información | Adaptativo | 🟢 | Informe finalizado y revisado. |
+| Evidencias históricas de gestión ágil | Adaptativo | 🔴 | Series históricas auténticas insuficientes. |
+| Aceptación integral RF/RNF | Híbrido | 🟡 | Validaciones técnicas realizadas; aceptación formal no acreditada. |
+| Documentación de cierre | Híbrido | 🟢 | Siete informes finalizados y revisados. |
+| Cierre administrativo | Híbrido | 🔴 | Acta, satisfacción y transferencia formal no acreditadas. |
 
-La publicación B-08 comprende pruebas relacionadas con MRF-03/MRF-07 y RF-007/RF-008/RF-018. Sus resultados no acreditan por sí solos la aceptación integral de estos requisitos.
+El incremento B-08 comprende pruebas relacionadas con MRF-03/MRF-07 y RF-007/RF-008/RF-018. Sus resultados no acreditan por sí solos la aceptación integral de estos requisitos.
+
+La clasificación verde del incremento B-08 corresponde exclusivamente al resultado de las pruebas técnicas evaluadas.
 
 ### 2.3. Interpretación del estado general
 
@@ -115,7 +124,9 @@ El proyecto presenta resultados favorables en las pruebas automatizadas, cobertu
 
 Las principales restricciones corresponden a la ausencia de registros económicos completos, evidencias históricas de gestión ágil y formalización de la aceptación.
 
-En consecuencia, se mantiene un estado general amarillo y se priorizan los componentes de cierre que presentan bloqueantes documentales.
+La documentación de gestión correspondiente a la semana 16 se encuentra finalizada, consolidada y revisada.
+
+En consecuencia, se mantiene un estado general amarillo debido a las limitaciones del desempeño económico, la aceptación formal y la validación operativa, independientemente de la finalización documental.
 
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
@@ -161,6 +172,8 @@ No se incorporan las curvas EV y AC debido a la ausencia de registros suficiente
 
 Por tanto, los gráficos representan exclusivamente la planificación presupuestaria y no permiten determinar si el proyecto presenta adelanto, retraso, ahorro o sobrecosto.
 
+Esta limitación se encuentra consolidada en el análisis económico final.
+
 **Fuentes:**
 
 - [Presupuesto del proyecto](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md).
@@ -170,28 +183,31 @@ Por tanto, los gráficos representan exclusivamente la planificación presupuest
 
 El diagrama de flujo acumulado permite evaluar la evolución de los elementos de trabajo a través de los estados del tablero ágil.
 
-Los estados de referencia propuestos para el análisis son:
+Para el análisis se considera el flujo de trabajo de referencia compuesto por los siguientes estados:
 
 | Estado | Descripción |
 |---|---|
-| Pendiente | Trabajo identificado y aún no iniciado. |
-| En progreso | Trabajo actualmente en ejecución. |
-| En revisión | Trabajo sujeto a revisión o validación. |
-| Completado | Trabajo que cumple los criterios de finalización aplicables. |
+| To Do | Trabajo identificado y aún no iniciado. |
+| In Progress | Trabajo actualmente en ejecución. |
+| In Review | Trabajo sujeto a revisión técnica. |
+| QA | Trabajo sujeto a validación de calidad. |
+| Done | Trabajo que cumple los criterios de finalización aplicables. |
 
 **Figura 3. Flujo de trabajo de referencia**
 
 ```mermaid
 flowchart LR
-    A["Pendiente"] --> B["En progreso"]
-    B --> C["En revision"]
-    C --> D["Completado"]
+    A["To Do"] --> B["In Progress"]
+    B --> C["In Review"]
+    C --> D["QA"]
+    D --> E["Done"]
     C -->|Requiere ajustes| B
+    D -->|Defectos identificados| B
 ```
 
-El diagrama anterior representa el flujo conceptual propuesto y no constituye un CFD histórico.
+El diagrama representa el flujo conceptual de trabajo y no constituye un CFD histórico.
 
-Para construir el gráfico de áreas apiladas se requiere recuperar del tablero Jira:
+La construcción de un gráfico de áreas apiladas requiere los siguientes registros:
 
 - Identificador de cada elemento de trabajo.
 - Fecha de creación.
@@ -200,12 +216,12 @@ Para construir el gráfico de áreas apiladas se requiere recuperar del tablero 
 - Fecha de finalización.
 - Cantidad diaria de elementos por estado.
 
-| Indicador | Método de obtención | Estado |
+| Indicador | Método de obtención | Resultado del análisis |
 |---|---|---|
-| Trabajo en progreso (WIP) | Elementos iniciados y aún no completados. | Pendiente de registros históricos. |
-| Throughput | Elementos completados por unidad de tiempo. | Pendiente de cálculo. |
-| Cycle Time | Tiempo desde el inicio hasta la finalización. | Pendiente de cálculo. |
-| Lead Time | Tiempo desde la creación hasta la finalización. | Pendiente de cálculo. |
+| Trabajo en progreso (WIP) | Elementos iniciados y aún no completados. | Sin serie histórica suficiente. |
+| Throughput | Elementos completados por unidad de tiempo. | No determinado. |
+| Cycle Time | Tiempo desde el inicio hasta la finalización. | No determinado. |
+| Lead Time | Tiempo desde la creación hasta la finalización. | No determinado. |
 
 **Interpretación:**
 
@@ -215,13 +231,15 @@ Sin embargo, no se dispone de una serie histórica auténtica del proyecto corre
 
 Una captura estática de un tablero de 2024 no constituye evidencia suficiente para reconstruir el desempeño del proyecto actual.
 
-**Acción correctiva propuesta:** obtener la exportación vigente de Jira, consolidar las transiciones por fecha y generar el gráfico de áreas apiladas correspondiente.
+La ausencia de registros históricos constituye una limitación identificada en el análisis final de gestión adaptativa.
+
+**Recomendación de mejora continua:** conservar las exportaciones periódicas de Jira, consolidar las transiciones por fecha y generar diagramas de flujo acumulado durante la ejecución de futuros proyectos.
 
 ### 3.3. Relación Costo-Cronograma (SPI vs. CPI con tamaño CSI)
 
 El gráfico de burbujas permite representar simultáneamente el desempeño del cronograma y del costo.
 
-Se propone utilizar la siguiente configuración:
+Para el análisis metodológico se utiliza la siguiente configuración:
 
 | Elemento gráfico | Indicador | Fórmula |
 |---|---|---|
@@ -231,7 +249,7 @@ Se propone utilizar la siguiente configuración:
 | Identificación | Periodo de seguimiento | Fecha de corte |
 | Punto de referencia | Desempeño esperado | SPI = 1 y CPI = 1 |
 
-La definición de CSI como producto de SPI y CPI constituye una convención metodológica propuesta, sujeta a validación con el criterio del docente.
+La definición de CSI como producto de SPI y CPI constituye una convención metodológica de referencia utilizada en el presente tablero.
 
 La interpretación de los cuadrantes se presenta a continuación:
 
@@ -254,11 +272,15 @@ Un índice igual a 1 representa coincidencia con el desempeño de referencia.
 
 **Interpretación:**
 
-El gráfico de burbujas definitivo requiere valores acreditados de EV y AC correspondientes a cada corte presupuestario.
+La representación de burbujas requiere valores acreditados de EV y AC correspondientes a cada corte presupuestario.
+
+La ausencia de estos registros impide determinar la posición real del proyecto dentro de los cuadrantes de desempeño.
 
 No se generan burbujas ficticias ni se asignan índices iguales a cero o uno ante la ausencia de información.
 
-**Acción correctiva propuesta:** completar el Reporte EVM, validar la definición del CSI y generar el gráfico utilizando los índices obtenidos.
+El modelo de representación y sus criterios de interpretación se encuentran definidos en el presente informe.
+
+**Recomendación de mejora continua:** incorporar registros económicos por periodo que permitan calcular los índices y representar gráficamente el desempeño combinado del costo y cronograma.
 
 ### 3.4. Medidores de Estado (Gauges) / Gráficos de Barras
 
@@ -283,13 +305,15 @@ La primera serie corresponde a casos aprobados y la segunda a casos fallidos.
 | Frontend | 101 | 0 | 0 | 100 % |
 | Service Worker | 4 | 0 | 0 | 100 % |
 | E2E | 87 | 0 | 0 | 100 % |
-| Total reportado | 442 | 0 | 0 | 100 % |
+| **Total reportado** | **442** | **0** | **0** | **100 %** |
 
 Las 250 pruebas backend corresponden a la misma suite ejecutada en Linux/Python 3.11.18 y Windows/Python 3.14.8.
 
 Los 87 resultados E2E corresponden a 29 casos ejecutados en Chromium, Firefox y WebKit.
 
 Los 14 casos B-08 están incluidos dentro de las pruebas backend y no se contabilizan nuevamente.
+
+El total de 442 corresponde a los resultados aprobados por categoría y no necesariamente a escenarios funcionales únicos.
 
 **Interpretación:**
 
@@ -318,7 +342,9 @@ xychart-beta
 
 Los tres indicadores principales superan el umbral del 80 % establecido para la cobertura combinada del backend y la cobertura de líneas del frontend.
 
-Se recomienda mantener las pruebas de regresión y los umbrales configurados durante el cierre técnico.
+El resultado constituye una variación favorable respecto a los criterios técnicos de referencia.
+
+Como medida de mejora continua, se recomienda conservar las pruebas de regresión y los umbrales configurados.
 
 #### 3.4.3. Cobertura detallada del frontend
 
@@ -359,17 +385,19 @@ xychart-beta
 
 | Indicador | Resultado | Estado |
 |---|---|---|
-| Cobertura global | 85,2 % | Favorable |
-| Cobertura de código nuevo | 87,0 % | Favorable |
+| Cobertura global | 85,2 % | 🟢 |
+| Cobertura de código nuevo | 87,0 % | 🟢 |
 | Quality Gate | Aprobado | 🟢 |
-| Avisos de seguridad contextuales | 10 | 🟡 |
-| Regiones enfocables pendientes | 2 | 🟡 |
+| Avisos de seguridad contextuales | 10 identificados | 🟡 |
+| Regiones enfocables | 2 identificadas | 🟡 |
 
 **Interpretación:**
 
 El Quality Gate aprobado representa un resultado favorable dentro de las condiciones configuradas en SonarQube.
 
-Los avisos contextuales requieren revisión humana y no deben confundirse automáticamente con vulnerabilidades confirmadas.
+Los avisos contextuales constituyen hallazgos residuales que requieren evaluación humana y no deben confundirse automáticamente con vulnerabilidades confirmadas.
+
+Los resultados de SonarQube complementan las evidencias de calidad obtenidas mediante las pruebas automatizadas.
 
 #### 3.4.5. Rendimiento y disponibilidad observada
 
@@ -395,19 +423,54 @@ Los resultados evidencian estabilidad y tiempos de respuesta favorables durante 
 
 La disponibilidad observada del 100 % corresponde exclusivamente a la muestra de aproximadamente diez minutos y no debe extrapolarse a periodos diarios, mensuales o anuales.
 
+#### 3.4.6. Rendimiento del motor de optimización
+
+| Indicador | Meta o condición | Resultado | Estado |
+|---|---|---|---|
+| Escenarios sintéticos | 3 escenarios | 3 evaluados | 🟢 |
+| Pedidos por escenario | 150 | 150 | 🟢 |
+| Vehículos por escenario | 15 | 15 | 🟢 |
+| Factibilidad | Escenarios factibles | 3/3 | 🟢 |
+| Tiempo máximo de generación | ≤45 s | 5,3258 s | 🟢 |
+| Tiempo máximo de reoptimización | ≤30 s | 5,4984 s | 🟢 |
+
+**Figura 8. Tiempos máximos de optimización frente a los límites establecidos**
+
+```mermaid
+xychart-beta
+    title "Rendimiento del motor de optimizacion"
+    x-axis ["Generacion", "Reoptimizacion"]
+    y-axis "Tiempo (segundos)" 0 --> 50
+    bar [5.3258, 5.4984]
+    bar [45, 30]
+```
+
+La primera serie representa los tiempos máximos obtenidos y la segunda los límites establecidos.
+
+**Interpretación:**
+
+El motor de optimización presenta resultados favorables respecto a los límites de procesamiento establecidos.
+
+Los tres escenarios sintéticos evaluados resultaron factibles, con 150 pedidos y 15 vehículos por escenario.
+
+Los resultados corresponden a las condiciones técnicas evaluadas y no acreditan automáticamente el mismo comportamiento bajo condiciones reales de tráfico y operación.
+
+**Fuente:** [Reporte de Estado del Proyecto](01%20Reporte%20de%20Estado%20V_1_0_0.md).
+
 ## 4. Tablero de Indicadores Estratégicos del Producto
 
 El proyecto contempla objetivos relacionados con la eficiencia logística y sostenibilidad de las operaciones de última milla.
 
-| Indicador estratégico | Meta de referencia | Resultado acreditado en este tablero | Estado |
+| Indicador estratégico | Meta de referencia | Resultado acreditado | Estado |
 |---|---|---|---|
-| Reducción de distancia recorrida | ≥15 % | Pendiente de consolidación comparativa. | ⚪ |
-| Reducción de emisiones de CO₂ | ≥10 % | Pendiente de consolidación comparativa. | ⚪ |
-| Cumplimiento de ventanas horarias | ≥90 % | Pendiente de consolidación comparativa. | ⚪ |
-| Tiempo de generación de rutas | ≤45 segundos | Requiere vincular resultados de escenarios con sus evidencias. | ⚪ |
-| Satisfacción de interesados | Según criterio aprobado | Encuesta pendiente. | 🔴 |
+| Reducción de distancia recorrida | ≥15 % | Sin comparación operativa suficiente | ⚪ |
+| Reducción de emisiones de CO₂ | ≥10 % | Sin medición operativa mensual acreditada | ⚪ |
+| Cumplimiento de ventanas horarias | ≥90 % | Sin indicador operativo consolidado | ⚪ |
+| Tiempo de generación de rutas | ≤45 segundos | Máximo de 5,3258 segundos en escenarios sintéticos | 🟢 |
+| Tiempo de reoptimización | ≤30 segundos | Máximo de 5,4984 segundos en escenarios sintéticos | 🟢 |
+| Satisfacción de interesados | Según criterio aprobado | Sin encuesta acreditada | ⚪ |
 
-Las metas deberán contrastarse con el Acta de Constitución y los criterios de aceptación vigentes.
+Los resultados permiten identificar un desempeño técnico favorable en el motor de optimización, mientras que los indicadores de sostenibilidad operativa presentan limitaciones de medición.
 
 ### 4.1. Indicadores de sostenibilidad
 
@@ -423,50 +486,117 @@ Para determinar el cumplimiento de ventanas horarias:
 
 $$Cumplimiento = \frac{Entregas\ dentro\ del\ horario}{Entregas\ evaluadas} \times 100$$
 
-Los resultados deben obtenerse mediante escenarios comparables y documentar sus condiciones, supuestos y factores de emisión.
+Los indicadores requieren escenarios comparables y condiciones documentadas, incluyendo los supuestos de operación y factores de emisión utilizados.
 
 Los resultados sintéticos no deben presentarse como ahorros operativos reales de la organización beneficiaria.
 
+### 4.2. Relación con los objetivos estratégicos
+
+| Objetivo | Contribución de la solución |
+|---|---|
+| Eficiencia logística | Optimización de rutas y asignación de pedidos. |
+| Sostenibilidad ambiental | Incorporación de indicadores de distancia y emisiones. |
+| Transformación digital | Gestión centralizada de pedidos, vehículos y entregas. |
+| Toma de decisiones | Visualización de indicadores y generación de reportes. |
+| Calidad del servicio | Seguimiento de entregas y gestión de ventanas horarias. |
+| Continuidad operativa | Persistencia de información y recuperación de operaciones. |
+
+La plataforma incorpora funcionalidades orientadas al cumplimiento de estos objetivos. La cuantificación de su impacto operativo requiere mediciones representativas de la organización beneficiaria.
+
 ## 5. Acciones Derivadas del Tablero de Control
 
-| ID | Indicador o componente | Acción propuesta | Responsable propuesto | Prioridad |
-|---|---|---|---|---|
-| TC-01 | EVM | Consolidar EV y AC por periodo. | Project Manager | Alta |
-| TC-02 | Flujo acumulado | Obtener historial vigente de Jira. | Equipo del proyecto | Alta |
-| TC-03 | SPI/CPI/CSI | Calcular índices y generar gráfico de burbujas. | Project Manager | Alta |
-| TC-04 | Aceptación | Consolidar matriz RF/RNF. | Project Manager y equipo técnico | Alta |
-| TC-05 | Seguridad | Revisar los diez avisos contextuales. | Equipo técnico | Media |
-| TC-06 | Accesibilidad | Evaluar contraste residual y lector de pantalla. | Equipo frontend | Media |
-| TC-07 | Rendimiento | Mantener pruebas y registrar escenarios comparables. | Equipo técnico | Media |
-| TC-08 | Sostenibilidad | Consolidar indicadores de distancia y emisiones. | Equipo técnico | Alta |
-| TC-09 | Satisfacción | Aplicar encuesta y registrar resultados. | Project Manager | Alta |
-| TC-10 | Cierre | Formalizar aceptación y documentación final. | Equipo del proyecto | Alta |
+Las siguientes recomendaciones se establecen como resultado del análisis final de los indicadores de desempeño.
 
-Las acciones, responsables y prioridades deberán ser validados por el equipo antes de considerarse compromisos aprobados.
+| ID | Indicador o componente | Acción recomendada | Responsable de referencia | Prioridad |
+|---|---|---|---|---|
+| TC-01 | EVM | Registrar EV y AC por periodo. | Project Manager | Alta |
+| TC-02 | Flujo acumulado | Conservar el historial vigente de Jira. | Equipo del proyecto | Alta |
+| TC-03 | SPI/CPI/CSI | Aplicar los índices y gráficos de burbujas con datos sustentados. | Project Manager | Alta |
+| TC-04 | Aceptación | Formalizar la matriz RF/RNF. | Project Manager y equipo técnico | Alta |
+| TC-05 | Seguridad | Evaluar los diez avisos contextuales identificados. | Equipo técnico | Media |
+| TC-06 | Accesibilidad | Evaluar contraste residual y lector de pantalla. | Equipo frontend | Media |
+| TC-07 | Rendimiento | Mantener las pruebas y registrar escenarios comparables. | Equipo técnico | Media |
+| TC-08 | Sostenibilidad | Medir indicadores operativos de distancia y emisiones. | Equipo técnico | Alta |
+| TC-09 | Satisfacción | Incorporar mecanismos de medición de satisfacción. | Project Manager | Alta |
+| TC-10 | Cierre administrativo | Formalizar la aceptación y transferencia del producto. | Equipo del proyecto | Alta |
+
+Las acciones constituyen recomendaciones para la continuidad operativa y la mejora de futuros proyectos.
+
+Los responsables y prioridades se presentan como referencias funcionales y no como compromisos formalmente aprobados.
+
+La documentación final de gestión se encuentra consolidada y revisada.
 
 ## 6. Trazabilidad de los Indicadores
 
 | Documento relacionado | Información utilizada |
 |---|---|
-| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado general, pruebas, riesgos y pendientes. |
+| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado general, pruebas, riesgos y rendimiento. |
 | [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | Comparación de metas, resultados y desviaciones. |
 | [Reporte EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | BAC, PV e indicadores económicos. |
 | [Radiadores de Información](05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | Evidencias de seguimiento adaptativo. |
+| [Reporte Final del Proyecto](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | Resultados finales y cierre del proyecto. |
+| [Reporte Final de Lecciones Aprendidas](07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) | Recomendaciones de mejora continua. |
 | [Presupuesto del proyecto](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md) | Modelo presupuestario referencial. |
 
-## 7. Conclusiones
+## 7. Consolidación Final del Tablero
 
-El tablero de control híbrido integra indicadores de gestión predictiva y adaptativa para evaluar el desempeño del proyecto EcoLogística Junín.
+| Dimensión | Resultado consolidado | Estado |
+|---|---|---|
+| Calidad backend | Cobertura combinada superior al 87 % en ambos entornos | 🟢 |
+| Calidad frontend | Cobertura de líneas de 83,36 % | 🟢 |
+| Pruebas automatizadas | 442 resultados aprobados por categoría | 🟢 |
+| Integración | 87/87 pruebas E2E aprobadas | 🟢 |
+| Análisis estático | Quality Gate aprobado | 🟢 |
+| Rendimiento | Tiempos de optimización inferiores a los límites establecidos | 🟢 |
+| Disponibilidad local | 100 % durante la muestra evaluada | 🟢 |
+| Seguridad | Resultados favorables con hallazgos residuales | 🟡 |
+| Accesibilidad | Resultados automatizados favorables con limitaciones identificadas | 🟡 |
+| Cronograma | Desviación temporal no cuantificada | 🟡 |
+| Presupuesto | BAC referencial de USD 134.400 | ⚪ |
+| EVM | Indicadores no calculables con los registros disponibles | 🔴 |
+| Gestión adaptativa | Evidencias históricas insuficientes | 🔴 |
+| Sostenibilidad operativa | Resultados de campo no acreditados | ⚪ |
+| Aceptación integral | Sin acreditación formal suficiente | 🟡 |
+| Documentación de cierre | Siete informes finalizados y revisados | 🟢 |
+| Cierre administrativo | Formalización no acreditada | 🔴 |
 
-Los resultados técnicos presentan un comportamiento favorable, con 442 resultados de pruebas aprobadas contabilizados por categoría, cobertura superior a los umbrales principales establecidos y un Quality Gate aprobado.
+**Estado general consolidado: 🟡 Amarillo.**
 
-En la dimensión predictiva, se dispone de un BAC referencial de USD 134.400 y una distribución temporal del valor planificado. Sin embargo, los indicadores EV, AC, SPI, CPI y CSI permanecen pendientes de conciliación.
+El estado general representa el desempeño integral del proyecto considerando las evidencias disponibles y no el estado de elaboración del presente documento.
 
-En la dimensión adaptativa, se requiere recuperar los registros históricos de Jira para completar el diagrama de flujo acumulado y acreditar el desempeño de los sprints.
+## 8. Conclusiones
 
-El estado general del proyecto se mantiene en amarillo debido a los pendientes de aceptación integral, evidencias económicas y cierre administrativo.
+1. El tablero de control híbrido integra indicadores de gestión predictiva y adaptativa para evaluar el desempeño del proyecto EcoLogística Junín.
 
-La utilización de indicadores relevantes, verificables y orientados a decisiones permite aplicar el principio Less is More y facilita la priorización de las actividades pendientes durante la semana 16.
+2. La selección de indicadores relevantes, verificables y orientados a decisiones permite aplicar el principio Less is More, evitando la saturación de información.
+
+3. Los resultados técnicos presentan un comportamiento favorable, con 442 resultados de pruebas aprobadas contabilizados por categoría y una tasa de aprobación del 100 % dentro de los escenarios evaluados.
+
+4. La cobertura combinada del backend alcanzó el 87,68 % en Linux y el 87,38 % en Windows, superando el umbral de referencia del 80 %.
+
+5. La cobertura de líneas del frontend alcanzó el 83,36 %, superando el umbral establecido.
+
+6. SonarQube reportó una cobertura global del 85,2 %, una cobertura de código nuevo del 87,0 % y un Quality Gate aprobado.
+
+7. El motor de optimización presentó un tiempo máximo de generación de rutas de 5,3258 segundos y un tiempo máximo de reoptimización de 5,4984 segundos, ambos inferiores a los límites establecidos.
+
+8. La disponibilidad observada durante la ejecución local fue del 100 %, con 1.128 solicitudes y cero errores dentro del periodo evaluado.
+
+9. En la dimensión predictiva, se dispone de un BAC referencial de USD 134.400 y una distribución temporal del valor planificado.
+
+10. La ausencia de registros suficientes de EV y AC impide determinar cuantitativamente los indicadores SPI, CPI y CSI.
+
+11. En la dimensión adaptativa, la insuficiencia de registros históricos auténticos limita la representación del diagrama de flujo acumulado y la cuantificación de determinadas métricas ágiles.
+
+12. Los indicadores de sostenibilidad operativa, satisfacción y aceptación formal presentan limitaciones de acreditación que se encuentran documentadas en los informes finales.
+
+13. El estado general del proyecto se clasifica como amarillo debido a las limitaciones económicas, operativas y administrativas, independientemente de los resultados técnicos favorables.
+
+14. Las recomendaciones derivadas del tablero constituyen mecanismos de mejora continua aplicables a la continuidad del producto y a futuros proyectos.
+
+15. La documentación correspondiente a la evaluación final y cierre del proyecto de la semana 16 se encuentra finalizada, consolidada y revisada.
+
+16. El presente documento de Tableros de Control Híbridos constituye un entregable definitivo que integra los resultados obtenidos, los indicadores de desempeño, las representaciones gráficas y las recomendaciones de gestión.
 
 ---
 
