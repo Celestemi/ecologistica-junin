@@ -315,4 +315,271 @@ Sin embargo, no se dispone de registros suficientes de aceptación formal, encue
 
 - Definir responsables de aceptación.
 - Involucrar usuarios objetivo durante las iteraciones.
-- Registrar observaciones
+- Registrar observaciones y decisiones.
+- Medir satisfacción mediante instrumentos estructurados.
+- Formalizar la aprobación de entregables.
+
+**Lección aprendida:**
+
+El éxito técnico de una solución no garantiza automáticamente que el producto satisfaga las expectativas de sus usuarios e interesados.
+
+**Recomendación:**
+
+Realizar revisiones periódicas del producto con los interesados, registrando participantes, observaciones, criterios de aceptación y compromisos.
+
+### 2.8. Gestión de riesgos, incidentes e impedimentos
+
+**Experiencia identificada:**
+
+Durante la ejecución se identificaron impedimentos relacionados con infraestructura, autorización, integridad, privacidad, factibilidad y ausencia de registros de gestión.
+
+La resolución de diversos defectos mediante pruebas de regresión permitió mejorar la confiabilidad de los componentes evaluados.
+
+| Riesgo o impedimento | Respuesta aplicada | Lección aprendida |
+|---|---|---|
+| IMP-010 — Entorno de prueba no disponible | Habilitación de entorno PostGIS aislado y aprobación de 14 casos B-08. | Preparar dependencias e infraestructura anticipadamente. |
+| Autorización e integridad | Correcciones y pruebas de regresión. | Incorporar escenarios negativos desde el diseño. |
+| Privacidad | Validación de controles de acceso. | Proteger los datos y comprobantes mediante reglas verificables. |
+| Factibilidad de rutas | Evaluación de tres escenarios sintéticos. | Verificar restricciones antes de publicar soluciones. |
+| Recuperación offline | Pruebas de reconexión, persistencia y sincronización. | Evaluar escenarios de interrupción y recuperación. |
+| Ámbito geográfico | Validación mediante polígonos distritales referenciales. | Documentar procedencia y limitaciones de los datos espaciales. |
+| DEF-14 — Registros económicos y aceptación ausentes | Identificación de información faltante. | Mantener registros económicos y de aceptación desde el inicio. |
+| Infraestructura pública | Preparación de documentación técnica. | Validar TLS, secretos y despliegue antes de declarar preparación operativa. |
+
+**Lección aprendida:**
+
+La gestión de riesgos requiere seguimiento continuo, responsables definidos y evidencia verificable de las respuestas aplicadas.
+
+**Recomendación:**
+
+Mantener un registro actualizado que relacione cada riesgo o impedimento con su impacto, respuesta, responsable, fecha y evidencia de cierre.
+
+## 3. Lecciones Aprendidas sobre Sostenibilidad y Optimización
+
+### 3.1. Optimización logística
+
+La utilización de algoritmos genéticos para VRPTW y Green VRP permitió evaluar escenarios sintéticos con restricciones de capacidad, asignación y generación de rutas.
+
+| Indicador | Resultado observado |
+|---|---:|
+| Escenarios sintéticos evaluados | 3 |
+| Pedidos por escenario | 150 |
+| Vehículos por escenario | 15 |
+| Escenarios factibles | 3/3 |
+| Tiempo máximo de generación | 5,3258 s |
+| Límite de generación | 45 s |
+| Tiempo máximo de reoptimización | 5,4984 s |
+| Límite de reoptimización | 30 s |
+
+**Lección aprendida:**
+
+La evaluación de algoritmos de optimización debe considerar simultáneamente el rendimiento computacional y la factibilidad de las soluciones obtenidas.
+
+### 3.2. Sostenibilidad ambiental
+
+El proyecto incorpora criterios orientados a reducir recorridos y emisiones mediante la optimización logística.
+
+Sin embargo, los objetivos de reducción de distancia y emisiones mensuales requieren validación mediante datos comparables y representativos de la operación.
+
+**Lección aprendida:**
+
+La incorporación de criterios ambientales en un algoritmo no acredita automáticamente una reducción efectiva de emisiones en condiciones reales.
+
+**Recomendación:**
+
+Establecer una línea base operativa que permita comparar:
+
+- Distancia recorrida antes y después de la optimización.
+- Consumo estimado o medido de combustible.
+- Factores de emisión utilizados.
+- Emisiones de CO₂.
+- Cumplimiento de ventanas horarias.
+- Condiciones de carga y operación.
+
+Los resultados sintéticos deben mantenerse diferenciados de los resultados operativos de campo.
+
+## 4. Consolidación y Priorización de Lecciones Aprendidas
+
+La siguiente matriz establece una clasificación propuesta de los aprendizajes identificados, considerando su importancia para futuros proyectos.
+
+| ID | Lección aprendida | Categoría | Prioridad propuesta |
+|---|---|---|---|
+| LA-01 | Formalizar responsabilidades y acuerdos del equipo. | Equipo | Alta |
+| LA-02 | Diferenciar implementación, verificación y aceptación. | Alcance | Alta |
+| LA-03 | Mantener una matriz única de trazabilidad. | Alcance | Alta |
+| LA-04 | Registrar fechas reales y dependencias. | Cronograma | Alta |
+| LA-05 | Consolidar costos y horas desde el inicio. | Presupuesto | Alta |
+| LA-06 | Utilizar estimaciones históricas comparables. | Estimación | Media |
+| LA-07 | Preparar entornos de prueba reproducibles. | Calidad | Alta |
+| LA-08 | Incorporar pruebas negativas y regresiones. | Calidad | Alta |
+| LA-09 | Complementar accesibilidad automatizada con pruebas manuales. | Calidad | Alta |
+| LA-10 | Registrar aceptación y satisfacción de interesados. | Stakeholders | Alta |
+| LA-11 | Mantener evidencia de las respuestas a riesgos. | Riesgos | Alta |
+| LA-12 | Validar factibilidad además del rendimiento. | Optimización | Alta |
+| LA-13 | Medir sostenibilidad con datos operativos comparables. | Sostenibilidad | Alta |
+| LA-14 | Mantener radiadores de información actualizados. | Gestión ágil | Media |
+| LA-15 | Formalizar transferencia y cierre administrativo. | Cierre | Alta |
+
+La priorización constituye una propuesta documental pendiente de validación durante la retrospectiva de cierre.
+
+## 5. Conclusiones de la Retrospectiva de Cierre
+
+### 5.1. Estado de la retrospectiva
+
+No se dispone de evidencia suficiente que acredite una reunión formal de retrospectiva de cierre.
+
+Permanecen pendientes:
+
+- Fecha de realización.
+- Participantes efectivos.
+- Registro de discusión.
+- Validación de las lecciones identificadas.
+- Aprobación de acciones.
+- Asignación de responsables.
+- Definición de plazos.
+- Registro de compromisos.
+
+Las siguientes conclusiones corresponden al análisis documental y técnico, y deberán utilizarse como insumo para la reunión final.
+
+### 5.2. Tablero de retrospectiva propuesto
+
+Se propone utilizar el enfoque Start, Stop, Continue.
+
+| START — Empezar | STOP — Dejar de hacer | CONTINUE — Continuar |
+|---|---|---|
+| Registrar horas y costos por periodo. | Considerar implementado como equivalente a aceptado. | Ejecutar pruebas automatizadas. |
+| Preparar entornos de prueba anticipadamente. | Utilizar capturas históricas como evidencia vigente. | Mantener pruebas de regresión. |
+| Actualizar radiadores diariamente. | Postergar la documentación de gestión. | Utilizar entornos reproducibles. |
+| Medir satisfacción de interesados. | Comparar métricas de distinto alcance sin aclaración. | Mantener controles de seguridad. |
+| Registrar acuerdos y responsables. | Declarar cierre sin aceptación formal. | Documentar resultados técnicos. |
+| Validar indicadores ambientales operativos. | Extrapolar resultados locales sin evidencia. | Evaluar factibilidad de rutas. |
+
+### 5.3. Aspectos positivos identificados
+
+- Implementación de los principales componentes funcionales.
+- Aplicación de algoritmos de optimización logística.
+- Resultados favorables en pruebas automatizadas.
+- Superación de los umbrales principales de cobertura.
+- Corrección de defectos mediante regresiones.
+- Validación en múltiples navegadores y sistemas operativos.
+- Incorporación de criterios de sostenibilidad.
+- Conservación de evidencias técnicas y documentación.
+
+### 5.4. Principales oportunidades de mejora
+
+- Fortalecer la gestión económica.
+- Mejorar la trazabilidad del cronograma.
+- Formalizar la aceptación de requisitos.
+- Mantener actualizados los radiadores de información.
+- Completar las validaciones operativas.
+- Consolidar la satisfacción de interesados.
+- Fortalecer la documentación de reuniones.
+- Formalizar el cierre administrativo.
+
+## 6. Plan de Mejora Continua
+
+| ID | Acción de mejora propuesta | Responsable propuesto | Momento de aplicación | Indicador de seguimiento |
+|---|---|---|---|---|
+| AM-01 | Consolidar matriz RF/RNF y aceptación. | PM y QA | Cierre del proyecto | Porcentaje de requisitos con evidencia y aceptación. |
+| AM-02 | Registrar fechas planificadas y reales. | Project Manager | Desde la planificación | Porcentaje de actividades con fechas completas. |
+| AM-03 | Implementar control periódico de costos. | Project Manager | Desde el inicio | Porcentaje de costos respaldados. |
+| AM-04 | Preparar infraestructura de pruebas reproducible. | DevOps y equipo técnico | Primer sprint | Entornos disponibles y validados. |
+| AM-05 | Mantener pruebas de regresión. | Desarrollo y QA | Cada incremento | Resultados de pruebas y defectos reincidentes. |
+| AM-06 | Actualizar radiadores de información. | Equipo Scrum | Diariamente | Registros actualizados por sprint. |
+| AM-07 | Aplicar encuestas de satisfacción. | Project Manager | Revisiones y cierre | Participantes y valoración obtenida. |
+| AM-08 | Validar accesibilidad manual. | Frontend y QA | Antes de aceptación | Criterios manuales verificados. |
+| AM-09 | Verificar infraestructura pública. | DevOps | Antes del despliegue | TLS, secretos y pipeline validados. |
+| AM-10 | Consolidar indicadores ambientales. | Equipo técnico | Validación operativa | Distancia, combustible y CO₂ comparables. |
+| AM-11 | Formalizar retrospectivas. | Equipo Scrum | Final de cada sprint | Acuerdos con responsables y seguimiento. |
+| AM-12 | Formalizar transferencia y cierre. | Project Manager | Cierre administrativo | Acta y entregables aceptados. |
+
+Los responsables, momentos de aplicación e indicadores constituyen propuestas y deberán ser confirmados por el equipo.
+
+## 7. Transferencia y Conservación del Conocimiento
+
+### 7.1. Activos de conocimiento
+
+Los siguientes activos constituyen fuentes de aprendizaje reutilizables para futuros proyectos:
+
+| Activo | Conocimiento transferible |
+|---|---|
+| Código fuente | Arquitectura, implementación y reglas de negocio. |
+| Documentación de requisitos | Definición funcional y criterios de aceptación. |
+| Algoritmos de optimización | Aplicación de GA, VRPTW y Green VRP. |
+| Pruebas automatizadas | Estrategias de verificación y regresión. |
+| Configuración PostGIS | Validación espacial y persistencia. |
+| Reportes de calidad | Cobertura, análisis estático y resultados de pruebas. |
+| Registros de riesgos | Identificación y respuesta a impedimentos. |
+| Documentación de instalación | Preparación y ejecución del entorno. |
+| Documentos de gestión | Planificación, seguimiento y cierre híbrido. |
+| Reporte de lecciones aprendidas | Experiencias y recomendaciones reutilizables. |
+
+### 7.2. Estrategia propuesta de transferencia
+
+- Conservar la documentación en el repositorio del proyecto.
+- Mantener enlaces relativos y navegación desde el README.
+- Registrar versiones y modificaciones.
+- Documentar configuraciones y dependencias.
+- Mantener instrucciones reproducibles de instalación y pruebas.
+- Conservar evidencias originales de validación.
+- Diferenciar resultados reales de simulaciones.
+- Transferir las recomendaciones al equipo responsable de continuidad.
+- Registrar la recepción y aceptación de los activos entregados.
+
+La transferencia formal permanece pendiente de acreditación.
+
+## 8. Trazabilidad Documental
+
+| Documento relacionado | Información vinculada |
+|---|---|
+| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado técnico, riesgos y pendientes. |
+| [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | Desviaciones, causas y respuestas. |
+| [Reporte EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | Aprendizajes de control económico. |
+| [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | Indicadores de desempeño. |
+| [Radiadores de Información](05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | Seguimiento ágil y retrospectivas. |
+| [Reporte Final del Proyecto](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | Resultados consolidados y cierre. |
+
+## 9. Conclusiones Finales
+
+1. La aplicación de un enfoque híbrido permitió combinar prácticas predictivas de planificación y control con mecanismos adaptativos de desarrollo incremental.
+
+2. La separación entre implementación, verificación y aceptación constituye una de las principales lecciones relacionadas con la gestión del alcance.
+
+3. La disponibilidad anticipada de entornos reproducibles facilita la ejecución de pruebas y reduce impedimentos durante la integración.
+
+4. Las pruebas automatizadas y de regresión permitieron identificar y corregir defectos de autorización, integridad, privacidad, paginación y persistencia.
+
+5. Los resultados técnicos favorables deben interpretarse considerando el alcance, entorno y condiciones de las mediciones realizadas.
+
+6. La gestión del cronograma requiere fechas reales, dependencias y líneas base que permitan calcular desviaciones de manera verificable.
+
+7. El control económico debe iniciarse desde la planificación, registrando costos reales, horas ejecutadas y valor del trabajo realizado.
+
+8. La participación de los interesados y la aceptación formal son indispensables para determinar el cumplimiento integral de los objetivos del proyecto.
+
+9. La sostenibilidad debe evaluarse mediante indicadores operativos comparables, evitando confundir resultados sintéticos con beneficios ambientales reales.
+
+10. La documentación de riesgos, incidentes, retrospectivas y acuerdos fortalece la mejora continua y la transferencia de conocimiento.
+
+11. La formalización del cierre requiere consolidar las evidencias técnicas, económicas, administrativas y de aceptación.
+
+12. Las lecciones aprendidas de EcoLogística Junín constituyen una base para mejorar la planificación, ejecución, control y cierre de futuros proyectos de desarrollo de software.
+
+## 10. Validación del Reporte
+
+| Campo | Estado |
+|---|---|
+| Elaboración del reporte | Consolidado documentalmente. |
+| Revisión del Project Manager | Pendiente de confirmación. |
+| Revisión del equipo | Pendiente de confirmación. |
+| Retrospectiva final | Pendiente de realización o acreditación. |
+| Aprobación de lecciones aprendidas | Pendiente. |
+| Transferencia de conocimiento | Pendiente de aceptación formal. |
+
+El presente documento constituye una consolidación de aprendizajes sustentados en los registros disponibles y una propuesta de mejora continua.
+
+No sustituye el acta de retrospectiva ni acredita compromisos que todavía no han sido aprobados por el equipo.
+
+---
+
+[Volver al README principal](../../README.md)
