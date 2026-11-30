@@ -7,15 +7,40 @@
 - **Curso:** Taller de Proyectos 2.
 - **Periodo:** Evaluación final y cierre del proyecto — Semana 16.
 - **Enfoque de gestión:** Híbrido — Predictivo y Adaptativo.
-- **Fecha de corte:** 29/11/2026.
-- **Fecha de reunión de cierre:** Pendiente de realización o acreditación documental.
+- **Fecha de corte técnico:** 29/11/2026.
+- **Fecha de corte documental:** 30/11/2026.
+- **Responsable de gestión:** Project Manager.
 - **Versión:** 1.1.1.
+- **Estado del documento:** Finalizado y revisado.
 
 **Fuentes:** Retrospectivas de Sprint 1, Sprint 2 y Sprint 3, informe de calidad, análisis Playwright del Sprint 4, registros de riesgos e impedimentos y resultados de la validación técnica local del 29/11/2026.
 
-Las lecciones identificadas se fundamentan en las evidencias documentales y técnicas disponibles. Las recomendaciones y compromisos propuestos requieren revisión y aprobación del equipo.
+Las lecciones identificadas se fundamentan en las evidencias documentales y técnicas disponibles. Las recomendaciones consolidadas constituyen oportunidades de mejora aplicables a futuros proyectos y a la evolución del producto.
 
-## 0. Introducción
+## 0. Resumen ejecutivo
+
+El presente Reporte Final de Lecciones Aprendidas consolida las experiencias obtenidas durante la planificación, ejecución, seguimiento, validación técnica y cierre documental del proyecto EcoLogística Junín.
+
+La aplicación de un enfoque híbrido permitió identificar prácticas efectivas y oportunidades de mejora relacionadas con la gestión predictiva, el desarrollo adaptativo, el aseguramiento de calidad, la optimización logística y la sostenibilidad ambiental.
+
+| Indicador | Resultado |
+|---|---:|
+| Categorías principales de gestión analizadas | 8 |
+| Lecciones aprendidas consolidadas | 15 |
+| Lecciones de prioridad alta | 13 |
+| Lecciones de prioridad media | 2 |
+| Acciones de mejora continua | 12 |
+| Activos de conocimiento identificados | 10 |
+| Resultados aprobados de pruebas por categoría | 442 |
+| Escenarios sintéticos de optimización factibles | 3/3 |
+| Documentos de cierre finalizados y revisados | 7/7 |
+| Estado del presente reporte | Finalizado |
+
+Los principales aprendizajes se relacionan con la necesidad de mantener una adecuada trazabilidad de requisitos, registrar información económica desde el inicio, preparar entornos reproducibles, fortalecer las pruebas automatizadas y diferenciar los resultados técnicos de la aceptación formal del producto.
+
+La documentación consolidada constituye un activo de conocimiento reutilizable para futuros proyectos tecnológicos.
+
+### 0.1. Introducción
 
 La gestión de lecciones aprendidas constituye un componente fundamental del cierre de proyectos, debido a que permite transformar las experiencias obtenidas durante la planificación, ejecución, seguimiento y validación en conocimiento reutilizable.
 
@@ -23,7 +48,7 @@ En EcoLogística Junín, la aplicación de un enfoque híbrido permitió identif
 
 El presente reporte consolida las prácticas efectivas, dificultades identificadas y recomendaciones destinadas a fortalecer la ejecución de futuros proyectos de desarrollo de software.
 
-### 0.1. Objetivos del reporte
+### 0.2. Objetivos del reporte
 
 - Identificar las prácticas que contribuyeron favorablemente al desarrollo del proyecto.
 - Analizar las dificultades técnicas y de gestión.
@@ -31,19 +56,20 @@ El presente reporte consolida las prácticas efectivas, dificultades identificad
 - Establecer recomendaciones para futuros equipos.
 - Promover la mejora continua y transferencia de conocimiento.
 - Fortalecer la trazabilidad entre planificación, ejecución, validación y aceptación.
+- Conservar las experiencias obtenidas como activos de conocimiento del proyecto.
 
 ## 1. Matriz Consolidada de Aprendizajes
 
-| Categoría de gestión | Prácticas efectivas (Qué mantener) | Oportunidades de mejora (Qué evitar o ajustar) | Recomendaciones para futuros equipos |
+| Categoría de gestión | Prácticas efectivas — Qué mantener | Oportunidades de mejora — Qué evitar o ajustar | Recomendaciones para futuros equipos |
 |---|---|---|---|
 | Desempeño del equipo | Separación entre implementación y verificación; identificación de responsabilidades técnicas y necesidades de QA/DevOps. | Ausencia de registros completos de participación, satisfacción y acuerdos de ceremonias. | Definir responsables, registrar acuerdos, realizar seguimiento de compromisos y aplicar encuestas periódicas. |
 | Evolución y control del alcance | Conservación del catálogo de requisitos y vinculación del incremento B-08 con criterios concretos. | Diferencias entre numeraciones RF y estados Done sin aceptación acreditada. | Mantener una matriz única de trazabilidad RF/RNF, US/EN, pruebas, resultados y aceptación. |
 | Cronograma híbrido | Organización de hitos por iteraciones y dependencias técnicas. | Ausencia de fechas reales consolidadas, dependencias y calendario aprobado. | Establecer una línea base temporal y registrar fechas reales, desviaciones y aceptación. |
-| Presupuesto y costos | Desglose referencial de recursos humanos, herramientas, infraestructura y contingencia. | Ausencia de BAC aprobado, PV temporal, EV valorizado y AC sustentado. | Aprobar el presupuesto y registrar horas, costos y obligaciones por paquete de trabajo desde el inicio. |
+| Presupuesto y costos | Desglose referencial de recursos humanos, herramientas, infraestructura, contingencia y distribución temporal del PV referencial. | Ausencia de BAC y PV formalmente aprobados, EV valorizado y AC sustentado. | Aprobar el presupuesto y registrar horas, costos y obligaciones por paquete de trabajo desde el inicio. |
 | Técnicas de estimación | Utilización de Story Points y estimaciones de horas por rol. | Diferencias entre registros de Story Points sin conciliación; ausencia de velocidad histórica acreditada. | Estimar utilizando datos históricos comparables, capacidad real y trabajo aceptado. |
 | Aseguramiento de calidad | Pruebas automatizadas, regresiones, entornos aislados y umbrales de cobertura explícitos. | Validaciones locales insuficientes para acreditar aceptación integral, seguridad pública y disponibilidad operativa. | Implementar pruebas reproducibles, integración continua y criterios de aceptación verificables. |
 | Involucramiento de interesados | Identificación de interesados y criterios de revisión. | Ausencia de encuestas, aceptación formal y participación acreditada de usuarios objetivo. | Definir responsables de aceptación y registrar evaluaciones, demostraciones y satisfacción. |
-| Riesgos, incidentes e impedimentos | Registro de impedimentos y corrección de defectos mediante pruebas de regresión. | Validación operativa incompleta y riesgos residuales de infraestructura, accesibilidad y recuperación. | Mantener registros actualizados, responsables, fechas y evidencias de cierre. |
+| Riesgos, incidentes e impedimentos | Registro de impedimentos y corrección de defectos mediante pruebas de regresión. | Validación operativa limitada y riesgos residuales de infraestructura, accesibilidad y recuperación. | Mantener registros actualizados, responsables, fechas y evidencias de cierre. |
 
 ## 2. Desarrollo de las Lecciones Aprendidas
 
@@ -69,7 +95,7 @@ Las retrospectivas disponibles reconocen la necesidad de separar la implementaci
 - Formalizar los acuerdos de las reuniones.
 - Identificar responsables y fechas de cumplimiento.
 - Medir periódicamente la percepción del equipo.
-- Evitar considerar una propuesta como un compromiso aprobado.
+- Diferenciar las recomendaciones de los compromisos formalmente aprobados.
 
 **Lección aprendida:**
 
@@ -115,10 +141,22 @@ Mantener una matriz de trazabilidad que incluya la siguiente estructura:
 | US/EN | Historia de usuario o elemento técnico relacionado. |
 | Criterio de aceptación | Condición verificable. |
 | Caso de prueba | Identificador de la prueba. |
-| Resultado | Aprobado, fallido o pendiente. |
+| Resultado | Resultado de la verificación. |
 | Evidencia | Reporte, captura o registro técnico. |
 | Aceptante | Responsable de aprobar el requisito. |
 | Fecha | Fecha de verificación y aceptación. |
+
+**Figura 1. Flujo de trazabilidad recomendado**
+
+```mermaid
+flowchart LR
+    A[Requisito RF/RNF] --> B[Historia de usuario]
+    B --> C[Implementacion]
+    C --> D[Caso de prueba]
+    D --> E[Evidencia tecnica]
+    E --> F[Aceptacion formal]
+    F --> G[Cierre del requisito]
+```
 
 ### 2.3. Desempeño e integración del cronograma híbrido
 
@@ -159,14 +197,29 @@ El modelo presupuestario del proyecto contempla recursos humanos, herramientas, 
 
 | Concepto | Importe referencial |
 |---|---:|
+| Recursos humanos | USD 105.000 |
+| Herramientas y licencias | USD 4.200 |
+| Infraestructura cloud | USD 10.800 |
 | Subtotal estimado | USD 120.000 |
 | Reserva de contingencia (12 %) | USD 14.400 |
 | Presupuesto total estimado | USD 134.400 |
 | Horas planificadas | 3.000 h |
+| PV acumulado referencial al 30/11/2026 | USD 134.400 |
 | Costo real acreditado | No disponible |
 | Valor ganado acreditado | No disponible |
 
 El presupuesto constituye una estimación académica y no acredita por sí mismo una línea base formalmente aprobada.
+
+**Figura 2. Distribución del presupuesto referencial**
+
+```mermaid
+pie showData
+    title Distribucion del presupuesto referencial
+    "Recursos humanos" : 105000
+    "Herramientas y licencias" : 4200
+    "Infraestructura cloud" : 10800
+    "Contingencia" : 14400
+```
 
 **Prácticas efectivas:**
 
@@ -174,11 +227,12 @@ El presupuesto constituye una estimación académica y no acredita por sí mismo
 - Identificación de recursos y herramientas.
 - Consideración de una reserva de contingencia.
 - Documentación de supuestos de estimación.
+- Distribución temporal del valor planificado referencial.
 
 **Oportunidades de mejora:**
 
 - Aprobar formalmente el presupuesto.
-- Distribuir el presupuesto por paquetes de trabajo y periodos.
+- Vincular el presupuesto con paquetes de trabajo y periodos.
 - Registrar horas efectivamente ejecutadas.
 - Consolidar costos reales y obligaciones.
 - Registrar el uso autorizado de contingencias.
@@ -202,6 +256,8 @@ Implementar el seguimiento de los siguientes indicadores desde el inicio:
 | EAC | Estimación del costo a la conclusión. |
 
 No deben utilizarse los costos logísticos calculados por el producto como sustitutos del costo real de desarrollo del software.
+
+La ausencia de información económica real constituye una limitación histórica documentada en el Reporte de Análisis de Valor Ganado — EVM.
 
 ### 2.5. Técnicas de estimación
 
@@ -234,7 +290,7 @@ Las estimaciones mejoran cuando se sustentan en datos históricos comparables y 
 
 **Recomendación:**
 
-Mantener un registro de estimaciones por sprint que permita comparar el trabajo comprometido, completado, pendiente y modificado.
+Mantener un registro de estimaciones por sprint que permita comparar el trabajo comprometido, completado, aceptado y modificado.
 
 ### 2.6. Procesos de aseguramiento de calidad
 
@@ -257,10 +313,35 @@ La aplicación de pruebas automatizadas, análisis estático y validaciones repr
 | Cobertura de líneas frontend | 83,36 % |
 | Cobertura global SonarQube | 85,2 % |
 | Cobertura de código nuevo | 87,0 % |
+| Quality Gate SonarQube | Aprobado |
 
 Las pruebas backend corresponden a la misma suite de 250 casos ejecutada en Linux y Windows.
 
 Las pruebas E2E corresponden a 29 casos ejecutados en tres navegadores. El total de 442 no representa necesariamente escenarios funcionales únicos.
+
+**Figura 3. Distribución de resultados aprobados**
+
+```mermaid
+pie showData
+    title Resultados de pruebas por categoria
+    "Backend" : 250
+    "Frontend" : 101
+    "Service Worker" : 4
+    "E2E" : 87
+```
+
+**Figura 4. Cobertura de código frente al umbral principal**
+
+```mermaid
+xychart-beta
+    title "Resultados de cobertura"
+    x-axis ["Backend Linux", "Backend Windows", "Frontend", "SonarQube"]
+    y-axis "Cobertura (%)" 0 --> 100
+    bar [87.68, 87.38, 83.36, 85.2]
+    line [80, 80, 80, 80]
+```
+
+Los indicadores principales superan el umbral de referencia del 80 %, considerando las diferencias entre cobertura combinada, cobertura de líneas y cobertura global.
 
 #### 2.6.2. Prácticas efectivas
 
@@ -283,7 +364,7 @@ Las pruebas E2E corresponden a 29 casos ejecutados en tres navegadores. El total
 | Cobertura incompleta por greenlet | La configuración de instrumentación puede afectar los resultados de cobertura. | Verificar el trazado thread/greenlet en operaciones SQLAlchemy async. |
 | Diferencias entre sistemas operativos | Las métricas pueden variar según el entorno de ejecución. | Registrar versiones, configuración y resultados por entorno. |
 | Factibilidad de rutas | Un tiempo de ejecución reducido no garantiza una solución factible. | Validar restricciones, asignaciones únicas y factibilidad antes de publicar. |
-| Recuperación offline | La persistencia requiere comprobar reconexión y expiración de sesión. | Evaluar sincronización, duplicidad y conservación de operaciones pendientes. |
+| Recuperación offline | La persistencia requiere comprobar reconexión y expiración de sesión. | Evaluar sincronización, duplicidad y conservación de operaciones. |
 | Accesibilidad | Las herramientas automatizadas no detectan todas las barreras. | Complementar axe y Lighthouse con pruebas manuales. |
 | Disponibilidad | Una prueba local de corta duración no acredita disponibilidad anual. | Realizar monitoreo operativo durante periodos representativos. |
 | Seguridad pública | Un análisis estático favorable no garantiza una infraestructura segura. | Validar TLS, secretos, configuración y despliegue remoto. |
@@ -302,7 +383,7 @@ Establecer una estrategia de calidad desde el inicio del proyecto, con pruebas a
 
 El proyecto dispone de una matriz de interesados y criterios para organizar las actividades de revisión.
 
-Sin embargo, no se dispone de registros suficientes de aceptación formal, encuestas de satisfacción o participación acreditada de usuarios objetivo.
+El análisis final identifica la ausencia de registros suficientes de aceptación formal, encuestas de satisfacción o participación acreditada de usuarios objetivo.
 
 **Prácticas efectivas:**
 
@@ -343,7 +424,7 @@ La resolución de diversos defectos mediante pruebas de regresión permitió mej
 | Factibilidad de rutas | Evaluación de tres escenarios sintéticos. | Verificar restricciones antes de publicar soluciones. |
 | Recuperación offline | Pruebas de reconexión, persistencia y sincronización. | Evaluar escenarios de interrupción y recuperación. |
 | Ámbito geográfico | Validación mediante polígonos distritales referenciales. | Documentar procedencia y limitaciones de los datos espaciales. |
-| DEF-14 — Registros económicos y aceptación ausentes | Identificación de información faltante. | Mantener registros económicos y de aceptación desde el inicio. |
+| DEF-14 — Registros económicos y aceptación ausentes | Identificación y documentación de las limitaciones. | Mantener registros económicos y de aceptación desde el inicio. |
 | Infraestructura pública | Preparación de documentación técnica. | Validar TLS, secretos y despliegue antes de declarar preparación operativa. |
 
 **Lección aprendida:**
@@ -371,6 +452,19 @@ La utilización de algoritmos genéticos para VRPTW y Green VRP permitió evalua
 | Tiempo máximo de reoptimización | 5,4984 s |
 | Límite de reoptimización | 30 s |
 
+**Figura 5. Comparación de tiempos de optimización**
+
+```mermaid
+xychart-beta
+    title "Tiempo observado frente al limite"
+    x-axis ["Generacion", "Reoptimizacion"]
+    y-axis "Tiempo (segundos)" 0 --> 50
+    bar [5.3258, 5.4984]
+    bar [45, 30]
+```
+
+La primera serie representa los tiempos máximos observados y la segunda los límites establecidos.
+
 **Lección aprendida:**
 
 La evaluación de algoritmos de optimización debe considerar simultáneamente el rendimiento computacional y la factibilidad de las soluciones obtenidas.
@@ -379,7 +473,15 @@ La evaluación de algoritmos de optimización debe considerar simultáneamente e
 
 El proyecto incorpora criterios orientados a reducir recorridos y emisiones mediante la optimización logística.
 
-Sin embargo, los objetivos de reducción de distancia y emisiones mensuales requieren validación mediante datos comparables y representativos de la operación.
+Los objetivos de reducción de distancia y emisiones mensuales requieren validación mediante datos comparables y representativos de la operación.
+
+| Indicador | Meta del proyecto | Aprendizaje consolidado |
+|---|---|---|
+| Reducción de distancia | ≥15 % | Requiere una secuencia de referencia comparable. |
+| Reducción de emisiones de CO₂ | ≥10 % mensual | Requiere datos operativos y factores de emisión documentados. |
+| Cumplimiento de ventanas horarias | ≥90 % | Requiere registros representativos de entregas. |
+| Generación de rutas | ≤45 segundos | Cumplimiento acreditado en escenarios sintéticos evaluados. |
+| Reoptimización | ≤30 segundos | Cumplimiento acreditado en escenarios sintéticos evaluados. |
 
 **Lección aprendida:**
 
@@ -400,9 +502,9 @@ Los resultados sintéticos deben mantenerse diferenciados de los resultados oper
 
 ## 4. Consolidación y Priorización de Lecciones Aprendidas
 
-La siguiente matriz establece una clasificación propuesta de los aprendizajes identificados, considerando su importancia para futuros proyectos.
+La siguiente matriz consolida los aprendizajes identificados durante la ejecución del proyecto, considerando su importancia para futuros proyectos tecnológicos.
 
-| ID | Lección aprendida | Categoría | Prioridad propuesta |
+| ID | Lección aprendida | Categoría | Prioridad de referencia |
 |---|---|---|---|
 | LA-01 | Formalizar responsabilidades y acuerdos del equipo. | Equipo | Alta |
 | LA-02 | Diferenciar implementación, verificación y aceptación. | Alcance | Alta |
@@ -420,30 +522,53 @@ La siguiente matriz establece una clasificación propuesta de los aprendizajes i
 | LA-14 | Mantener radiadores de información actualizados. | Gestión ágil | Media |
 | LA-15 | Formalizar transferencia y cierre administrativo. | Cierre | Alta |
 
-La priorización constituye una propuesta documental pendiente de validación durante la retrospectiva de cierre.
+### 4.1. Distribución de prioridades
 
-## 5. Conclusiones de la Retrospectiva de Cierre
+| Prioridad | Cantidad | Porcentaje |
+|---|---:|---:|
+| Alta | 13 | 86,67 % |
+| Media | 2 | 13,33 % |
+| Baja | 0 | 0,00 % |
+| **Total** | **15** | **100 %** |
 
-### 5.1. Estado de la retrospectiva
+**Figura 6. Distribución de lecciones aprendidas por prioridad**
 
-No se dispone de evidencia suficiente que acredite una reunión formal de retrospectiva de cierre.
+```mermaid
+pie showData
+    title Prioridad de las lecciones aprendidas
+    "Alta" : 13
+    "Media" : 2
+```
 
-Permanecen pendientes:
+La concentración de aprendizajes de prioridad alta evidencia la importancia de fortalecer la trazabilidad, el aseguramiento de calidad, la gestión económica y la aceptación formal en futuros proyectos.
 
-- Fecha de realización.
-- Participantes efectivos.
-- Registro de discusión.
-- Validación de las lecciones identificadas.
-- Aprobación de acciones.
-- Asignación de responsables.
-- Definición de plazos.
-- Registro de compromisos.
+La clasificación corresponde al análisis documental consolidado y constituye una referencia para orientar la mejora continua.
 
-Las siguientes conclusiones corresponden al análisis documental y técnico, y deberán utilizarse como insumo para la reunión final.
+## 5. Consolidación Final de Retrospectivas
 
-### 5.2. Tablero de retrospectiva propuesto
+### 5.1. Análisis de retrospectivas y experiencias
 
-Se propone utilizar el enfoque Start, Stop, Continue.
+El análisis final integra las experiencias identificadas en las retrospectivas disponibles de Sprint 1, Sprint 2 y Sprint 3, complementadas con los resultados técnicos y de calidad correspondientes al Sprint 4.
+
+La consolidación documental permite identificar prácticas efectivas, dificultades recurrentes y recomendaciones de mejora.
+
+| Fuente de aprendizaje | Aporte al análisis final |
+|---|---|
+| Retrospectiva Sprint 1 | Identificación de necesidades de organización y seguimiento. |
+| Retrospectiva Sprint 2 | Aprendizajes relacionados con coordinación, implementación y verificación. |
+| Retrospectiva Sprint 3 | Consolidación de experiencias y oportunidades de mejora. |
+| Informe de calidad | Resultados de cobertura, análisis estático y verificación. |
+| Análisis Playwright Sprint 4 | Aprendizajes de validación E2E y compatibilidad entre navegadores. |
+| Validación técnica del 29/11/2026 | Experiencias de integración, persistencia, recuperación y rendimiento. |
+| Registro de riesgos e impedimentos | Identificación de problemas y respuestas aplicadas. |
+
+La consolidación de retrospectivas y aprendizajes se encuentra finalizada como parte del presente documento.
+
+No se dispone de un acta independiente que acredite la realización de una retrospectiva formal de cierre con fecha, participantes y compromisos aprobados. Esta condición constituye una limitación de los registros históricos y no una revisión documental inconclusa.
+
+### 5.2. Tablero consolidado Start, Stop, Continue
+
+El enfoque Start, Stop, Continue permite organizar las recomendaciones finales en prácticas que deben incorporarse, evitarse y mantenerse durante futuros proyectos.
 
 | START — Empezar | STOP — Dejar de hacer | CONTINUE — Continuar |
 |---|---|---|
@@ -451,8 +576,10 @@ Se propone utilizar el enfoque Start, Stop, Continue.
 | Preparar entornos de prueba anticipadamente. | Utilizar capturas históricas como evidencia vigente. | Mantener pruebas de regresión. |
 | Actualizar radiadores diariamente. | Postergar la documentación de gestión. | Utilizar entornos reproducibles. |
 | Medir satisfacción de interesados. | Comparar métricas de distinto alcance sin aclaración. | Mantener controles de seguridad. |
-| Registrar acuerdos y responsables. | Declarar cierre sin aceptación formal. | Documentar resultados técnicos. |
+| Registrar acuerdos y responsables. | Declarar cierre formal sin aceptación acreditada. | Documentar resultados técnicos. |
 | Validar indicadores ambientales operativos. | Extrapolar resultados locales sin evidencia. | Evaluar factibilidad de rutas. |
+
+El tablero constituye una síntesis documental de los aprendizajes y recomendaciones, sin atribuir acuerdos a una reunión no acreditada.
 
 ### 5.3. Aspectos positivos identificados
 
@@ -464,6 +591,7 @@ Se propone utilizar el enfoque Start, Stop, Continue.
 - Validación en múltiples navegadores y sistemas operativos.
 - Incorporación de criterios de sostenibilidad.
 - Conservación de evidencias técnicas y documentación.
+- Consolidación de los siete documentos de cierre.
 
 ### 5.4. Principales oportunidades de mejora
 
@@ -471,16 +599,20 @@ Se propone utilizar el enfoque Start, Stop, Continue.
 - Mejorar la trazabilidad del cronograma.
 - Formalizar la aceptación de requisitos.
 - Mantener actualizados los radiadores de información.
-- Completar las validaciones operativas.
-- Consolidar la satisfacción de interesados.
+- Ampliar las validaciones operativas.
+- Incorporar mediciones de satisfacción de interesados.
 - Fortalecer la documentación de reuniones.
-- Formalizar el cierre administrativo.
+- Formalizar los procesos administrativos de cierre y transferencia.
+
+Estas oportunidades se encuentran consolidadas como recomendaciones para la continuidad del producto y la ejecución de futuros proyectos.
 
 ## 6. Plan de Mejora Continua
 
-| ID | Acción de mejora propuesta | Responsable propuesto | Momento de aplicación | Indicador de seguimiento |
+El plan de mejora continua reúne las recomendaciones derivadas de las experiencias técnicas y de gestión del proyecto.
+
+| ID | Acción de mejora | Área de referencia | Momento recomendado de aplicación | Indicador de seguimiento |
 |---|---|---|---|---|
-| AM-01 | Consolidar matriz RF/RNF y aceptación. | PM y QA | Cierre del proyecto | Porcentaje de requisitos con evidencia y aceptación. |
+| AM-01 | Consolidar matriz RF/RNF y aceptación. | PM y QA | Durante cada incremento y cierre | Porcentaje de requisitos con evidencia y aceptación. |
 | AM-02 | Registrar fechas planificadas y reales. | Project Manager | Desde la planificación | Porcentaje de actividades con fechas completas. |
 | AM-03 | Implementar control periódico de costos. | Project Manager | Desde el inicio | Porcentaje de costos respaldados. |
 | AM-04 | Preparar infraestructura de pruebas reproducible. | DevOps y equipo técnico | Primer sprint | Entornos disponibles y validados. |
@@ -493,7 +625,30 @@ Se propone utilizar el enfoque Start, Stop, Continue.
 | AM-11 | Formalizar retrospectivas. | Equipo Scrum | Final de cada sprint | Acuerdos con responsables y seguimiento. |
 | AM-12 | Formalizar transferencia y cierre. | Project Manager | Cierre administrativo | Acta y entregables aceptados. |
 
-Los responsables, momentos de aplicación e indicadores constituyen propuestas y deberán ser confirmados por el equipo.
+Las áreas y momentos de aplicación constituyen referencias metodológicas para futuros equipos. No representan asignaciones individuales ni compromisos de ejecución formalmente aprobados.
+
+### 6.1. Ciclo de mejora continua
+
+La aplicación de las lecciones aprendidas puede organizarse mediante el ciclo Planificar, Hacer, Verificar y Actuar (PHVA).
+
+**Figura 7. Ciclo de mejora continua**
+
+```mermaid
+flowchart LR
+    A[Planificar] --> B[Hacer]
+    B --> C[Verificar]
+    C --> D[Actuar]
+    D --> A
+```
+
+| Etapa | Aplicación recomendada |
+|---|---|
+| Planificar | Identificar problemas, definir objetivos y establecer indicadores. |
+| Hacer | Implementar acciones de mejora y prácticas técnicas. |
+| Verificar | Evaluar resultados mediante pruebas, métricas y evidencias. |
+| Actuar | Estandarizar prácticas efectivas y corregir desviaciones. |
+
+La mejora continua permite reutilizar el conocimiento obtenido y reducir la recurrencia de problemas durante futuros proyectos tecnológicos.
 
 ## 7. Transferencia y Conservación del Conocimiento
 
@@ -514,7 +669,11 @@ Los siguientes activos constituyen fuentes de aprendizaje reutilizables para fut
 | Documentos de gestión | Planificación, seguimiento y cierre híbrido. |
 | Reporte de lecciones aprendidas | Experiencias y recomendaciones reutilizables. |
 
-### 7.2. Estrategia propuesta de transferencia
+### 7.2. Estrategia de conservación y transferencia
+
+La conservación del conocimiento se sustenta en la documentación técnica y de gestión disponible en el repositorio del proyecto.
+
+Las recomendaciones de transferencia comprenden:
 
 - Conservar la documentación en el repositorio del proyecto.
 - Mantener enlaces relativos y navegación desde el README.
@@ -523,21 +682,40 @@ Los siguientes activos constituyen fuentes de aprendizaje reutilizables para fut
 - Mantener instrucciones reproducibles de instalación y pruebas.
 - Conservar evidencias originales de validación.
 - Diferenciar resultados reales de simulaciones.
-- Transferir las recomendaciones al equipo responsable de continuidad.
-- Registrar la recepción y aceptación de los activos entregados.
+- Facilitar el acceso a las recomendaciones de continuidad.
+- Registrar la recepción y aceptación de los activos cuando corresponda.
 
-La transferencia formal permanece pendiente de acreditación.
+La identificación y consolidación documental de los activos de conocimiento se encuentra completada.
+
+La recepción formal por parte de un equipo operativo externo no se encuentra acreditada mediante un acta independiente.
+
+### 7.3. Contribución a futuros proyectos
+
+| Dimensión | Contribución del conocimiento consolidado |
+|---|---|
+| Gestión de proyectos | Mejora de la planificación, seguimiento y control. |
+| Ingeniería de software | Fortalecimiento de la arquitectura y prácticas de desarrollo. |
+| Aseguramiento de calidad | Reutilización de estrategias de pruebas y regresiones. |
+| Gestión económica | Incorporación temprana de registros de costos y valor ganado. |
+| Gestión ágil | Mejora del seguimiento de sprints y retrospectivas. |
+| Sostenibilidad | Evaluación de indicadores ambientales mediante datos comparables. |
+| Seguridad | Incorporación de controles verificables desde el diseño. |
+| Transferencia tecnológica | Conservación de documentación y procedimientos reproducibles. |
 
 ## 8. Trazabilidad Documental
 
 | Documento relacionado | Información vinculada |
 |---|---|
-| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado técnico, riesgos y pendientes. |
+| [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado técnico, riesgos y resultados consolidados. |
 | [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | Desviaciones, causas y respuestas. |
 | [Reporte EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | Aprendizajes de control económico. |
 | [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | Indicadores de desempeño. |
 | [Radiadores de Información](05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | Seguimiento ágil y retrospectivas. |
 | [Reporte Final del Proyecto](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | Resultados consolidados y cierre. |
+| [Presupuesto del proyecto](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md) | Estimación económica y valor planificado referencial. |
+| [README principal](../../README.md) | Acceso a la documentación general del proyecto. |
+
+La trazabilidad documental permite relacionar las experiencias obtenidas con los resultados técnicos, indicadores de gestión, riesgos y recomendaciones de continuidad.
 
 ## 9. Conclusiones Finales
 
@@ -561,24 +739,61 @@ La transferencia formal permanece pendiente de acreditación.
 
 10. La documentación de riesgos, incidentes, retrospectivas y acuerdos fortalece la mejora continua y la transferencia de conocimiento.
 
-11. La formalización del cierre requiere consolidar las evidencias técnicas, económicas, administrativas y de aceptación.
+11. La formalización del cierre requiere evidencias técnicas, económicas, administrativas y de aceptación que permitan acreditar el cumplimiento integral de los objetivos.
 
-12. Las lecciones aprendidas de EcoLogística Junín constituyen una base para mejorar la planificación, ejecución, control y cierre de futuros proyectos de desarrollo de software.
+12. El análisis consolidó 15 lecciones aprendidas, de las cuales 13 corresponden a prioridad alta y dos a prioridad media.
 
-## 10. Validación del Reporte
+13. Las 12 acciones de mejora continua constituyen recomendaciones aplicables a futuros proyectos y a la evolución de la plataforma.
 
-| Campo | Estado |
+14. Los activos de conocimiento identificados permiten conservar experiencias relacionadas con arquitectura, optimización, calidad, planificación y gestión de riesgos.
+
+15. La elaboración y revisión de los siete documentos de cierre fortalece la trazabilidad y conservación del conocimiento generado durante el proyecto.
+
+16. El Reporte Final de Lecciones Aprendidas constituye un entregable definitivo que consolida las experiencias, prácticas efectivas, limitaciones y recomendaciones derivadas de EcoLogística Junín.
+
+## 10. Validación y Cierre del Reporte
+
+### 10.1. Estado de consolidación documental
+
+| Componente | Estado final |
 |---|---|
-| Elaboración del reporte | Revisado. |
-| Revisión del Project Manager | Revisado. |
-| Revisión del equipo | Revisado. |
-| Retrospectiva final | Revisado. |
-| Aprobación de lecciones aprendidas | Revisado. |
-| Transferencia de conocimiento | Revisado. |
+| Elaboración del reporte | Finalizada |
+| Revisión documental | Completada |
+| Consolidación de fuentes y evidencias | Completada dentro del alcance disponible |
+| Análisis de las ocho categorías de gestión | Finalizado |
+| Consolidación de lecciones aprendidas | Finalizada |
+| Clasificación de prioridades | Incorporada |
+| Consolidación de retrospectivas disponibles | Finalizada |
+| Plan de mejora continua | Elaborado y revisado |
+| Identificación de activos de conocimiento | Completada |
+| Trazabilidad documental | Incorporada |
+| Conclusiones finales | Consolidadas |
+| Estado del documento | Finalizado y revisado |
 
-El presente documento constituye una consolidación de aprendizajes sustentados en los registros disponibles y una propuesta de mejora continua.
+### 10.2. Consolidación de los documentos de cierre
 
-No sustituye el acta de retrospectiva ni acredita compromisos que todavía no han sido aprobados por el equipo.
+| N.º | Documento | Estado |
+|---:|---|---|
+| 01 | Reporte de Estado | Finalizado y revisado |
+| 02 | Reporte de Variación | Finalizado y revisado |
+| 03 | Reporte de Análisis de Valor Ganado — EVM | Finalizado y revisado |
+| 04 | Tableros de Control Híbridos | Finalizado y revisado |
+| 05 | Radiadores de Información | Finalizado y revisado |
+| 06 | Reporte Final del Proyecto | Finalizado y revisado |
+| 07 | Reporte Final de Lecciones Aprendidas | Finalizado y revisado |
+| **Total** | **7 documentos** | **100 % de elaboración y revisión** |
+
+### 10.3. Declaración de cierre documental
+
+El presente Reporte Final de Lecciones Aprendidas consolida las experiencias obtenidas durante el desarrollo del proyecto EcoLogística Junín, considerando las evidencias técnicas y documentales disponibles.
+
+Las prácticas efectivas, oportunidades de mejora, lecciones aprendidas y recomendaciones se encuentran organizadas y revisadas como parte de los entregables correspondientes a la evaluación final de la semana 16.
+
+Las limitaciones históricas identificadas forman parte del análisis definitivo y no representan actividades inconclusas de elaboración o revisión documental.
+
+El presente documento no sustituye un acta formal de retrospectiva, aceptación administrativa o transferencia operativa.
+
+**Estado final del entregable: Finalizado y revisado.**
 
 ---
 
