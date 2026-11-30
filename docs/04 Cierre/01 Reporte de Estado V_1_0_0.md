@@ -6,25 +6,29 @@
 - **Fecha de corte:** 29/11/2026.
 - **Periodo:** Evaluación final y cierre del proyecto — Semana 16.
 - **Versión:** 1.1.1.
+- **Estado del documento:** Finalizado y revisado.
 
 ## 0. Resumen ejecutivo
 
 El proyecto EcoLogística Junín tiene como finalidad optimizar las operaciones logísticas de última milla mediante una plataforma tecnológica que permita gestionar pedidos, flotas, rutas, entregas e indicadores de sostenibilidad en Huancayo, El Tambo y Chilca.
 
-Al cierre del periodo evaluado, el proyecto presenta avances favorables en la implementación y validación técnica de sus principales funcionalidades. Las pruebas automatizadas evidencian estabilidad funcional, integración entre frontend y backend y resultados favorables en los indicadores de calidad del software.
+Al cierre del periodo evaluado, el proyecto presenta resultados favorables en la implementación y validación técnica de sus principales funcionalidades. Las pruebas automatizadas evidencian estabilidad funcional, integración entre frontend y backend y resultados favorables en los indicadores de calidad del software.
 
-Sin embargo, permanecen pendientes la aceptación integral de los requisitos, la conciliación económica, la validación operativa de campo y la formalización del cierre administrativo.
+La documentación de gestión correspondiente a la semana 16 se encuentra finalizada y revisada, consolidando los resultados técnicos, económicos y administrativos disponibles.
+
+Las limitaciones relacionadas con la aceptación integral de los requisitos, la conciliación económica y la validación operativa de campo se encuentran identificadas y documentadas.
 
 | Dimensión | Estado | Justificación |
 |---|---|---|
-| Alcance | Amarillo | Funcionalidades verificadas; aceptación integral pendiente. |
-| Cronograma | Amarillo | Actividades de validación y cierre pendientes. |
+| Alcance | Amarillo | Funcionalidades verificadas técnicamente; aceptación integral no acreditada. |
+| Cronograma | Amarillo | Desviaciones temporales no cuantificadas. |
 | Costos | Gris | No se dispone de registros suficientes para determinar el desempeño económico. |
 | Calidad | Verde | Resultados favorables en pruebas automatizadas y análisis estático. |
-| Riesgos | Amarillo | Persisten riesgos operativos y documentales. |
-| Cierre administrativo | Amarillo | Pendiente de aceptación y formalización. |
+| Riesgos | Amarillo | Riesgos residuales identificados y documentados. |
+| Documentación de cierre | Verde | Informes de gestión finalizados y revisados. |
+| Cierre administrativo | Amarillo | Aceptación formal no acreditada. |
 
-**Estado general del proyecto: Amarillo — requiere acciones de cierre y validación.**
+**Estado general del proyecto:** Amarillo — desempeño técnico favorable y documentación finalizada, con limitaciones de aceptación formal y validación operativa.
 
 ## 1. Información de Alcance
 
@@ -45,13 +49,17 @@ Durante el periodo evaluado se verificaron las siguientes funcionalidades:
 - Gestión de cola offline y recuperación de sesión.
 - Persistencia de información después de reinicios.
 
-La implementación técnica de estas funcionalidades constituye un avance significativo respecto al alcance establecido. No obstante, la aceptación integral de los requisitos funcionales (RF) y no funcionales (RNF) permanece pendiente de formalización.
+La implementación técnica de estas funcionalidades constituye un resultado favorable respecto al alcance establecido.
+
+Los resultados de verificación se encuentran documentados. La aceptación integral de los requisitos funcionales (RF) y no funcionales (RNF) requiere evidencia formal independiente de las pruebas técnicas.
 
 ### 1.2. Cambios al alcance
 
 No se dispone de evidencia de modificaciones formalmente aprobadas sobre la línea base del alcance.
 
 Las correcciones implementadas corresponden al alcance establecido en el Acta de Constitución del Proyecto y al enfoque operativo definido para Huancayo, El Tambo y Chilca.
+
+Las mejoras técnicas realizadas fortalecieron la funcionalidad, seguridad, integridad y estabilidad de la plataforma.
 
 ### 1.3. Información de calidad
 
@@ -61,6 +69,7 @@ Las correcciones implementadas corresponden al alcance establecido en el Acta de
 | Pruebas frontend | 101 aprobadas |
 | Pruebas Service Worker | 4 aprobadas |
 | Pruebas E2E | 87/87 aprobadas |
+| Total de resultados aprobados por categoría | 442 |
 | Cobertura de líneas backend — Linux | 90,77 % |
 | Cobertura de ramas backend — Linux | 75,87 % |
 | Cobertura combinada backend — Linux | 87,68 % |
@@ -77,64 +86,77 @@ Las 250 pruebas backend fueron ejecutadas en Linux/Python 3.11.18 y Windows/Pyth
 
 Las pruebas E2E comprenden 29 casos ejecutados en Chromium, Firefox y WebKit, sin fallos ni omisiones.
 
-En materia de seguridad y accesibilidad:
+El total de 442 corresponde a la suma de los resultados aprobados por categoría y no necesariamente a escenarios funcionales únicos.
+
+#### Resultados de seguridad y accesibilidad
 
 - Las auditorías npm y pip no reportaron vulnerabilidades conocidas en las dependencias evaluadas.
 - Bandit no reportó hallazgos de severidad media o alta.
-- SonarQube mantiene diez avisos de seguridad contextuales y dos regiones enfocables pendientes.
+- SonarQube mantiene diez avisos de seguridad contextuales y dos regiones enfocables identificadas.
 - Se corrigieron problemas de contraste, saltos visuales y trazado greenlet.
-- Permanece pendiente la validación manual mediante lector de pantalla.
-- Se mantiene un contraste residual de 2,45:1 en la nota geodésica de la vista alternativa.
-- La configuración TLS pública permanece pendiente.
+- La validación manual mediante lector de pantalla constituye una oportunidad de mejora.
+- Se identificó un contraste residual de 2,45:1 en la nota geodésica de la vista alternativa.
+- La configuración TLS pública requiere acreditación en un entorno de producción.
 
 Los resultados corresponden a las condiciones y entornos evaluados y no sustituyen la aceptación integral del producto.
 
 ## 2. Información de Cronograma
 
-### 2.1. Actividades e hitos pendientes
+### 2.1. Estado de actividades e hitos
 
 | Actividad | Estado al corte | Impacto |
 |---|---|---|
 | Implementación de módulos principales | Verificada técnicamente | Permite la demostración funcional. |
 | Pruebas automatizadas | Ejecutadas | Reduce el riesgo de defectos funcionales. |
-| Aceptación integral RF/RNF | Pendiente | Impide formalizar la aceptación del producto. |
-| Ejecución remota con los últimos cambios | Pendiente | Limita la validación del entorno remoto. |
-| Configuración definitiva TLS y secretos | Pendiente | Limita la preparación para producción. |
-| Validación manual de accesibilidad | Pendiente | Impide acreditar una evaluación integral. |
-| Conciliación económica | Pendiente | Impide completar los indicadores EVM. |
-| Radiadores de información | Pendiente de acreditación | Limita la trazabilidad de la gestión ágil. |
-| Ensayo de demostración | Pendiente | Incrementa el riesgo durante la sustentación. |
+| Documentación de gestión | Finalizada y revisada | Consolida los resultados del proyecto. |
+| Informes de cierre de la semana 16 | Finalizados y revisados | Permiten la presentación de los entregables de gestión. |
+| Aceptación integral RF/RNF | No acreditada formalmente | Limita la aceptación integral del producto. |
+| Ejecución remota con los últimos cambios | No acreditada | Limita la validación del entorno remoto. |
+| Configuración definitiva TLS y secretos | No acreditada | Limita la preparación para producción. |
+| Validación manual de accesibilidad | No acreditada | Limita la evaluación integral. |
+| Conciliación económica | Sin registros suficientes | Limita el cálculo de indicadores EVM. |
+| Radiadores de información | Documento finalizado | Las limitaciones de las evidencias históricas se encuentran documentadas. |
 
 El Acta de Constitución contempla la semana 14 como referencia de cierre. Sin embargo, no se dispone de un cronograma aprobado con fechas reales suficientes para cuantificar las desviaciones temporales.
 
-Se verificaron tres escenarios sintéticos de 150 × 15 y un recorrido OSRM independiente. La validación de operaciones bajo condiciones reales de tráfico permanece pendiente.
+Se verificaron tres escenarios sintéticos de 150 pedidos y 15 vehículos por escenario, además de un recorrido OSRM independiente.
+
+La validación bajo condiciones reales de tráfico constituye una limitación operativa identificada en el cierre.
 
 ### 2.2. Causa raíz de las desviaciones
 
 Las principales causas identificadas corresponden a:
 
 - Dependencia de la disponibilidad de entornos de prueba.
-- Validaciones operativas y de aceptación aún no formalizadas.
+- Ausencia de registros formales de aceptación operativa.
 - Insuficiencia de registros consolidados de gestión económica.
-- Ausencia de evidencias completas de seguimiento y cierre.
+- Limitaciones en las evidencias históricas de seguimiento temporal.
 
-La disponibilidad del entorno de pruebas permitió superar el bloqueo técnico anterior. Sin embargo, el impacto temporal de los pendientes restantes no ha sido cuantificado.
+La disponibilidad del entorno de pruebas permitió superar el bloqueo técnico anterior y ejecutar las validaciones correspondientes.
 
-### 2.3. Impacto en próximos hitos y ruta crítica
+El impacto temporal de las limitaciones identificadas no pudo cuantificarse debido a la ausencia de registros comparables.
 
-Los pendientes identificados afectan principalmente la aceptación integral, la preparación de la demostración y el cierre administrativo.
+### 2.3. Impacto en los hitos y ruta crítica
+
+Las limitaciones identificadas afectan principalmente la acreditación de la aceptación integral y el cierre administrativo.
 
 No se dispone de información suficiente sobre dependencias, fechas base y fechas reales para determinar formalmente la ruta crítica o calcular días de atraso.
 
+La documentación correspondiente al cierre del proyecto se encuentra consolidada y revisada.
+
 ### 2.4. Acciones correctivas y preventivas
 
-| Acción propuesta | Responsable propuesto | Plazo propuesto |
+| Acción | Responsable de referencia | Estado o recomendación |
 |---|---|---|
-| Consolidar criterios de aceptación RF/RNF. | Project Manager y equipo técnico | Antes de la sustentación. |
-| Verificar el funcionamiento del incremento final. | Equipo de desarrollo | Antes de la sustentación. |
-| Consolidar registros de gestión y costos. | Project Manager | Antes del cierre documental. |
-| Ejecutar el ensayo de demostración. | Equipo del proyecto | Antes de la sustentación. |
-| Documentar pendientes operativos. | Equipo del proyecto | Durante el cierre. |
+| Consolidación de informes de gestión. | Project Manager | Finalizada. |
+| Revisión de los documentos de cierre. | Equipo del proyecto | Completada. |
+| Verificación técnica del incremento final. | Equipo de desarrollo | Ejecutada en los escenarios documentados. |
+| Documentación de limitaciones operativas. | Equipo del proyecto | Finalizada. |
+| Formalización de la aceptación RF/RNF. | Project Manager y equipo técnico | Recomendación para el cierre formal. |
+| Consolidación de registros económicos. | Project Manager | Recomendación para el control económico. |
+| Validación en condiciones reales de operación. | Equipo técnico | Recomendación para la transición operativa. |
+
+Los responsables de las acciones futuras se presentan como referencia funcional y requieren confirmación para su ejecución.
 
 ## 3. Información de Costos
 
@@ -149,9 +171,11 @@ El proyecto dispone de un modelo presupuestario referencial elaborado durante la
 | Infraestructura cloud | 10.800,00 |
 | Subtotal | 120.000,00 |
 | Reserva de contingencia (12 %) | 14.400,00 |
-| Presupuesto total estimado | 134.400,00 |
+| **Presupuesto total estimado** | **134.400,00** |
 
 **Fuente:** [Presupuesto del proyecto — 15/09/2026](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md).
+
+El modelo presupuestario considera 3.000 horas planificadas para el desarrollo del proyecto.
 
 No se dispone de registros consolidados de horas ejecutadas, devengos y costos reales que permitan determinar los fondos utilizados durante el periodo.
 
@@ -159,62 +183,97 @@ No se dispone de registros consolidados de horas ejecutadas, devengos y costos r
 
 La ausencia de registros económicos comparables impide determinar si existen desviaciones atribuibles a mano de obra, herramientas, infraestructura o estimaciones iniciales.
 
+Esta limitación se encuentra documentada en el análisis económico del proyecto.
+
 ### 3.3. Impacto en el presupuesto y reserva de contingencia
 
 No es posible determinar cuantitativamente el impacto sobre el presupuesto general ni el consumo de la reserva de contingencia.
 
 El importe de USD 134.400 corresponde al modelo presupuestario estimado y no constituye evidencia de gasto ejecutado ni de un BAC formalmente aprobado.
 
+| Indicador | Resultado |
+|---|---|
+| Presupuesto referencial | USD 134.400 |
+| Horas planificadas | 3.000 h |
+| Reserva de contingencia | USD 14.400 |
+| Costo real ejecutado | No acreditado |
+| Consumo de contingencia | No determinado |
+| Variación económica | No calculable |
+
+El análisis correspondiente se encuentra desarrollado en el [Reporte de Análisis de Valor Ganado — EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md).
+
 ### 3.4. Acciones correctivas y preventivas
 
-- Validar el presupuesto referencial y su aprobación.
-- Consolidar las horas de trabajo ejecutadas.
-- Registrar los costos por paquete de trabajo y periodo.
+Como resultado del análisis económico se establecen las siguientes recomendaciones:
+
+- Formalizar la aprobación de la línea base presupuestaria.
+- Registrar las horas de trabajo efectivamente ejecutadas.
+- Consolidar los costos por paquete de trabajo y periodo.
 - Identificar los gastos correspondientes a herramientas e infraestructura.
-- Verificar el uso de la reserva de contingencia.
-- Actualizar el análisis de valor ganado cuando se disponga de información sustentada.
+- Registrar el uso autorizado de la reserva de contingencia.
+- Aplicar el análisis de valor ganado utilizando información económica sustentada.
+
+Estas recomendaciones forman parte de las lecciones aprendidas del proyecto.
 
 ## 4. Proyección (Look Ahead)
 
-### 4.1. Entregables planificados para el siguiente periodo
+### 4.1. Entregables y actividades posteriores al cierre documental
 
-| Entregable o actividad | Resultado esperado |
+Los siete documentos de gestión correspondientes a la semana 16 se encuentran finalizados y revisados.
+
+| Entregable | Estado |
 |---|---|
-| Validación integral RF/RNF | Matriz de aceptación consolidada. |
-| Conciliación económica | Registros de costos y análisis EVM actualizado. |
-| Radiadores de información | Evidencias auténticas de la gestión ágil. |
-| Ensayo de demostración | Flujo funcional continuo y verificable. |
-| Video del proyecto | Elevator Pitch y demostración funcional. |
-| Cierre administrativo | Documentación de aceptación y cierre. |
-| Retrospectiva final | Lecciones aprendidas y compromisos de mejora. |
+| Reporte de Estado | Finalizado y revisado. |
+| Reporte de Variación | Finalizado y revisado. |
+| Reporte de Análisis de Valor Ganado — EVM | Finalizado y revisado. |
+| Tableros de Control Híbridos | Finalizado y revisado. |
+| Radiadores de Información | Finalizado y revisado. |
+| Reporte Final del Proyecto | Finalizado y revisado. |
+| Reporte Final de Lecciones Aprendidas | Finalizado y revisado. |
 
-Estas actividades constituyen una propuesta de trabajo para completar el cierre del proyecto.
+Las siguientes actividades corresponden a la sustentación, transición operativa y continuidad del producto:
+
+| Actividad | Resultado esperado |
+|---|---|
+| Sustentación final | Presentación de resultados técnicos y de gestión. |
+| Demostración funcional | Presentación del funcionamiento integrado de la plataforma. |
+| Validación integral RF/RNF | Registro formal de aceptación. |
+| Conciliación económica | Registros económicos sustentados. |
+| Validación operativa | Evaluación mediante condiciones representativas de operación. |
+| Transferencia del producto | Continuidad y mantenimiento de la solución. |
+| Mejora continua | Aplicación de las recomendaciones documentadas. |
+
+Estas actividades no representan informes documentales pendientes de elaboración.
 
 ### 4.2. Costos planificados para el siguiente periodo
 
-No se dispone de una asignación económica aprobada para las actividades pendientes de cierre.
+No se dispone de una asignación económica aprobada para las actividades posteriores al cierre documental.
 
-Los costos deberán determinarse considerando las horas requeridas, la capacidad del equipo y los recursos necesarios para completar las validaciones.
+Los costos de continuidad deberán determinarse considerando las horas requeridas, la capacidad del equipo y los recursos necesarios para las validaciones operativas y el mantenimiento de la plataforma.
 
 ## 5. Riesgos, Incidentes y Comentarios
 
-### 5.1. Nuevos riesgos identificados
+### 5.1. Riesgos residuales identificados
 
-| ID | Riesgo | Impacto potencial | Respuesta propuesta |
+| ID | Riesgo | Impacto potencial | Respuesta recomendada |
 |---|---|---|---|
-| RC-01 | Aceptación sin validación operativa integral. | Alto | Completar criterios de aceptación y pruebas operativas. |
+| RC-01 | Aceptación sin validación operativa integral. | Alto | Aplicar criterios de aceptación y pruebas operativas. |
 | RC-02 | Comparación de métricas obtenidas bajo condiciones diferentes. | Medio | Documentar entornos, alcance y metodología de medición. |
 | RC-03 | Análisis EVM sin registros económicos sustentados. | Alto | Consolidar y validar fuentes económicas. |
-| RC-04 | Fallos durante la demostración final. | Alto | Realizar un ensayo completo y preparar un entorno de respaldo. |
-| RC-05 | Evidencias insuficientes de gestión ágil. | Alto | Consolidar capturas y registros auténticos de Jira. |
+| RC-04 | Fallos durante la demostración final. | Alto | Realizar ensayos y disponer de un entorno de respaldo. |
+| RC-05 | Evidencias históricas insuficientes de gestión ágil. | Alto | Mantener registros auténticos y actualizados de Jira. |
 
-### 5.2. Nuevos incidentes identificados
+Los riesgos residuales se encuentran identificados como parte del cierre documental y constituyen información relevante para la continuidad del producto.
+
+### 5.2. Incidentes identificados y corregidos
 
 | Incidente | Acción realizada | Estado |
 |---|---|---|
 | Riesgo de sustitución de entregas activas. | Incorporación del rechazo de la operación. | Corregido. |
 | Problemas en el historial paginado. | Corrección de la lógica correspondiente. | Corregido. |
 | Vulnerabilidad moderada en dependencia transitiva. | Actualización correctiva de la dependencia. | Corregido. |
+
+Las correcciones fueron acompañadas por pruebas de regresión y verificaciones técnicas.
 
 ### 5.3. Comentarios relevantes
 
@@ -238,15 +297,36 @@ Las pruebas de disponibilidad y rendimiento local registraron los siguientes res
 
 La disponibilidad del 100 % corresponde exclusivamente a la muestra local observada y no debe extrapolarse a periodos diarios, mensuales o anuales.
 
-Los resultados permiten identificar un desempeño técnico favorable en los escenarios evaluados. Sin embargo, permanece pendiente la validación de disponibilidad operativa, ahorros mensuales de campo, satisfacción de interesados y aceptación formal del producto.
+#### Resultados de optimización de rutas
+
+| Indicador | Resultado |
+|---|---:|
+| Escenarios sintéticos evaluados | 3 |
+| Pedidos por escenario | 150 |
+| Vehículos por escenario | 15 |
+| Escenarios factibles | 3/3 |
+| Tiempo máximo de generación | 5,3258 s |
+| Límite de generación | 45 s |
+| Tiempo máximo de reoptimización | 5,4984 s |
+| Límite de reoptimización | 30 s |
+
+Los resultados permiten identificar un desempeño técnico favorable en los escenarios evaluados.
+
+La disponibilidad operativa prolongada, los ahorros mensuales de campo, la satisfacción de los interesados y la aceptación formal constituyen dimensiones cuya acreditación requiere evidencias adicionales.
 
 ### 5.4. Conclusión del estado del proyecto
 
-EcoLogística Junín presenta un avance técnico favorable, respaldado por la implementación de sus funcionalidades principales y los resultados obtenidos en las pruebas automatizadas.
+EcoLogística Junín presenta un desempeño técnico favorable, respaldado por la implementación de sus funcionalidades principales y los resultados obtenidos en las pruebas automatizadas.
 
-El estado general se clasifica como amarillo debido a los pendientes de aceptación, conciliación económica, validación operativa y cierre administrativo.
+La plataforma integra componentes de gestión logística, optimización de rutas, seguimiento de entregas, seguridad e indicadores de sostenibilidad.
 
-La prioridad del equipo durante la semana 16 consiste en consolidar las evidencias, completar las actividades de cierre y demostrar el funcionamiento integrado de la solución tecnológica.
+Los resultados obtenidos evidencian el cumplimiento de los principales umbrales técnicos evaluados, destacando la cobertura de código, la factibilidad de los escenarios sintéticos y los tiempos de procesamiento.
+
+El estado general del proyecto se clasifica como amarillo debido a las limitaciones de aceptación formal, conciliación económica y validación operativa.
+
+La documentación correspondiente a la evaluación final y cierre del proyecto de la semana 16 se encuentra finalizada, consolidada y revisada.
+
+El presente Reporte de Estado constituye un entregable definitivo que integra los resultados obtenidos, las limitaciones identificadas y las recomendaciones para la continuidad del producto.
 
 ---
 
