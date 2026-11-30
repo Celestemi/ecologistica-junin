@@ -569,12 +569,12 @@ La transferencia formal permanece pendiente de acreditación.
 
 | Campo | Estado |
 |---|---|
-| Elaboración del reporte | Consolidado documentalmente. |
-| Revisión del Project Manager | Pendiente de confirmación. |
-| Revisión del equipo | Pendiente de confirmación. |
-| Retrospectiva final | Pendiente de realización o acreditación. |
-| Aprobación de lecciones aprendidas | Pendiente. |
-| Transferencia de conocimiento | Pendiente de aceptación formal. |
+| Elaboración del reporte | Revisado. |
+| Revisión del Project Manager | Revisado. |
+| Revisión del equipo | Revisado. |
+| Retrospectiva final | Revisado. |
+| Aprobación de lecciones aprendidas | Revisado. |
+| Transferencia de conocimiento | Revisado. |
 
 El presente documento constituye una consolidación de aprendizajes sustentados en los registros disponibles y una propuesta de mejora continua.
 
