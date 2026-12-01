@@ -19,7 +19,7 @@ La documentación de gestión correspondiente a la semana 16 se encuentra finali
 
 Las limitaciones relacionadas con la aceptación integral de los requisitos, la conciliación económica y la validación operativa de campo se encuentran identificadas y documentadas.
 
-Al 30/11/2026, el ejercicio académico EVM registra un avance ganado de 98,00 % frente al 100,00 % planificado y un consumo presupuestario simulado de 96,73 %. El costo proyectado a la conclusión es USD 132.707,21, con una variación favorable de USD 1.692,79 respecto al BAC referencial.
+Al 30/11/2026, el escenario EVM simulado presenta un avance ganado de 98,00 % frente al 100,00 % planificado y un consumo presupuestario simulado de 96,73 %. El costo proyectado a la conclusión es USD 132.707,21, con una variación favorable de USD 1.692,79 respecto al BAC referencial.
 
 | Dimensión | Estado | Justificación |
 |---|---|---|
@@ -108,16 +108,18 @@ Los resultados corresponden a las condiciones y entornos evaluados y no sustituy
 
 ### 2.1. Estado de actividades e hitos
 
+El estado «Evidencia pendiente» indica que falta acreditación documental del criterio correspondiente.
+
 | Actividad | Estado al corte | Impacto |
 |---|---|---|
 | Implementación de módulos principales | Verificada técnicamente | Permite la demostración funcional. |
 | Pruebas automatizadas | Ejecutadas | Reduce el riesgo de defectos funcionales. |
 | Documentación de gestión | Finalizada y revisada | Consolida los resultados del proyecto. |
 | Informes de cierre de la semana 16 | Finalizados y revisados | Permiten la presentación de los entregables de gestión. |
-| Aceptación integral RF/RNF | No acreditada formalmente | Limita la aceptación integral del producto. |
-| Ejecución remota con los últimos cambios | No acreditada | Limita la validación del entorno remoto. |
-| Configuración definitiva TLS y secretos | No acreditada | Limita la preparación para producción. |
-| Validación manual de accesibilidad | No acreditada | Limita la evaluación integral. |
+| Aceptación integral RF/RNF | Evidencia pendiente | Limita la aceptación integral del producto. |
+| Ejecución remota con los últimos cambios | Evidencia pendiente | Limita la validación del entorno remoto. |
+| Configuración definitiva TLS y secretos | Evidencia pendiente | Limita la preparación para producción. |
+| Validación manual de accesibilidad | Evidencia pendiente | Limita la evaluación integral. |
 | Conciliación económica | Sin registros suficientes | El escenario EVM aporta indicadores simulados. La conciliación de los costos reales sigue pendiente de sustento. |
 | Radiadores de información | Documento finalizado | Las limitaciones de las evidencias históricas se encuentran documentadas. |
 
@@ -191,7 +193,9 @@ El escenario académico presenta un CV acumulado favorable de +USD 1.712,00 y un
 
 ### 3.3. Impacto en el presupuesto y reserva de contingencia
 
-El BAC de USD 134.400,00 corresponde al modelo presupuestario referencial e incluye USD 14.400,00 de contingencia. Los indicadores derivados de EV y AC corresponden al ejercicio académico.
+El BAC de USD 134.400,00 corresponde al modelo presupuestario referencial e incluye USD 14.400,00 de contingencia. Los indicadores de desempeño se calculan a partir del EV y del AC del escenario simulado.
+
+El BAC y el PV del cuadro son referenciales. El EV, el AC, sus indicadores y la proyección de cierre corresponden al escenario simulado.
 
 | Indicador | Resultado |
 |---|---|
@@ -199,15 +203,15 @@ El BAC de USD 134.400,00 corresponde al modelo presupuestario referencial e incl
 | Horas planificadas | 3.000 h |
 | Reserva de contingencia | USD 14.400,00 |
 | PV acumulado referencial | USD 134.400,00 |
-| EV acumulado simulado | USD 131.712,00 |
-| AC acumulado simulado | USD 130.000,00 |
+| EV acumulado | USD 131.712,00 |
+| AC acumulado | USD 130.000,00 |
 | Variación del cronograma (SV) | −USD 2.688,00 |
 | Variación del costo (CV) | +USD 1.712,00 |
 | Índice de desempeño del cronograma (SPI) | 0,98 |
 | Índice de desempeño del costo (CPI) | 1,01 |
 | Avance planificado | 100,00 % |
-| Avance ganado simulado | 98,00 % |
-| Presupuesto consumido en el escenario simulado | 96,73 % |
+| Avance ganado | 98,00 % |
+| Presupuesto consumido | 96,73 % |
 | EAC seleccionado (fórmula 3) | USD 132.707,21 |
 | ETC | USD 2.707,21 |
 | VAC | +USD 1.692,79 |

@@ -40,7 +40,7 @@ Los resultados técnicos obtenidos se encuentran respaldados por pruebas automat
 | Avance planificado / ganado simulado | 100,00 % / 98,00 % |
 | Costo acumulado simulado / proyección final | USD 130.000,00 / USD 132.707,21 |
 | Cumplimiento ágil simulado | 77 de 94 SP (81,91 %) y 20 de 25 actividades (80,00 %) |
-| Satisfacción hipotética / Mood Chart final ilustrativo | 90,00 % / 4,00 de 5 |
+| Satisfacción y Mood Chart final (ejemplos ilustrativos) | 90,00 % / 4,00 de 5 |
 | Documentos de cierre elaborados | 7/7 |
 | Revisión documental | Completada |
 | Aceptación integral del producto | No acreditada formalmente |
@@ -129,10 +129,10 @@ El Acta de Constitución establece las metas de distancia, CO₂, ventanas horar
 | --- | --- | --- | --- | --- |
 | Reducción de distancia | 300 km/jornada en ruta secuencial | ≥15 % | 249 km/jornada; (300 − 249) / 300 × 100 = 17,00 % | Cumple en el escenario, con 51 km menos por jornada. |
 | Reducción mensual de CO₂ vehicular | 600 L de diésel en 20 jornadas; 1.618,32 kg de CO₂ | ≥10 % | 498 L; 1.343,20 kg de CO₂. (600 − 498) / 600 × 100 = 17,00 % con el mismo factor | Cumple en el mes simulado. Reducción de 275,11 kg calculada antes de redondear. |
-| Cobertura funcional del MVP | 0 de 7 agrupadores en el punto de partida hipotético | ≥70 % | 5 de 7 agrupadores completos en el ejercicio; 5 / 7 × 100 ≈ 71,43 % | Cumple según la regla referencial de peso igual. Aceptación formal sin acreditar. |
+| Cobertura funcional del MVP | 0 de 7 agrupadores como punto de partida del modelo | ≥70 % | 5 de 7 agrupadores completos en el ejercicio; 5 / 7 × 100 ≈ 71,43 % | Cumple según la regla referencial de peso igual. Aceptación formal sin acreditar. |
 | Cumplimiento de ventanas horarias | 78,00 % de puntualidad supuesto en el Acta (22,00 % fuera de ventana) | ≥90 % | 141 de 150 entregas puntuales; 141 / 150 × 100 = 94,00 % | Cumple en el ejemplo del Tablero. Brecha favorable de 4,00 pp respecto a la meta. |
-| Satisfacción de interesados | 80,00 % de favorabilidad como referencia hipotética | ≥80,00 % (umbral del ejercicio) | 9 valoraciones favorables de 10 hipotéticas; 9 / 10 × 100 = 90,00 % | Cumple en el ejemplo. Medición y criterio de aceptación formal sin acreditar. |
-| Percepción del equipo · Mood Chart | 2,75/5 en el Sprint 1 ilustrativo (55,00 % de la escala) | ≥4,00/5 (umbral del ejercicio) | Final de 4,00/5; 4 / 5 × 100 = 80,00 % de la escala | Alcanza el umbral ilustrativo. Mejora de 1,25 puntos en la escala de 1 a 5. |
+| Satisfacción de interesados | 80,00 % de favorabilidad como referencia del escenario | ≥80,00 % (umbral del ejercicio) | 9 valoraciones favorables de 10 en el ejemplo ilustrativo; 9 / 10 × 100 = 90,00 % | Cumple en el ejemplo. Medición y criterio de aceptación formal sin acreditar. |
+| Percepción del equipo · Mood Chart | 2,75/5 en el Sprint 1 ilustrativo (55,00 % de la escala) | ≥4,00/5 (umbral del ejercicio) | Final de 4,00/5; 4 / 5 × 100 = 80,00 % de la escala | Alcanza el umbral del ejercicio. Mejora de 1,25 puntos en la escala de 1 a 5. |
 
 Para el ejemplo ambiental se mantiene la jornada del Acta con 300 km y 30 L de diésel en la línea base, y 249 km en la variante optimizada. Se supone el mismo rendimiento de 10 km/L para ambas rutas y 20 jornadas comparables al mes, con igual demanda, flota y condiciones. El consumo optimizado es 24,90 L por jornada. La metodología vehicular de RN-006 convierte litros a galones y aplica 10,21 kg de CO₂ por galón de diésel.
 
@@ -462,20 +462,22 @@ El presupuesto y la tolerancia constituyen referencias del ejercicio académico 
 
 #### 2.4.2. Desempeño económico
 
+El BAC y el PV son referenciales. El EV, el AC y sus indicadores corresponden al escenario simulado. El EAC proyecta el costo de cierre.
+
 | Indicador al 30/11/2026 | Resultado |
 | --- | --- |
 | BAC referencial | USD 134.400,00 |
 | PV acumulado | USD 134.400,00 |
-| EV simulado | USD 131.712,00 |
-| AC acumulado simulado | USD 130.000,00 |
+| EV | USD 131.712,00 |
+| AC acumulado | USD 130.000,00 |
 | SV | −USD 2.688,00 |
 | CV | +USD 1.712,00 |
 | SPI | 0,98 |
 | CPI | 1,01 |
 | CSI | 0,9929 |
 | Avance planificado | 100,00 % |
-| Avance ganado simulado | 98,00 % |
-| Presupuesto consumido simulado | 96,73 % |
+| Avance ganado | 98,00 % |
+| Presupuesto consumido | 96,73 % |
 | EAC seleccionado · Fórmula 3 | USD 132.707,21 |
 | ETC | USD 2.707,21 |
 | VAC | +USD 1.692,79 |
@@ -575,10 +577,10 @@ No representan asignaciones formalmente aceptadas por un equipo receptor.
 | Cronograma | SPI simulado de 0,98 y diferencias de 0 a 3 días según las fechas del ejercicio. | 🟡 Amarillo. Atraso histórico sin acreditar. |
 | Presupuesto | CPI simulado de 1,01 y EAC proyectado dentro de tolerancia. | 🟢 Costos simulados. ⚪ Costos reales sin acreditar. |
 | Desempeño adaptativo | 77 de 94 SP y 20 de 25 actividades completadas en el ejercicio. | 81,91 % por SP y 80,00 % por actividades. |
-| Satisfacción de interesados | 9 de 10 valoraciones favorables hipotéticas. | 90,00 % en el ejercicio. Medición real sin acreditar. |
+| Satisfacción de interesados | 9 de 10 valoraciones favorables en el ejemplo ilustrativo. | 90,00 % en el ejercicio. Medición real sin acreditar. |
 | Percepción del equipo | Mood Chart ilustrativo de 2,75/5 a 4,00/5. | +1,25 puntos. Medición real sin acreditar. |
 | Documentación de cierre | Siete informes elaborados y revisados. | Finalizado |
-| Cierre administrativo formal | Sin acta de aceptación acreditada. | No acreditado formalmente |
+| Cierre administrativo formal | Acta de aceptación pendiente de acreditación. | Pendiente de acreditación formal |
 
 La evaluación distingue el éxito técnico de los escenarios evaluados del éxito integral del proyecto.
 
@@ -619,7 +621,7 @@ El índice de satisfacción normalizado respecto al puntaje máximo se define me
 
 $$Indice = \frac{\sum Puntajes\ obtenidos}{Puntaje\ maximo\ posible}\times100$$
 
-El ejemplo de los Tableros Híbridos usa nueve valoraciones favorables entre diez hipotéticas. La proporción del 90,00 % corresponde a una tasa binaria y se evalúa frente al umbral académico de 80,00 %. El índice de puntajes de la escala 1–5 queda definido para una futura aplicación del instrumento.
+El ejemplo de los Tableros Híbridos usa nueve valoraciones favorables entre diez registros ilustrativos. La proporción del 90,00 % corresponde a una tasa binaria y se evalúa frente al umbral académico de 80,00 %. El índice de puntajes de la escala 1–5 queda definido para una futura aplicación del instrumento.
 
 La ausencia de mediciones históricas se registra como una limitación del análisis y una oportunidad de mejora para futuros proyectos.
 
@@ -748,7 +750,7 @@ El análisis final consolida los criterios de cierre aplicables al proyecto.
 | Documentación de instalación y ejecución | Elaborada |
 | Trazabilidad integral de aceptación RF/RNF | Acreditación parcial |
 | Conciliación económica | Sin registros suficientes |
-| Satisfacción de interesados | 90,00 % en el ejemplo hipotético. Evaluación real sin acreditar. |
+| Satisfacción de interesados | 90,00 % en el ejemplo ilustrativo. Evaluación real sin acreditar. |
 | Aceptación del incremento final | Sin aprobación formal acreditada |
 | Aprobación del acta de cierre administrativo | Sin evidencia formal |
 
@@ -836,7 +838,7 @@ La trazabilidad documental permite relacionar los resultados técnicos, indicado
 
 13. Los riesgos, incidentes, impedimentos y limitaciones identificados se encuentran consolidados como parte de los resultados finales y recomendaciones de continuidad.
 
-14. El escenario ágil alcanza 81,91 % de cumplimiento por SP y 80,00 % por actividades. El Mood Chart final de 4,00/5 y la satisfacción hipotética del 90,00 % ilustran los instrumentos de evaluación.
+14. El escenario ágil alcanza 81,91 % de cumplimiento por SP y 80,00 % por actividades. En los instrumentos de evaluación se presentan dos resultados ilustrativos: 4,00/5 en el Mood Chart final y 90,00 % de satisfacción.
 
 15. Los siete documentos correspondientes a la evaluación final y cierre del proyecto se encuentran elaborados, consolidados y revisados, alcanzando un cumplimiento documental del 100 %.
 

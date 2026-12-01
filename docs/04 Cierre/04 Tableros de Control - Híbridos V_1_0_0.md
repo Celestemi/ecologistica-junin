@@ -113,7 +113,7 @@ La clasificación representa una evaluación interna de control y no constituye 
 | Análisis EVM | Predictivo | 🟡 | Escenario cuantificado. La valorización y los costos reales requieren sustento. |
 | Radiadores de información | Adaptativo | 🟢 | Informe finalizado y revisado. |
 | Evidencias históricas de gestión ágil | Adaptativo | 🔴 | Series históricas auténticas insuficientes. |
-| Aceptación integral RF/RNF | Híbrido | 🟡 | Validaciones técnicas realizadas; aceptación formal no acreditada. |
+| Aceptación integral RF/RNF | Híbrido | 🟡 | Validaciones técnicas realizadas. La aceptación formal requiere evidencia específica. |
 | Documentación de cierre | Híbrido | 🟢 | Siete informes finalizados y revisados. |
 | Cierre administrativo | Híbrido | 🟡 | Acta, satisfacción y transferencia formal no acreditadas. |
 
@@ -137,7 +137,9 @@ En consecuencia, se mantiene un estado general amarillo debido a las limitacione
 
 El modelo presupuestario del proyecto establece un BAC referencial de USD 134.400 y una distribución temporal del valor planificado.
 
-| Fecha de corte | PV del periodo (USD) | PV acumulado (USD) | EV simulado (USD) | AC simulado (USD) | Avance planificado | Avance ganado simulado | Consumo simulado |
+El PV y el avance planificado proceden de la línea base. El EV, el AC, el avance ganado y el consumo corresponden al escenario simulado.
+
+| Fecha de corte | PV del periodo (USD) | PV acumulado (USD) | EV (USD) | AC (USD) | Avance planificado | Avance ganado | Consumo |
 |---|---|---|---|---|---|---|---|
 | 14/09/2026 | 13.440,00 | 13.440,00 | 12.800,00 | 13.100,00 | 10,00 % | 9,52 % | 9,75 % |
 | 12/10/2026 | 40.320,00 | 53.760,00 | 51.200,00 | 52.000,00 | 40,00 % | 38,10 % | 38,69 % |
@@ -317,7 +319,9 @@ La interpretación de los cuadrantes se presenta a continuación:
 
 Un índice igual a 1 representa coincidencia con el desempeño de referencia.
 
-| Corte | SPI simulado | CPI simulado | CSI simulado | Cuadrante |
+Los tres índices del cuadro se calculan a partir del escenario simulado.
+
+| Corte | SPI | CPI | CSI | Cuadrante |
 |---|---|---|---|---|
 | 14/09/2026 | 0,9524 | 0,9771 | 0,9306 | Desfavorable en ambas dimensiones |
 | 12/10/2026 | 0,9524 | 0,9846 | 0,9377 | Desfavorable en ambas dimensiones |
@@ -340,20 +344,22 @@ xychart-beta
 
 La figura y la tabla constituyen la representación equivalente al gráfico de burbujas. La tabla conserva las coordenadas SPI y CPI, el cuadrante y la magnitud CSI correspondiente al tamaño de burbuja. Las líneas presentan, en orden, SPI, CPI, CSI y el valor de referencia 1,00. El CSI se calcula con los cocientes sin redondear. En los primeros cuatro cortes, ambos índices se sitúan por debajo de 1. Al cierre el CPI supera 1 y el SPI permanece por debajo de 1, con un CSI de 0,9929.
 
+El BAC y el PV son referenciales. El EV y el AC son valores simulados, y los indicadores y proyecciones se derivan de ese escenario.
+
 | Indicador al 30/11/2026 | Resultado |
 |---|---|
 | BAC referencial | USD 134.400,00 |
 | PV acumulado | USD 134.400,00 |
-| EV acumulado simulado | USD 131.712,00 |
-| AC acumulado simulado | USD 130.000,00 |
+| EV acumulado | USD 131.712,00 |
+| AC acumulado | USD 130.000,00 |
 | SV | −USD 2.688,00 |
 | CV | +USD 1.712,00 |
 | SPI | 0,98 |
 | CPI | 1,01 |
 | CSI | 0,9929 |
 | Avance planificado | 100,00 % |
-| Avance ganado simulado | 98,00 % |
-| Presupuesto consumido simulado | 96,73 % |
+| Avance ganado | 98,00 % |
+| Presupuesto consumido | 96,73 % |
 | EAC seleccionado (fórmula 3) | USD 132.707,21 |
 | ETC | USD 2.707,21 |
 | VAC | +USD 1.692,79 |
@@ -549,10 +555,10 @@ El proyecto contempla objetivos relacionados con la eficiencia logística y sost
 |---|---|---|---|
 | Reducción de distancia recorrida | ≥15 % | 27,2137–38,8260 % en tres escenarios sintéticos documentados. Medición de campo sin acreditar. | ⚪ |
 | Reducción de emisiones de CO₂ | ≥10 % | 27,2018–38,7933 % de reducción estimada en escenarios sintéticos documentados. Medición operativa sin acreditar. | ⚪ |
-| Cumplimiento de ventanas horarias | ≥90 % | 94,00 % en el ejercicio hipotético. Medición operativa sin acreditar. | ⚪ |
+| Cumplimiento de ventanas horarias | ≥90 % | 94,00 % en el escenario simulado. Medición operativa sin acreditar. | ⚪ |
 | Tiempo de generación de rutas | ≤45 segundos | Máximo en Linux de 5,3258 segundos en escenarios sintéticos | 🟢 |
 | Tiempo de reoptimización | ≤30 segundos | Máximo en Linux de 5,4984 segundos en escenarios sintéticos | 🟢 |
-| Satisfacción de interesados | Según criterio aprobado | 90,00 % en el ejemplo hipotético de cálculo. Encuesta y criterio de aceptación sin acreditar. | ⚪ |
+| Satisfacción de interesados | Según criterio aprobado | 90,00 % en la demostración del método de cálculo. Encuesta y criterio de aceptación sin acreditar. | ⚪ |
 
 Los resultados permiten identificar un desempeño técnico favorable en el motor de optimización, mientras que los indicadores de sostenibilidad operativa presentan limitaciones de medición.
 
@@ -574,7 +580,7 @@ Los indicadores requieren escenarios comparables y condiciones documentadas, inc
 
 Los porcentajes de distancia y CO₂ comparan el optimizador con una línea base secuencial para los mismos pedidos, flota y ventanas. Las tres líneas base geodésicas fueron 432,5683 km, 433,5788 km y 396,3366 km. Estos resultados corresponden al banco de pruebas sintético. [Análisis del Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md)
 
-Como ejemplo separado de cumplimiento de ventanas, 141 entregas hipotéticas a tiempo de un total simulado de 150 representan 94,00 %. El estado operativo permanece en gris. Para ilustrar el cálculo de satisfacción se usa una distribución hipotética de nueve valoraciones favorables sobre diez, equivalente a 90,00 %. La medición real requiere aplicar un instrumento de evaluación y contar con un criterio aprobado.
+Como ejemplo separado de cumplimiento de ventanas, 141 entregas puntuales de un total de 150 en el escenario simulado representan 94,00 %. El estado operativo permanece en gris. El ejemplo de satisfacción considera nueve valoraciones favorables sobre diez, equivalente a 90,00 %. La medición real requiere aplicar un instrumento de evaluación y contar con un criterio aprobado.
 
 ### 4.2. Relación con los objetivos estratégicos
 

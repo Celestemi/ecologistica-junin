@@ -41,14 +41,14 @@ La documentación de gestión correspondiente a la semana 16 se encuentra finali
 
 | Hito | Semana planificada | Fecha planificada de referencia | Fecha de finalización simulada | Situación documentada | Variación simulada |
 |---|---:|---|---|---|---:|
-| Finalización de la primera iteración | 3 | 14/09/2026 | 16/09/2026 | Fecha real no acreditada. | +2 días |
-| Finalización de la segunda iteración | 7 | 12/10/2026 | 15/10/2026 | Fecha real no acreditada. | +3 días |
-| Finalización de la tercera iteración | 11 | 09/11/2026 | 12/11/2026 | Fecha real no acreditada. | +3 días |
+| Finalización de la primera iteración | 3 | 14/09/2026 | 16/09/2026 | Sin evidencia de la fecha real. | +2 días |
+| Finalización de la segunda iteración | 7 | 12/10/2026 | 15/10/2026 | Sin evidencia de la fecha real. | +3 días |
+| Finalización de la tercera iteración | 11 | 09/11/2026 | 12/11/2026 | Sin evidencia de la fecha real. | +3 días |
 | Finalización de la cuarta iteración | 14 | 30/11/2026 | 02/12/2026 | Resultados técnicos disponibles y documentados. | +2 días |
 | Consolidación de informes finales | 16 | 14/12/2026 (referencia simulada) | 14/12/2026 | Documentación finalizada y revisada en el corte técnico. | 0 días |
 | Sustentación final | Según calendario académico | 15/12/2026 (referencia simulada) | 16/12/2026 | Entregables documentales consolidados para su presentación. | +1 día |
 
-Las fechas de referencia de las cuatro iteraciones corresponden a los cortes semanales del modelo presupuestario. El objetivo de cierre del 30/11/2026 también figura en el Acta de Constitución. Para ilustrar los dos últimos hitos se ubica la semana 16 dos semanas después del corte de la semana 14 y se supone una sustentación al día siguiente de la consolidación. Estas fechas ilustran un calendario académico hipotético y las fechas simuladas posteriores al corte son proyecciones del ejercicio. La situación documentada corresponde al corte técnico.
+Las fechas de referencia de las cuatro iteraciones corresponden a los cortes semanales del modelo presupuestario. El objetivo de cierre del 30/11/2026 también figura en el Acta de Constitución. Para ilustrar los dos últimos hitos se ubica la semana 16 dos semanas después del corte de la semana 14 y se supone una sustentación al día siguiente de la consolidación. El calendario del escenario incorpora fechas simuladas. Las fechas posteriores al corte se interpretan como proyecciones. La situación documentada corresponde al corte técnico.
 
 ### 1.3. Limitaciones identificadas y su impacto
 
@@ -90,7 +90,7 @@ El análisis final permitió identificar las siguientes limitaciones:
 - Limitaciones de trazabilidad entre actividades y ruta crítica.
 - Diferencias entre la planificación temporal y las evidencias disponibles de ejecución.
 
-Estas condiciones impiden cuantificar la contribución individual de cada causa histórica. Como hipótesis del escenario, se supone que las revisiones de integración y los ajustes de validación desplazan los hitos de iteración entre dos y tres días. El día adicional para la sustentación ilustra una reprogramación logística. El impacto hipotético consiste en disponer de menos margen para la revisión de cierre. Para controlarlo se propone revisar las dependencias y reservar tiempo para validación antes de fijar las fechas de aceptación.
+Estas condiciones impiden cuantificar la contribución individual de cada causa histórica. El escenario considera, como supuesto de evaluación, que las revisiones de integración y los ajustes de validación desplazan los hitos de iteración entre dos y tres días. El día adicional para la sustentación ilustra una reprogramación logística. En ese escenario se reduce el margen para revisar el cierre. Para controlarlo se propone revisar las dependencias y reservar tiempo para validación antes de fijar las fechas de aceptación.
 
 ### 1.6. Acciones correctivas y preventivas
 
@@ -141,7 +141,7 @@ La reserva de contingencia corresponde al 12 % del subtotal de costos base. Los 
 | Reserva de contingencia | 14.400,00 | 10.000,00 | −4.400,00 | −30,56 % |
 | **Total** | **134.400,00** | **130.000,00** | **−4.400,00** | **−3,27 %** |
 
-Para ilustrar el desglose del AC acumulado se imputa el 100 % de cada partida base, por USD 120.000,00 en total, antes de utilizar la reserva. Esta distribución hipotética aplica el supuesto del Reporte de Estado. El consumo simulado asciende a USD 10.000,00 (69,44 % de la reserva inicial) y deja USD 4.400,00 (30,56 %) disponibles. La imputación real por componente y el uso real de la reserva requieren registros sustentados.
+Para ilustrar el desglose del AC acumulado se imputa el 100 % de cada partida base, por USD 120.000,00 en total, antes de utilizar la reserva. La distribución se basa en el supuesto de imputación del Reporte de Estado. El consumo simulado asciende a USD 10.000,00 (69,44 % de la reserva inicial) y deja USD 4.400,00 (30,56 %) disponibles. La imputación real por componente y el uso real de la reserva requieren registros sustentados.
 
 ### 2.4. Cálculo de la variación económica
 
@@ -169,7 +169,9 @@ Un CV positivo representa un desempeño favorable respecto al costo del trabajo 
 
 Para cada fecha de corte se toma el PV referencial como importe planificado y se calcula la desviación presupuestaria simulada como AC − PV. La desviación presupuestaria porcentual divide AC − PV entre PV. Se calcula además SV = EV − PV, con porcentaje respecto al PV, y CV = EV − AC, con porcentaje respecto al EV. Los índices son SPI = EV / PV y CPI = EV / AC. Los cálculos usan los importes originales y el redondeo se aplica al presentar los resultados.
 
-| Corte | PV (USD) | EV simulado (USD) | AC simulado (USD) | SV (USD) | SV / PV | AC − PV (USD) | (AC − PV) / PV | CV (USD) | CV / EV | SPI | CPI |
+El PV es referencial. El EV, el AC y sus indicadores corresponden al escenario simulado.
+
+| Corte | PV (USD) | EV (USD) | AC (USD) | SV (USD) | SV / PV | AC − PV (USD) | (AC − PV) / PV | CV (USD) | CV / EV | SPI | CPI |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 14/09/2026 | 13.440,00 | 12.800,00 | 13.100,00 | −640,00 | −4,76 % | −340,00 | −2,53 % | −300,00 | −2,34 % | 0,95 | 0,98 |
 | 12/10/2026 | 53.760,00 | 51.200,00 | 52.000,00 | −2.560,00 | −4,76 % | −1.760,00 | −3,27 % | −800,00 | −1,56 % | 0,95 | 0,98 |
@@ -354,24 +356,26 @@ Las acciones ejecutadas se encuentran respaldadas por los resultados técnicos d
 | Aceptación integral | Sin acreditación formal suficiente. | Limitación documentada. | Alta |
 | Documentación de cierre | Siete informes consolidados. | Finalizada y revisada. | Completada |
 
+El consolidado utiliza el BAC y el PV referenciales. El EV, el AC, sus indicadores y las proyecciones corresponden al escenario simulado.
+
 | Indicador económico al 30/11/2026 | Resultado |
 |---|---:|
 | BAC referencial | USD 134.400,00 |
 | PV acumulado | USD 134.400,00 |
-| EV acumulado simulado | USD 131.712,00 |
-| AC acumulado simulado | USD 130.000,00 |
+| EV acumulado | USD 131.712,00 |
+| AC acumulado | USD 130.000,00 |
 | SV | −USD 2.688,00 |
 | CV | +USD 1.712,00 |
 | SPI | 0,98 |
 | CPI | 1,01 |
 | Avance planificado | 100,00 % |
-| Avance ganado simulado | 98,00 % |
+| Avance ganado | 98,00 % |
 | Presupuesto consumido en el escenario | 96,73 % |
 | EAC seleccionado (fórmula 3) | USD 132.707,21 |
 | ETC | USD 2.707,21 |
 | VAC | +USD 1.692,79 |
 | TCPI respecto al BAC | 0,61 |
-| Gasto simulado del último periodo | USD 19.500,00 |
+| Gasto del último periodo | USD 19.500,00 |
 | Costos base | USD 120.000,00 |
 | Reserva inicial | USD 14.400,00 |
 | Reserva consumida bajo el supuesto académico | USD 10.000,00 (69,44 %) |

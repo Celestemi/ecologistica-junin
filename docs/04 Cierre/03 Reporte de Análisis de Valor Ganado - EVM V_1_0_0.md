@@ -21,19 +21,21 @@ El presupuesto establece una distribución temporal del valor planificado (PV) q
 
 El corte económico del 30/11/2026 combina el PV referencial con valores simulados de EV y AC. Los resultados técnicos comprobados tienen fecha de corte del 29/11/2026. La ausencia de registros históricos suficientes de costos y de valorización por paquete de trabajo limita la constatación del desempeño económico real.
 
+El resumen combina la línea base referencial con los indicadores y proyecciones del escenario simulado.
+
 | Indicador | Resultado final |
 | --- | ---: |
 | BAC referencial | USD 134.400,00 |
 | PV referencial | USD 134.400,00 |
-| EV simulado | USD 131.712,00 |
-| AC simulado | USD 130.000,00 |
+| EV | USD 131.712,00 |
+| AC | USD 130.000,00 |
 | SV | USD −2.688,00 |
 | CV | USD 1.712,00 |
 | SPI | 0,98 |
 | CPI | 1,01 |
 | Avance planificado | 100,00 % |
-| Avance ganado simulado | 98,00 % |
-| Gasto simulado | 96,73 % |
+| Avance ganado | 98,00 % |
+| Gasto | 96,73 % |
 | EAC 1 | USD 132.653,06 |
 | EAC 2 | USD 135.360,27 |
 | EAC 3 (seleccionado) | USD 132.707,21 |
@@ -109,11 +111,13 @@ Para el ejercicio presupuestario se considera como corte anterior el 16/11/2026 
 
 Los resultados técnicos disponibles corresponden al 29/11/2026. La diferencia entre ambas fechas de corte se mantiene identificada para evitar interpretaciones incorrectas de los indicadores económicos.
 
+El PV corresponde a la planificación. El EV, el AC y los indicadores derivados pertenecen al escenario simulado.
+
 | Métrica / Indicador | Periodo actual (17/11–30/11) | Acumulado periodo actual | Acumulado periodo anterior |
 | --- | ---: | ---: | ---: |
 | PV referencial | USD 22.400,00 | USD 134.400,00 | USD 112.000,00 |
-| EV simulado | USD 22.712,00 | USD 131.712,00 | USD 109.000,00 |
-| AC simulado | USD 19.500,00 | USD 130.000,00 | USD 110.500,00 |
+| EV | USD 22.712,00 | USD 131.712,00 | USD 109.000,00 |
+| AC | USD 19.500,00 | USD 130.000,00 | USD 110.500,00 |
 | SV | USD 312,00 | USD −2.688,00 | USD −3.000,00 |
 | CV | USD 3.212,00 | USD 1.712,00 | USD −1.500,00 |
 | SPI | 1,01 | 0,98 | 0,97 |
@@ -129,7 +133,9 @@ $$AC_{periodo} = 130000 - 110500 = 19500$$
 
 El periodo aportó una variación favorable de cronograma de USD 312,00 y una variación favorable de costo de USD 3.212,00 en el escenario simulado.
 
-| Fecha | PV referencial | EV simulado | AC simulado | SV | CV | SPI | CPI |
+Serie por corte del mismo escenario. El PV mantiene su carácter referencial.
+
+| Fecha | PV referencial | EV | AC | SV | CV | SPI | CPI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 14/09/2026 | USD 13.440,00 | USD 12.800,00 | USD 13.100,00 | USD −640,00 | USD −300,00 | 0,95 | 0,98 |
 | 12/10/2026 | USD 53.760,00 | USD 51.200,00 | USD 52.000,00 | USD −2.560,00 | USD −800,00 | 0,95 | 0,98 |
@@ -175,7 +181,7 @@ Los porcentajes de cobertura, las pruebas aprobadas y la cantidad de commits no 
 
 El análisis final identificó que los resultados técnicos disponibles no cuentan con una valorización económica suficiente por paquete de trabajo.
 
-Para el ejercicio académico se utilizan valores acumulados de EV simulados por corte. La valorización económica real por paquete de trabajo permanece sin acreditar.
+El escenario utiliza valores simulados de EV acumulado para cada corte. La valorización económica real por paquete de trabajo permanece sin acreditar.
 
 ### 1.7. Metodología de determinación del costo real (AC)
 
@@ -203,7 +209,7 @@ Este importe constituye una referencia de planificación y no debe interpretarse
 
 La ausencia de registros históricos suficientes de horas efectivas, tarifas y gastos impide determinar un costo real consolidado.
 
-Para el ejercicio académico se utilizan valores acumulados de AC simulados por corte. El AC real permanece sin determinar.
+El escenario utiliza valores simulados de AC acumulado para cada corte. El AC real permanece sin determinar.
 
 ## 2. Porcentajes de Avance Acumulado Respecto al BAC
 
@@ -257,13 +263,17 @@ $$Porcentaje_{gastado} \text{ del periodo} = \frac{19500}{134400} \times 100 \ap
 
 ### 2.4. Comparación de porcentajes acumulados
 
+El avance planificado se obtiene del PV referencial. El avance ganado y el gasto se calculan con el EV y el AC simulados.
+
 | Indicador | Corte anterior | Corte actual | Variación |
 | --- | ---: | ---: | ---: |
 | Avance planificado | 83,33 % | 100,00 % | +16,67 pp |
-| Avance ganado simulado | 81,10 % | 98,00 % | +16,90 pp |
-| Gasto simulado | 82,22 % | 96,73 % | +14,51 pp |
+| Avance ganado | 81,10 % | 98,00 % | +16,90 pp |
+| Gasto | 82,22 % | 96,73 % | +14,51 pp |
 
-| Fecha | Avance planificado | Avance ganado simulado | Gasto simulado |
+Los porcentajes por fecha mantienen la misma base de cálculo.
+
+| Fecha | Avance planificado | Avance ganado | Gasto |
 | --- | ---: | ---: | ---: |
 | 14/09/2026 | 10,00 % | 9,52 % | 9,75 % |
 | 12/10/2026 | 40,00 % | 38,10 % | 38,69 % |
@@ -322,7 +332,7 @@ $$Tolerancia = 134400 \times 0.05 = 6720$$
 | Límite inferior | 127.680,00 |
 | Límite superior | 141.120,00 |
 
-Estos límites constituyen umbrales internos del ejercicio académico y no acreditan aprobación institucional.
+Estos límites se aplican al control interno del escenario. Su aprobación institucional requiere acreditación.
 
 ### 3.6. Acciones correctivas y preventivas
 
@@ -353,7 +363,7 @@ El análisis contempla tres modelos de estimación, diferenciados por las hipót
 
 $$EAC_1 = \frac{BAC}{CPI}$$
 
-Con los valores simulados del corte final:
+Sustitución de los valores del corte final:
 
 $$EAC_1 = \frac{134400}{\frac{131712}{130000}} \approx 132653.06\ \mathrm{USD}$$
 
@@ -363,7 +373,7 @@ $$EAC_1 = \frac{134400}{\frac{131712}{130000}} \approx 132653.06\ \mathrm{USD}$$
 
 $$EAC_2 = \frac{BAC}{CPI \times SPI}$$
 
-Con los valores simulados del corte final:
+Sustitución de los valores del corte final:
 
 $$EAC_2 = \frac{134400}{\frac{131712}{130000} \times \frac{131712}{134400}} \approx 135360.27\ \mathrm{USD}$$
 
@@ -373,7 +383,7 @@ $$EAC_2 = \frac{134400}{\frac{131712}{130000} \times \frac{131712}{134400}} \app
 
 $$EAC_3 = AC + \frac{BAC-EV}{CPI \times SPI}$$
 
-Con los valores simulados del corte final:
+Sustitución de los valores del corte final:
 
 $$EAC_3 = 130000 + \frac{2688}{\frac{131712}{130000} \times \frac{131712}{134400}} \approx 132707.21\ \mathrm{USD}$$
 
@@ -447,6 +457,8 @@ Los indicadores corresponden al escenario académico. El ETC y la VAC se derivan
 
 ## 6. Consolidación del desempeño económico
 
+El consolidado distingue la planificación referencial de las métricas y proyecciones del escenario simulado.
+
 | Indicador | Resultado al cierre | Evaluación |
 |---|---|---|
 | BAC referencial | USD 134.400,00 | Identificado |
@@ -459,14 +471,14 @@ Los indicadores corresponden al escenario académico. El ETC y la VAC se derivan
 | Incremento planificado | 16,67 pp | Calculado |
 | Reserva de contingencia | USD 14.400,00 | Identificada |
 | Tolerancia presupuestaria | USD 6.720,00 | Calculada |
-| EV simulado | USD 131.712,00 | Valor ganado del escenario académico |
-| AC simulado | USD 130.000,00 | Gasto del escenario académico |
+| EV | USD 131.712,00 | Valor ganado del escenario académico |
+| AC | USD 130.000,00 | Gasto del escenario académico |
 | SV | USD −2.688,00 | Rezago respecto al PV |
 | CV | USD 1.712,00 | Variación favorable de costos |
 | SPI | 0,98 | Inferior a 1,00 y superior a 0,95 |
 | CPI | 1,01 | Superior a 1,00 |
-| Avance ganado simulado | 98,00 % | Porcentaje acumulado respecto al BAC |
-| Gasto simulado | 96,73 % | Porcentaje acumulado respecto al BAC |
+| Avance ganado | 98,00 % | Porcentaje acumulado respecto al BAC |
+| Gasto | 96,73 % | Porcentaje acumulado respecto al BAC |
 | EAC 1 | USD 132.653,06 | Continuidad de la eficiencia del costo |
 | EAC 2 | USD 135.360,27 | Desempeño combinado sobre el BAC |
 | EAC 3 (seleccionado) | USD 132.707,21 | AC simulado más proyección del trabajo restante |

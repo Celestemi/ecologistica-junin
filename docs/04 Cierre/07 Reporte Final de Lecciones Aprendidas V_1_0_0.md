@@ -269,20 +269,22 @@ No deben utilizarse los costos logísticos calculados por el producto como susti
 
 La ausencia de información económica real constituye una limitación histórica documentada en el Reporte de Análisis de Valor Ganado — EVM.
 
+El BAC y el PV son referenciales. El EV, el AC y sus indicadores pertenecen al escenario simulado. El EAC expresa una proyección de cierre.
+
 | Indicador al 30/11/2026 | Resultado consolidado |
 | --- | --- |
 | BAC referencial | USD 134.400,00 |
 | PV acumulado | USD 134.400,00 |
-| EV simulado | USD 131.712,00 |
-| AC acumulado simulado | USD 130.000,00 |
+| EV | USD 131.712,00 |
+| AC acumulado | USD 130.000,00 |
 | SV | −USD 2.688,00 |
 | CV | +USD 1.712,00 |
 | SPI | 0,98 |
 | CPI | 1,01 |
 | CSI | 0,9929 |
 | Avance planificado | 100,00 % |
-| Avance ganado simulado | 98,00 % |
-| Presupuesto consumido simulado | 96,73 % |
+| Avance ganado | 98,00 % |
+| Presupuesto consumido | 96,73 % |
 | EAC seleccionado · Fórmula 3 | USD 132.707,21 |
 | ETC | USD 2.707,21 |
 | VAC | +USD 1.692,79 |
@@ -559,12 +561,12 @@ La siguiente matriz consolida los aprendizajes identificados durante la ejecuci�
 | LA-02 | Diferenciar implementación, verificación y aceptación. | Alcance | Alta | Verificaciones técnicas sin aceptación integral acreditada. | Evidencia parcial de revisión por pares, staging y aceptación. | Impide declarar el cumplimiento formal del incremento. | 5/7 agrupadores (71,43 %) en el ejercicio. | Separar implementación, verificación y aceptación mediante criterios de salida por agrupador. |
 | LA-03 | Mantener una matriz única de trazabilidad. | Alcance | Alta | Numeraciones RF y estados de historia requieren conciliación. | Los requisitos, historias y evidencias se registran en artefactos distintos. | Dificulta determinar qué condición se verificó y quién la aceptó. | B-08: 14 casos PostGIS documentados. | Asignar identificadores y vincular RF/RNF, US/EN, prueba, resultado, aceptante y fecha. |
 | LA-04 | Registrar fechas reales y dependencias. | Cronograma | Alta | Fechas reales y dependencias incompletas. | Seguimiento histórico temporal insuficiente. | Limita la medición del atraso y la ruta crítica. | SPI simulado 0,98. Diferencias simuladas de 0 a 3 días por hito. | Registrar inicio, fin, dependencias y cambios aprobados. Calcular días por diferencia de fechas. |
-| LA-05 | Consolidar costos y horas desde el inicio. | Presupuesto | Alta | Presupuesto referencial disponible y conciliación real pendiente. | Horas, obligaciones y costos sin consolidar por paquete. | Limita la acreditación de costos y uso de reserva. | AC y EAC simulados de USD 130.000,00 y USD 132.707,21. | Conciliar horas, costos y valor ganado por periodo. Registrar autorizaciones de contingencia. |
+| LA-05 | Consolidar costos y horas desde el inicio. | Presupuesto | Alta | Presupuesto referencial disponible y conciliación real pendiente. | Horas, obligaciones y costos sin consolidar por paquete. | Limita la acreditación de costos y uso de reserva. | AC del escenario y EAC proyectado de USD 130.000,00 y USD 132.707,21, respectivamente. | Conciliar horas, costos y valor ganado por periodo. Registrar autorizaciones de contingencia. |
 | LA-06 | Utilizar estimaciones históricas comparables. | Estimación | Media | Estimaciones de SP sin serie histórica conciliada. | Cortes y criterios de finalización heterogéneos. | Reduce la comparabilidad de estimaciones. | Velocidad simulada de 19,25 SP por sprint; 0 SP Done en los cortes históricos 1 y 2. | Fijar el compromiso en D0 y registrar cambios, capacidad y aceptación a cada cierre. |
 | LA-07 | Preparar entornos de prueba reproducibles. | Calidad | Alta | PostGIS inicialmente indisponible. | Dependencia de infraestructura de prueba. | Bloqueó verificaciones de integración en el corte anterior. | IMP-010 y 14 casos B-08 aprobados posteriormente. | Preparar entornos aislados y verificar su disponibilidad desde el primer sprint. |
 | LA-08 | Incorporar pruebas negativas y regresiones. | Calidad | Alta | Defectos de autorización, integridad, privacidad y paginación. | Controles y contratos que requerían corrección. | Riesgo de acceso indebido o inconsistencias funcionales. | 442 resultados aprobados por categoría al corte técnico. | Vincular defectos a casos negativos y mantener regresiones reproducibles. |
 | LA-09 | Complementar accesibilidad automatizada con pruebas manuales. | Calidad | Alta | Contraste residual y falta de validación manual con lector de pantalla. | Cobertura parcial de las comprobaciones automatizadas. | La conformidad integral queda por acreditar. | Contraste de 2,45:1 en la nota geodésica. | Probar con lector de pantalla y verificar contraste y navegación antes de la aceptación. |
-| LA-10 | Registrar aceptación y satisfacción de interesados. | Stakeholders | Alta | Sin medición histórica de satisfacción ni aceptación integral. | Ausencia de encuestas y registros suficientes de participación. | Limita la evaluación de utilidad y expectativas. | 9/10 valoraciones favorables en el ejemplo hipotético. | Acordar la escala, registrar participantes y separar satisfacción de aceptación formal. |
+| LA-10 | Registrar aceptación y satisfacción de interesados. | Stakeholders | Alta | Sin medición histórica de satisfacción ni aceptación integral. | Ausencia de encuestas y registros suficientes de participación. | Limita la evaluación de utilidad y expectativas. | 9/10 valoraciones favorables en el ejemplo ilustrativo. | Acordar la escala, registrar participantes y separar satisfacción de aceptación formal. |
 | LA-11 | Mantener evidencia de las respuestas a riesgos. | Riesgos | Alta | Impedimentos técnicos corregidos y riesgos residuales abiertos. | Dependencias de entorno y condiciones de operación no cubiertas. | Persisten riesgos de despliegue, accesibilidad y recuperación. | IMP-010 documentado y TLS público sin acreditar. | Mantener registros de responsables, respuestas y evidencia antes de cerrar cada riesgo. |
 | LA-12 | Validar factibilidad además del rendimiento. | Optimización | Alta | Las rutas deben ser factibles además de rápidas. | Capacidad, jornada y ventanas condicionan la factibilidad. | Un cálculo rápido puede producir recorridos inválidos. | 3/3 escenarios sintéticos factibles con 150 pedidos y 15 vehículos cada uno. | Verificar asignación única y restricciones antes de publicar. Registrar tiempos por entorno. |
 | LA-13 | Medir sostenibilidad con datos operativos comparables. | Sostenibilidad | Alta | Mediciones de campo pendientes. | Faltan jornadas comparables con consumos y entregas registrados. | Limita la acreditación de ahorros reales y puntualidad. | 17,00 % de reducción mensual de CO₂ y 94,00 % de puntualidad en los ejercicios. | Medir distancia, combustible y horarios con las mismas condiciones y documentar factores. |
@@ -819,7 +821,7 @@ La trazabilidad documental permite relacionar las experiencias obtenidas con los
 | Conclusiones finales | Consolidadas |
 | Estado general y cronograma | 🟡 Amarillo |
 | Costos | 🟢 Escenario simulado / ⚪ desempeño real sin acreditar |
-| Aceptación, transferencia y cierre administrativo formal | Sin respaldo formal acreditado |
+| Aceptación, transferencia y cierre administrativo formal | Documentación formal pendiente de acreditación |
 | Estado del documento | Finalizado y revisado |
 
 ### 10.2. Consolidación de los documentos de cierre

@@ -63,7 +63,7 @@ Usar `React.lazy`/`Suspense` para módulos secundarios, CSS cartográfico bajo d
 |---|---|---|---|---|
 | Consultas e índices | Eficiencia, mantenibilidad | Menor procesamiento | Proyecciones, filtros e índices migrados; EXPLAIN en datos sintéticos | No carga productiva. |
 | Paginación | Eficiencia, capacidad | Entrega de datos necesaria | Jornada e historiales paginados | Perfil con volumen operativo pendiente. |
-| Medios | Eficiencia, interacción | Optimización de medios | SVG; comprobantes privados y limitados | No hay banners raster propios que convertir. |
+| Medios | Eficiencia, interacción | Optimización de medios | SVG; comprobantes privados y limitados | La revisión identificó que la conversión de banners raster propios no era aplicable. |
 | Carga diferida | Desempeño, modularidad | Menor descarga inicial | Pantallas y CSS cartográfico bajo demanda | La precarga offline consume bytes adicionales. |
 | Dependencias | Mantenibilidad, seguridad | Eficiencia de recursos | Runtime/dev separados; imagen sin paquetes geográficos innecesarios | SCA puntual no garantiza ausencia futura de avisos. |
 | Solicitudes/cómputo | Desempeño, fiabilidad | Eficiencia energética | AbortController, WebSocket, OSRM Table y worker | No energía medida ni prueba de carga hostil. |

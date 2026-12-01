@@ -338,7 +338,7 @@ Verificación técnica posterior, 29/11/2026: US-001 a US-018 cuentan con prueba
   * **Escenario 2 (Ruta Infeliz):** Periodo sin registros
     * **Dado** que se selecciona un rango de fechas sin rutas ejecutadas u optimizadas,
     * **Cuando** el Gerente consulta el dashboard,
-    * **Entonces** el sistema debe informar la ausencia de datos para ese rango sin mostrar valores inventados o errores de división por cero.
+    * **Entonces** el sistema debe indicar que ese rango carece de datos y omitir los valores y los cálculos que impliquen división por cero.
 
 ---
 

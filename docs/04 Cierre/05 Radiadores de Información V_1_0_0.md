@@ -562,17 +562,17 @@ La ausencia de mediciones históricas se encuentra identificada como una oportun
 
 ### 4.4. Mood Chart ilustrativo
 
-La siguiente matriz corresponde al ejercicio metodológico incluido en la documentación y utiliza roles ficticios.
+La matriz presenta valoraciones ilustrativas asignadas a roles de referencia para mostrar el método de evaluación.
 
-| Rol ficticio | Iteración 1 | Iteración 2 | Iteración 3 | Iteración final |
+| Rol de referencia | Iteración 1 | Iteración 2 | Iteración 3 | Iteración final |
 |---|---:|---:|---:|---:|
 | PM del ejemplo | 3 | 3 | 4 | 4 |
 | Backend del ejemplo | 3 | 2 | 3 | 4 |
 | Frontend del ejemplo | 3 | 3 | 4 | 4 |
 | QA/DevOps del ejemplo | 2 | 2 | 3 | 4 |
-| **Promedio ilustrativo** | **2,75** | **2,50** | **3,50** | **4,00** |
+| **Promedio** | **2,75** | **2,50** | **3,50** | **4,00** |
 
-**Figura 6. Evolución ilustrativa del estado de ánimo**
+**Figura 6. Evolución del estado de ánimo en el ejemplo**
 
 ```mermaid
 xychart-beta
@@ -584,7 +584,7 @@ xychart-beta
 
 ### 4.5. Análisis del ejercicio ilustrativo
 
-| Indicador | Resultado ilustrativo |
+| Indicador | Resultado del ejemplo |
 |---|---:|
 | Sprint 1 | 2,75/5 |
 | Sprint 2 | 2,50/5 |
@@ -605,9 +605,7 @@ $$Promedio = \frac{2.75+2.50+3.50+4.00}{4} = 3.1875$$
 
 El ejercicio presenta una disminución durante la segunda iteración y una recuperación progresiva en las siguientes.
 
-Una posible explicación hipotética sería el incremento de la carga de trabajo durante la integración de componentes y su posterior reducción mediante mejoras en la coordinación.
-
-Esta explicación no corresponde a testimonios reales del equipo.
+El ejemplo permite explorar cómo un aumento de la carga de trabajo durante la integración y una coordinación posterior más eficaz podrían afectar las valoraciones. Esta interpretación es ilustrativa y carece de testimonios del equipo que la corroboren.
 
 Los resultados permiten demostrar la interpretación metodológica del radiador y la importancia de evaluar periódicamente la percepción de los integrantes.
 

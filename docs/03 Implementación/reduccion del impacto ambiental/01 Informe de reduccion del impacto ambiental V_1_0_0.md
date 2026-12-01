@@ -85,7 +85,7 @@ La segunda corrida fría del dashboard detectó contraste de 2,45:1 frente al m�
 
 ## 5. Impacto ambiental y eficiencia energética
 
-La estimación usa la fórmula didáctica de la consigna, con unidades decimales coherentes: `g CO₂e/visita = bytes transferidos / 10⁹ × 0,815 kWh/GB × 442 g CO₂e/kWh`. Los factores son supuestos fijos de comparación, no mediciones del centro de datos ni de la red eléctrica peruana. El cálculo lineal no constituye implementación certificada de SWDM v4 ni una puntuación SCI. No incluye energía embebida, hardware, intensidad regional ni todas las interacciones de sesión.
+La estimación usa la fórmula didáctica de la consigna, con unidades decimales coherentes: `g CO₂e/visita = bytes transferidos / 10⁹ × 0,815 kWh/GB × 442 g CO₂e/kWh`. La comparación utiliza factores de referencia constantes. La estimación carece de mediciones del centro de datos o de la red eléctrica peruana. El cálculo lineal no constituye implementación certificada de SWDM v4 ni una puntuación SCI. No incluye energía embebida, hardware, intensidad regional ni todas las interacciones de sesión.
 
 La unidad funcional es una navegación fría al ingreso. El peso corresponde a la auditoría de transferencia de Lighthouse. La variación del CO₂e estimado deriva matemáticamente de esos bytes; no demuestra una variación equivalente de energía real. No se proyectan visitas anuales inexistentes ni compensaciones forestales realizadas.
 
