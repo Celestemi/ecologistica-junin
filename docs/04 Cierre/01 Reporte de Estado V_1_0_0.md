@@ -20,13 +20,13 @@ Las limitaciones relacionadas con la aceptación integral de los requisitos, la 
 
 | Dimensión | Estado | Justificación |
 |---|---|---|
-| Alcance | Amarillo | Funcionalidades verificadas técnicamente; aceptación integral no acreditada. |
-| Cronograma | Amarillo | Desviaciones temporales no cuantificadas. |
-| Costos | Gris | No se dispone de registros suficientes para determinar el desempeño económico. |
-| Calidad | Verde | Resultados favorables en pruebas automatizadas y análisis estático. |
-| Riesgos | Amarillo | Riesgos residuales identificados y documentados. |
-| Documentación de cierre | Verde | Informes de gestión finalizados y revisados. |
-| Cierre administrativo | Amarillo | Aceptación formal no acreditada. |
+| Alcance | 🟡 Amarillo | Funcionalidades verificadas técnicamente; aceptación integral no acreditada. |
+| Cronograma | 🟡 Amarillo | Desviaciones temporales no cuantificadas. |
+| Costos | ⚪ Gris | No se dispone de registros suficientes para determinar el desempeño económico. |
+| Calidad | 🟢 Verde | Resultados favorables en pruebas automatizadas y análisis estático. |
+| Riesgos | 🟡 Amarillo | Riesgos residuales identificados y documentados. |
+| Documentación de cierre | 🟢 Verde | Informes de gestión finalizados y revisados. |
+| Cierre administrativo | 🟡 Amarillo | Aceptación formal no acreditada. |
 
 **Estado general del proyecto:** Amarillo — desempeño técnico favorable y documentación finalizada, con limitaciones de aceptación formal y validación operativa.
 
