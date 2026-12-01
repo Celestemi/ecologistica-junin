@@ -4,7 +4,8 @@
 
 - **Proyecto:** EcoLogística Junín — EcoLogística Huancayo.
 - **Periodo reportado:** Evaluación final y cierre del proyecto — Semana 16.
-- **Fecha de corte:** 29/11/2026.
+- **Fecha de corte técnico:** 29/11/2026.
+- **Fecha de corte del escenario económico simulado:** 30/11/2026.
 - **Versión:** 1.1.1.
 - **Estado del documento:** Finalizado y revisado.
 
@@ -12,17 +13,17 @@
 
 El presente reporte tiene como finalidad analizar las diferencias entre los resultados planificados y los resultados obtenidos durante la ejecución del proyecto EcoLogística Junín, considerando las dimensiones de cronograma, costos y calidad.
 
-Al cierre del periodo evaluado, se identifican resultados favorables en los indicadores técnicos de calidad, mientras que las dimensiones de cronograma y costos presentan limitaciones de información que impiden determinar cuantitativamente sus desviaciones.
+Los indicadores técnicos de calidad al 29/11/2026 presentan resultados favorables. En el escenario académico al 30/11/2026, el avance ganado fue de 98,00 % frente al 100,00 % planificado, con un SV de −USD 2.688,00 y un SPI de 0,98. El gasto simulado representó el 96,73 % del BAC, con un CV de +USD 1.712,00 y un CPI de 1,01. La estimación seleccionada proyecta un costo de USD 132.707,21 y una VAC favorable de USD 1.692,79.
 
 La documentación de gestión correspondiente a la semana 16 se encuentra finalizada, consolidada y revisada, incorporando los resultados obtenidos, las causas identificadas y las recomendaciones derivadas del análisis de variaciones.
 
 | Dimensión | Estado | Interpretación |
 |---|---|---|
-| Cronograma | 🟡 Amarillo | Desviaciones temporales no cuantificadas debido a limitaciones de los registros históricos. |
-| Costos | ⚪ Gris | Información insuficiente para calcular la variación económica. |
+| Cronograma | 🟡 Amarillo | El SPI simulado de 0,98 indica rezago en valor ganado y supera el umbral de alerta de 0,95. Las desviaciones históricas en días siguen sin acreditarse. |
+| Costos | 🟢 Verde (escenario simulado) / ⚪ Gris (desempeño real) | El CPI simulado de 1,01 y el EAC dentro de la tolerancia de ±5 % respaldan la evaluación del escenario. La evaluación real requiere registros económicos consolidados. |
 | Calidad | 🟢 Verde | Se superan los umbrales principales de cobertura establecidos. |
 | Documentación de cierre | 🟢 Verde | Informes de gestión finalizados y revisados. |
-| Estado general | 🟡 Amarillo | Desempeño técnico favorable, con limitaciones económicas y de aceptación formal. |
+| Estado general | 🟡 Amarillo | Desempeño técnico favorable, con limitaciones de conciliación económica, aceptación formal y validación operativa. |
 
 ## 1. Variación de Cronograma
 
@@ -32,24 +33,22 @@ La documentación de gestión correspondiente a la semana 16 se encuentra finali
 |---|---|
 | Resultados planificados | El Acta de Constitución establece cuatro iteraciones con hitos en las semanas 3, 7, 11 y 14. Se contempla la implementación del MVP, ejecución de pruebas, documentación y sustentación final. |
 | Resultados reales | Se ejecutaron pruebas técnicas y correcciones relacionadas con autorización, integridad, privacidad y paginación. Se verificaron tres escenarios sintéticos de 150 pedidos y 15 vehículos por escenario, además de la recuperación y persistencia de información al 29/11/2026. Los informes de cierre se encuentran finalizados y revisados. |
-| Variación obtenida | Se identifica una diferencia cualitativa entre el estado de cierre planificado y los resultados acreditados. Las limitaciones corresponden a la aceptación integral, validación operativa y formalización administrativa. |
+| Variación obtenida | El escenario acumula un rezago valorizado de USD 2.688,00, equivalente a 2,00 puntos porcentuales del BAC al cierre. Las fechas simuladas ilustran desviaciones por hito. Las limitaciones de aceptación integral, validación operativa y formalización administrativa se mantienen documentadas. |
 | Causa raíz | Restricciones previas de infraestructura, limitaciones de validación operativa y ausencia de registros históricos consolidados de fechas reales y dependencias. |
 | Respuesta planificada | Incorporar mecanismos de seguimiento temporal, trazabilidad de actividades y aceptación formal como recomendaciones para la continuidad del producto y futuros proyectos. |
 
 ### 1.2. Seguimiento de hitos
 
-| Hito | Semana planificada | Situación al cierre | Variación temporal |
-|---|---:|---|---|
-| Finalización de la primera iteración | 3 | Fecha real no acreditada. | No determinada. |
-| Finalización de la segunda iteración | 7 | Fecha real no acreditada. | No determinada. |
-| Finalización de la tercera iteración | 11 | Fecha real no acreditada. | No determinada. |
-| Finalización de la cuarta iteración | 14 | Resultados técnicos disponibles y documentados. | No determinada. |
-| Consolidación de informes finales | 16 | Documentación finalizada y revisada. | No determinada. |
-| Sustentación final | Según calendario académico | Entregables documentales consolidados para su presentación. | No determinada. |
+| Hito | Semana planificada | Fecha planificada de referencia | Fecha de finalización simulada | Situación documentada | Variación simulada |
+|---|---:|---|---|---|---:|
+| Finalización de la primera iteración | 3 | 14/09/2026 | 16/09/2026 | Fecha real no acreditada. | +2 días |
+| Finalización de la segunda iteración | 7 | 12/10/2026 | 15/10/2026 | Fecha real no acreditada. | +3 días |
+| Finalización de la tercera iteración | 11 | 09/11/2026 | 12/11/2026 | Fecha real no acreditada. | +3 días |
+| Finalización de la cuarta iteración | 14 | 30/11/2026 | 02/12/2026 | Resultados técnicos disponibles y documentados. | +2 días |
+| Consolidación de informes finales | 16 | 14/12/2026 (referencia simulada) | 14/12/2026 | Documentación finalizada y revisada en el corte técnico. | 0 días |
+| Sustentación final | Según calendario académico | 15/12/2026 (referencia simulada) | 16/12/2026 | Entregables documentales consolidados para su presentación. | +1 día |
 
-La existencia de resultados técnicos no acredita por sí sola el cumplimiento de las fechas inicialmente establecidas.
-
-La finalización documental corresponde al estado de los informes de gestión y no implica automáticamente la aceptación formal de todos los requisitos del producto.
+Las fechas de referencia de las cuatro iteraciones corresponden a los cortes semanales del modelo presupuestario. El objetivo de cierre del 30/11/2026 también figura en el Acta de Constitución. Para ilustrar los dos últimos hitos se ubica la semana 16 dos semanas después del corte de la semana 14 y se supone una sustentación al día siguiente de la consolidación. Estas fechas ilustran un calendario académico hipotético y las fechas simuladas posteriores al corte son proyecciones del ejercicio. La situación documentada corresponde al corte técnico.
 
 ### 1.3. Limitaciones identificadas y su impacto
 
@@ -59,7 +58,7 @@ La finalización documental corresponde al estado de los informes de gestión y 
 | Ejecución remota con los últimos cambios | No acreditada. | Limita la validación del entorno remoto. |
 | Configuración definitiva de TLS y secretos | No acreditada. | Limita la preparación para producción. |
 | Validación manual mediante lector de pantalla | Sin evidencia suficiente. | Limita la acreditación integral de accesibilidad. |
-| Información económica | Registros históricos insuficientes. | Impide calcular los indicadores EVM. |
+| Información económica | Registros históricos insuficientes. | Limita la acreditación de los indicadores EVM reales. El ejercicio académico utiliza EV y AC simulados. |
 | Radiadores de información | Informe finalizado y revisado. | Las limitaciones de las evidencias históricas se encuentran documentadas. |
 | Documentación de cierre | Finalizada y revisada. | Permite presentar los entregables de gestión correspondientes a la semana 16. |
 
@@ -75,11 +74,9 @@ Interpretación:
 - Resultado igual a cero: actividad finalizada según lo planificado.
 - Resultado negativo: actividad finalizada anticipadamente.
 
-Al cierre del periodo evaluado, no se dispone de información suficiente para aplicar esta fórmula de manera verificable a todos los hitos del proyecto.
+En la tabla se aplica la fórmula en días calendario a cada par de fechas del escenario. Por ejemplo, el 02/12/2026 menos el 30/11/2026 equivale a +2 días para la cuarta iteración. El rezago valorizado de 2,00 puntos porcentuales se calcula por separado mediante el EVM.
 
-Tampoco se dispone de dependencias y fechas suficientes para determinar el impacto formal sobre la ruta crítica.
-
-Esta limitación se incorpora como resultado del análisis y como aprendizaje para futuros proyectos.
+La acreditación del atraso histórico y el cálculo de la ruta crítica requieren fechas reales y dependencias verificables. Las desviaciones por hito se interpretan individualmente.
 
 ### 1.5. Análisis de causa raíz
 
@@ -93,7 +90,7 @@ El análisis final permitió identificar las siguientes limitaciones:
 - Limitaciones de trazabilidad entre actividades y ruta crítica.
 - Diferencias entre la planificación temporal y las evidencias disponibles de ejecución.
 
-Estas condiciones impiden cuantificar la contribución individual de cada causa sobre la desviación temporal.
+Estas condiciones impiden cuantificar la contribución individual de cada causa histórica. Como hipótesis del escenario, se supone que las revisiones de integración y los ajustes de validación desplazan los hitos de iteración entre dos y tres días. El día adicional para la sustentación ilustra una reprogramación logística. El impacto hipotético consiste en disponer de menos margen para la revisión de cierre. Para controlarlo se propone revisar las dependencias y reservar tiempo para validación antes de fijar las fechas de aceptación.
 
 ### 1.6. Acciones correctivas y preventivas
 
@@ -115,7 +112,7 @@ Los responsables de las acciones futuras se presentan como referencia funcional 
 |---|---|
 | Resultados planificados | Modelo presupuestario estimado de USD 134.400, compuesto por USD 120.000 de costos base y USD 14.400 de contingencia. Se contemplan 3.000 horas de trabajo. |
 | Resultados reales | No se dispone de registros consolidados de horas ejecutadas, tarifas efectivas, facturas, devengos y costos reales por paquete de trabajo. |
-| Variación obtenida | No determinada cuantitativamente debido a la ausencia de costos reales sustentados. |
+| Variación obtenida | En el escenario, el AC acumulado queda USD 4.400,00 por debajo del PV (−3,27 %) y el CV es favorable en USD 1.712,00 (+1,30 % respecto al EV). |
 | Causa raíz | Insuficiencia de registros económicos y falta de evidencia de aprobación formal del presupuesto. |
 | Respuesta planificada | Incorporar mecanismos de control presupuestario, registro de horas efectivas y conciliación de costos como recomendaciones para futuros proyectos y actividades de continuidad. |
 
@@ -136,17 +133,15 @@ La reserva de contingencia corresponde al 12 % del subtotal de costos base. Los 
 
 ### 2.3. Comparación económica por componente
 
-| Componente | Costo planificado (USD) | Costo real | Variación |
-|---|---:|---|---|
-| Recursos humanos | 105.000,00 | No disponible | No determinada |
-| Herramientas y licencias | 4.200,00 | No disponible | No determinada |
-| Infraestructura cloud | 10.800,00 | No disponible | No determinada |
-| Reserva de contingencia | 14.400,00 | Consumo no acreditado | No determinada |
-| **Total** | **134.400,00** | No disponible | No determinada |
+| Componente | Costo planificado (USD) | Costo simulado (USD) | Variación (USD) | Variación porcentual |
+|---|---:|---:|---:|---:|
+| Recursos humanos | 105.000,00 | 105.000,00 | 0,00 | 0,00 % |
+| Herramientas y licencias | 4.200,00 | 4.200,00 | 0,00 | 0,00 % |
+| Infraestructura cloud | 10.800,00 | 10.800,00 | 0,00 | 0,00 % |
+| Reserva de contingencia | 14.400,00 | 10.000,00 | −4.400,00 | −30,56 % |
+| **Total** | **134.400,00** | **130.000,00** | **−4.400,00** | **−3,27 %** |
 
-La ausencia de información económica no constituye evidencia de que los costos reales sean iguales a cero ni de que el proyecto haya cumplido el presupuesto estimado.
-
-Los resultados económicos se presentan conforme a las evidencias disponibles al cierre del periodo.
+Para ilustrar el desglose del AC acumulado se imputa el 100 % de cada partida base, por USD 120.000,00 en total, antes de utilizar la reserva. Esta distribución hipotética aplica el supuesto del Reporte de Estado. El consumo simulado asciende a USD 10.000,00 (69,44 % de la reserva inicial) y deja USD 4.400,00 (30,56 %) disponibles. La imputación real por componente y el uso real de la reserva requieren registros sustentados.
 
 ### 2.4. Cálculo de la variación económica
 
@@ -172,6 +167,28 @@ Donde:
 
 Un CV positivo representa un desempeño favorable respecto al costo del trabajo ejecutado, mientras que un CV negativo indica un desempeño desfavorable.
 
+Para cada fecha de corte se toma el PV referencial como importe planificado y se calcula la desviación presupuestaria simulada como AC − PV. La desviación presupuestaria porcentual divide AC − PV entre PV. Se calcula además SV = EV − PV, con porcentaje respecto al PV, y CV = EV − AC, con porcentaje respecto al EV. Los índices son SPI = EV / PV y CPI = EV / AC. Los cálculos usan los importes originales y el redondeo se aplica al presentar los resultados.
+
+| Corte | PV (USD) | EV simulado (USD) | AC simulado (USD) | SV (USD) | SV / PV | AC − PV (USD) | (AC − PV) / PV | CV (USD) | CV / EV | SPI | CPI |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14/09/2026 | 13.440,00 | 12.800,00 | 13.100,00 | −640,00 | −4,76 % | −340,00 | −2,53 % | −300,00 | −2,34 % | 0,95 | 0,98 |
+| 12/10/2026 | 53.760,00 | 51.200,00 | 52.000,00 | −2.560,00 | −4,76 % | −1.760,00 | −3,27 % | −800,00 | −1,56 % | 0,95 | 0,98 |
+| 09/11/2026 | 100.000,00 | 96.000,00 | 97.500,00 | −4.000,00 | −4,00 % | −2.500,00 | −2,50 % | −1.500,00 | −1,56 % | 0,96 | 0,98 |
+| 16/11/2026 | 112.000,00 | 109.000,00 | 110.500,00 | −3.000,00 | −2,68 % | −1.500,00 | −1,34 % | −1.500,00 | −1,38 % | 0,97 | 0,99 |
+| 30/11/2026 | 134.400,00 | 131.712,00 | 130.000,00 | −2.688,00 | −2,00 % | −4.400,00 | −3,27 % | +1.712,00 | +1,30 % | 0,98 | 1,01 |
+
+```mermaid
+xychart-beta
+    title "Desviaciones acumuladas del escenario académico"
+    x-axis ["14/09", "12/10", "09/11", "16/11", "30/11"]
+    y-axis "Desviación acumulada (USD)" -5000 --> 2000
+    line [-640, -2560, -4000, -3000, -2688]
+    line [-340, -1760, -2500, -1500, -4400]
+    line [-300, -800, -1500, -1500, 1712]
+```
+
+Las líneas se declaran en el orden SV, desviación presupuestaria (AC − PV) y CV. La desviación presupuestaria fue negativa en los cinco cortes. El CV fue negativo en los primeros cuatro y pasó a positivo al cierre. Del 17/11 al 30/11, el AC aumentó USD 19.500,00 (14,51 % del BAC) y el EV aumentó USD 22.712,00. La diferencia de +USD 3.212,00 en el periodo explica el cambio del CV acumulado de −USD 1.500,00 a +USD 1.712,00.
+
 El análisis correspondiente se encuentra desarrollado en el [Reporte de Análisis de Valor Ganado — EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md).
 
 ### 2.5. Análisis de causa raíz
@@ -191,7 +208,7 @@ El presupuesto estimado no debe utilizarse como sustituto del costo real.
 
 Asimismo, los costos de combustible calculados por la plataforma corresponden a indicadores operativos del producto y no representan costos de desarrollo del proyecto.
 
-La identificación de estas limitaciones constituye un resultado del análisis económico y una lección aprendida para futuros proyectos.
+Como hipótesis académica, se supone que los cuatro primeros cortes concentraron costos antes de reconocer parte del avance valorizado. En el último periodo se supone un mayor reconocimiento de trabajo por dólar gastado, consistente con la recuperación del CV acumulado. El impacto simulado es una proyección de cierre dentro de la tolerancia presupuestaria. Para verificar el desempeño se propone conciliar el avance aceptado y el costo por paquete en cada corte, además de registrar por separado el uso autorizado de la reserva.
 
 ### 2.6. Acciones correctivas y preventivas
 
@@ -327,8 +344,8 @@ Las acciones ejecutadas se encuentran respaldadas por los resultados técnicos d
 
 | Dimensión | Variación identificada | Evaluación final | Prioridad de continuidad |
 |---|---|---|---|
-| Cronograma | Diferencia cualitativa entre el cierre planificado y los resultados acreditados. | Variación no cuantificada. | Alta |
-| Costos | Variación no calculable por falta de registros reales. | Información insuficiente. | Alta |
+| Cronograma | SV simulado de −USD 2.688,00 y SPI de 0,98. | 🟡 Amarillo. Rezago valorizado en el escenario. | Alta |
+| Costos | CV simulado de +USD 1.712,00 y CPI de 1,01. | 🟢 Verde en el escenario. ⚪ Gris para el desempeño real. | Alta |
 | Calidad backend Linux | +7,68 pp en cobertura combinada. | Favorable. | Mantener |
 | Calidad backend Windows | +7,38 pp en cobertura combinada. | Favorable. | Mantener |
 | Calidad frontend | +3,36 pp en cobertura de líneas. | Favorable. | Mantener |
@@ -336,6 +353,31 @@ Las acciones ejecutadas se encuentran respaldadas por los resultados técnicos d
 | Accesibilidad | Limitaciones de validación manual y contraste residual. | Cumplimiento parcial acreditado. | Media |
 | Aceptación integral | Sin acreditación formal suficiente. | Limitación documentada. | Alta |
 | Documentación de cierre | Siete informes consolidados. | Finalizada y revisada. | Completada |
+
+| Indicador económico al 30/11/2026 | Resultado |
+|---|---:|
+| BAC referencial | USD 134.400,00 |
+| PV acumulado | USD 134.400,00 |
+| EV acumulado simulado | USD 131.712,00 |
+| AC acumulado simulado | USD 130.000,00 |
+| SV | −USD 2.688,00 |
+| CV | +USD 1.712,00 |
+| SPI | 0,98 |
+| CPI | 1,01 |
+| Avance planificado | 100,00 % |
+| Avance ganado simulado | 98,00 % |
+| Presupuesto consumido en el escenario | 96,73 % |
+| EAC seleccionado (fórmula 3) | USD 132.707,21 |
+| ETC | USD 2.707,21 |
+| VAC | +USD 1.692,79 |
+| TCPI respecto al BAC | 0,61 |
+| Gasto simulado del último periodo | USD 19.500,00 |
+| Costos base | USD 120.000,00 |
+| Reserva inicial | USD 14.400,00 |
+| Reserva consumida bajo el supuesto académico | USD 10.000,00 (69,44 %) |
+| Reserva disponible bajo el supuesto académico | USD 4.400,00 |
+
+El EAC seleccionado está dentro de la tolerancia referencial de ±5 % (USD 127.680,00 a USD 141.120,00). El ETC es el costo proyectado del trabajo restante y la VAC es la diferencia entre el BAC y el EAC. El TCPI compara el valor presupuestado del trabajo restante con los USD 4.400,00 disponibles respecto al BAC.
 
 La clasificación de prioridades constituye una recomendación para la continuidad operativa y la mejora de futuros proyectos.
 
@@ -351,9 +393,9 @@ La clasificación de prioridades constituye una recomendación para la continuid
 
 5. La aprobación del Quality Gate y los resultados de las auditorías de dependencias y análisis estático constituyen evidencias favorables dentro del alcance técnico evaluado.
 
-6. Respecto al cronograma, la ausencia de fechas reales y dependencias históricas consolidadas impide cuantificar las desviaciones temporales y determinar formalmente la ruta crítica.
+6. El cronograma se mantiene en amarillo. El avance ganado simulado de 98,00 % y el SPI de 0,98 indican rezago en valor presupuestado. La comparación de fechas por hito ilustra diferencias de 0 a 3 días calendario dentro del escenario. La ruta crítica y los atrasos históricos requieren fechas reales y dependencias verificables.
 
-7. En la dimensión económica, el presupuesto referencial constituye una base de planificación, pero la ausencia de registros de costos reales impide determinar sobrecostos, ahorros o consumo de contingencia.
+7. El escenario económico cierra con una variación del costo favorable de USD 1.712,00 y una proyección de USD 132.707,21, inferior al BAC en USD 1.692,79. Bajo el supuesto de imputación completa de los costos base, el consumo simulado de contingencia alcanza el 69,44 %. El estado general continúa en amarillo por las limitaciones de conciliación económica, aceptación formal y validación operativa.
 
 8. Las limitaciones de aceptación formal, seguridad, accesibilidad y validación operativa se encuentran identificadas y documentadas como parte del análisis final.
 

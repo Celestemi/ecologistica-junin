@@ -16,20 +16,22 @@ El tablero de control híbrido integra indicadores predictivos y adaptativos par
 
 Su finalidad consiste en proporcionar información relevante, verificable y accionable para la toma de decisiones, evitando la saturación de indicadores mediante el principio Less is More.
 
-El presente tablero consolida los resultados obtenidos durante la ejecución del proyecto, las evidencias técnicas disponibles, los indicadores presupuestarios referenciales y las limitaciones identificadas durante el cierre.
+El presente tablero consolida los resultados obtenidos durante la ejecución del proyecto, las evidencias técnicas disponibles, los indicadores presupuestarios referenciales, los escenarios académicos económico y ágil, y las limitaciones identificadas durante el cierre.
 
 | Dimensión | Indicador principal | Resultado | Estado |
 |---|---|---|---|
 | Alcance | Aceptación integral RF/RNF | Validación técnica favorable; aceptación formal no acreditada | 🟡 |
-| Cronograma | Cumplimiento de hitos | Desviación temporal no cuantificada | 🟡 |
-| Costos | BAC referencial | USD 134.400 | ⚪ |
-| Valor ganado | SPI y CPI | No calculables con los registros disponibles | 🔴 |
+| Cronograma | SPI y avance valorizado | 0,98 y 98,00 % ganado frente al 100,00 % planificado en el escenario | 🟡 |
+| Costos simulados | CPI y presupuesto consumido | 1,01 y 96,73 % del BAC | 🟢 |
+| Costos reales | Conciliación económica | Registros insuficientes para acreditar el desempeño real | ⚪ |
+| Valor ganado simulado | SV y CV | −USD 2.688,00 y +USD 1.712,00 | 🟡 |
+| Gestión ágil | Flujo y cumplimiento | Métricas de cuatro sprints en el escenario académico. Registros históricos parciales | 🟡 |
 | Calidad backend | Cobertura combinada Linux | 87,68 % | 🟢 |
 | Calidad frontend | Cobertura de líneas | 83,36 % | 🟢 |
 | Integración | Pruebas E2E | 87/87 | 🟢 |
 | Seguridad | Validación técnica | Favorable, con avisos contextuales residuales | 🟡 |
 | Documentación de cierre | Siete informes de gestión | Finalizados y revisados | 🟢 |
-| Cierre administrativo | Acta y satisfacción | Sin acreditación formal suficiente | 🔴 |
+| Cierre administrativo | Acta y satisfacción | Sin acreditación formal suficiente | 🟡 |
 
 **Estado general del proyecto: 🟡 Amarillo — desempeño técnico favorable y documentación finalizada, con limitaciones económicas, operativas y de aceptación formal.**
 
@@ -68,9 +70,9 @@ Se evita utilizar indicadores de actividad, como cantidad de commits, como susti
 | Indicador | Fuente | Frecuencia de referencia | Responsable de referencia |
 |---|---|---|---|
 | Estado general RAG | Reporte de Estado | Diaria durante el cierre | Project Manager |
-| PV, EV y AC | Presupuesto y registros económicos | Semanal y por corte | Project Manager |
+| PV, EV y AC | Presupuesto y escenario académico del EVM | Semanal y por corte | Project Manager |
 | SPI, CPI y CSI | Reporte EVM | Semanal y por corte | Project Manager |
-| Avance y flujo de trabajo | Jira | Diaria | Equipo del proyecto |
+| Avance y flujo de trabajo | Jira para registros históricos y tabla base para el ejercicio simulado | Diaria | Equipo del proyecto |
 | Pruebas automatizadas | Reportes de ejecución | Por incremento o cambio relevante | Equipo técnico |
 | Cobertura de código | Pytest, Vitest y SonarQube | Por ejecución de pruebas | Equipo técnico |
 | Seguridad | SonarQube, Bandit, npm y pip | Por cambio relevante | Equipo técnico |
@@ -105,14 +107,15 @@ La clasificación representa una evaluación interna de control y no constituye 
 | Integración frontend-backend | Adaptativo | 🟢 | 87/87 pruebas E2E aprobadas en tres navegadores. |
 | Seguridad e integridad | Híbrido | 🟡 | Controles técnicos verificados; diez avisos contextuales identificados. |
 | Accesibilidad | Híbrido | 🟡 | Resultados automatizados favorables, con limitaciones de contraste y validación manual. |
-| Cronograma | Predictivo | 🟡 | Desviación temporal no cuantificada. |
-| Presupuesto | Predictivo | ⚪ | Modelo referencial disponible, sin costos reales ni aprobación presupuestaria acreditada. |
-| Análisis EVM | Predictivo | 🔴 | PV referencial disponible; EV y AC no acreditados. |
+| Cronograma | Predictivo | 🟡 | SPI de 0,98 en el escenario, superior a la alerta de 0,95. Atraso histórico en días sin acreditar. |
+| Presupuesto simulado | Predictivo | 🟢 | CPI de 1,01 y EAC dentro de la tolerancia de ±5 % del BAC. |
+| Costos reales | Predictivo | ⚪ | Registros insuficientes para acreditar costos ejecutados. |
+| Análisis EVM | Predictivo | 🟡 | Escenario cuantificado. La valorización y los costos reales requieren sustento. |
 | Radiadores de información | Adaptativo | 🟢 | Informe finalizado y revisado. |
 | Evidencias históricas de gestión ágil | Adaptativo | 🔴 | Series históricas auténticas insuficientes. |
 | Aceptación integral RF/RNF | Híbrido | 🟡 | Validaciones técnicas realizadas; aceptación formal no acreditada. |
 | Documentación de cierre | Híbrido | 🟢 | Siete informes finalizados y revisados. |
-| Cierre administrativo | Híbrido | 🔴 | Acta, satisfacción y transferencia formal no acreditadas. |
+| Cierre administrativo | Híbrido | 🟡 | Acta, satisfacción y transferencia formal no acreditadas. |
 
 El incremento B-08 comprende pruebas relacionadas con MRF-03/MRF-07 y RF-007/RF-008/RF-018. Sus resultados no acreditan por sí solos la aceptación integral de estos requisitos.
 
@@ -134,45 +137,41 @@ En consecuencia, se mantiene un estado general amarillo debido a las limitacione
 
 El modelo presupuestario del proyecto establece un BAC referencial de USD 134.400 y una distribución temporal del valor planificado.
 
-| Fecha de corte | PV del periodo (USD) | PV acumulado (USD) | Avance planificado |
-|---|---:|---:|---:|
-| 14/09/2026 | 13.440 | 13.440 | 10,00 % |
-| 12/10/2026 | 40.320 | 53.760 | 40,00 % |
-| 09/11/2026 | 46.240 | 100.000 | 74,40 % |
-| 16/11/2026 | 12.000 | 112.000 | 83,33 % |
-| 30/11/2026 | 22.400 | 134.400 | 100,00 % |
+| Fecha de corte | PV del periodo (USD) | PV acumulado (USD) | EV simulado (USD) | AC simulado (USD) | Avance planificado | Avance ganado simulado | Consumo simulado |
+|---|---|---|---|---|---|---|---|
+| 14/09/2026 | 13.440,00 | 13.440,00 | 12.800,00 | 13.100,00 | 10,00 % | 9,52 % | 9,75 % |
+| 12/10/2026 | 40.320,00 | 53.760,00 | 51.200,00 | 52.000,00 | 40,00 % | 38,10 % | 38,69 % |
+| 09/11/2026 | 46.240,00 | 100.000,00 | 96.000,00 | 97.500,00 | 74,40 % | 71,43 % | 72,54 % |
+| 16/11/2026 | 12.000,00 | 112.000,00 | 109.000,00 | 110.500,00 | 83,33 % | 81,10 % | 82,22 % |
+| 30/11/2026 | 22.400,00 | 134.400,00 | 131.712,00 | 130.000,00 | 100,00 % | 98,00 % | 96,73 % |
 
-**Figura 1. Curva S del valor planificado referencial**
+**Figura 1. Curva S del valor planificado, ganado y gastado**
 
 ```mermaid
 xychart-beta
-    title "Curva S - Valor planificado acumulado"
+    title "Curva S - Escenario academico"
     x-axis ["Inicio", "14/09", "12/10", "09/11", "16/11", "30/11"]
     y-axis "Valor acumulado (USD)" 0 --> 140000
     line [0, 13440, 53760, 100000, 112000, 134400]
+    line [0, 12800, 51200, 96000, 109000, 131712]
+    line [0, 13100, 52000, 97500, 110500, 130000]
 ```
 
-**Figura 2. Evolución del porcentaje planificado acumulado**
+Las líneas se declaran en el orden PV referencial, EV simulado y AC simulado.
+
+**Figura 2. Avance y consumo presupuestario acumulados**
 
 ```mermaid
 xychart-beta
-    title "Avance planificado acumulado"
+    title "Avance y consumo presupuestario"
     x-axis ["14/09", "12/10", "09/11", "16/11", "30/11"]
-    y-axis "Avance (%)" 0 --> 100
-    line [10, 40, 74.40, 83.33, 100]
+    y-axis "Porcentaje del BAC" 0 --> 100
+    line [10.00, 40.00, 74.40, 83.33, 100.00]
+    line [9.52, 38.10, 71.43, 81.10, 98.00]
+    line [9.75, 38.69, 72.54, 82.22, 96.73]
 ```
 
-**Interpretación:**
-
-El modelo presupuestario establece un avance planificado acumulado del 83,33 % al 16/11/2026 y del 100 % al 30/11/2026.
-
-El último periodo representa un incremento planificado de USD 22.400, equivalente al 16,67 % del BAC referencial.
-
-No se incorporan las curvas EV y AC debido a la ausencia de registros suficientes para acreditar el valor ganado y los costos reales.
-
-Por tanto, los gráficos representan exclusivamente la planificación presupuestaria y no permiten determinar si el proyecto presenta adelanto, retraso, ahorro o sobrecosto.
-
-Esta limitación se encuentra consolidada en el análisis económico final.
+Las líneas muestran el avance planificado, el avance ganado simulado y el consumo simulado del BAC, en ese orden. Entre el 16/11 y el 30/11, el avance planificado pasó de 83,33 % a 100,00 %, el avance ganado de 81,10 % a 98,00 % y el consumo de 82,22 % a 96,73 %. Los porcentajes se calculan dividiendo PV, EV y AC entre el BAC. El avance ganado mide valor presupuestado dentro del escenario.
 
 **Fuentes:**
 
@@ -205,35 +204,91 @@ flowchart LR
     D -->|Defectos identificados| B
 ```
 
-El diagrama representa el flujo conceptual de trabajo y no constituye un CFD histórico.
+El diagrama representa el flujo conceptual. Las revisiones y los Radiadores documentan 20 SP comprometidos y 0 SP registrados como Done para el Sprint 1, y 34 SP comprometidos y 0 SP registrados como Done para el Sprint 2, en sus cortes documentales. Las revisiones de los sprints 3 y 4 acreditan verificaciones técnicas, con cierre global bajo la Definition of Done sin acreditar y sin totales consolidados de SP. Las capturas de Jira sirven como referencia histórica del tablero y sus estados. La información disponible carece de un historial diario de transiciones suficiente para reconstruir el CFD real de 2026.
 
-La construcción de un gráfico de áreas apiladas requiere los siguientes registros:
+**Tabla base de actividades del escenario académico simulado**
 
-- Identificador de cada elemento de trabajo.
-- Fecha de creación.
-- Historial de transiciones.
-- Fecha de ingreso y salida de cada estado.
-- Fecha de finalización.
-- Cantidad diaria de elementos por estado.
+Cada sprint usa seis instantáneas, de D0 a D5, en fechas simuladas de 2026. Todas las actividades se crean y comprometen en D0. Las transiciones se registran al cierre de cada día calendario. Una actividad puede pasar por varios estados el mismo día, en el orden del flujo. El último estado alcanzado determina la instantánea. Cada sprint tiene un conjunto propio y los pendientes de D5 permanecen en su cohorte para el análisis.
 
-| Indicador | Método de obtención | Resultado del análisis |
-|---|---|---|
-| Trabajo en progreso (WIP) | Elementos iniciados y aún no completados. | Sin serie histórica suficiente. |
-| Throughput | Elementos completados por unidad de tiempo. | No determinado. |
-| Cycle Time | Tiempo desde el inicio hasta la finalización. | No determinado. |
-| Lead Time | Tiempo desde la creación hasta la finalización. | No determinado. |
+| ID del ejercicio | Sprint | Actividad | SP | Creación | In Progress | In Review | QA | Done | Estado en D5 |
+|---|---|---|---|---|---|---|---|---|---|
+| SIM-1-01 | 1 | Seguridad y acceso | 5 | 14/09 | 15/09 | 16/09 | 17/09 | 17/09 | Done |
+| SIM-1-02 | 1 | Gestión de flota | 3 | 14/09 | 15/09 | 16/09 | 16/09 | 16/09 | Done |
+| SIM-1-03 | 1 | Restricción de placa | 2 | 14/09 | 16/09 | 17/09 | 17/09 | 18/09 | Done |
+| SIM-1-04 | 1 | Estados de vehículos | 2 | 14/09 | 16/09 | 17/09 | 18/09 | 18/09 | Done |
+| SIM-1-05 | 1 | Importación de pedidos | 5 | 14/09 | 17/09 | 18/09 | 19/09 | 19/09 | Done |
+| SIM-1-06 | 1 | Ventanas horarias | 3 | 14/09 | 18/09 | 19/09 | — | — | In Review |
+| SIM-2-01 | 2 | Geocodificación | 5 | 12/10 | 13/10 | 14/10 | 15/10 | 15/10 | Done |
+| SIM-2-02 | 2 | Optimización sostenible | 13 | 12/10 | 13/10 | 15/10 | 16/10 | 17/10 | Done |
+| SIM-2-03 | 2 | Capacidad y jornada | 5 | 12/10 | 14/10 | 15/10 | 16/10 | 16/10 | Done |
+| SIM-2-04 | 2 | Secuencia y ETA | 3 | 12/10 | 14/10 | 16/10 | 17/10 | 17/10 | Done |
+| SIM-2-05 | 2 | Validación de rendimiento | 8 | 12/10 | 15/10 | 16/10 | 17/10 | — | QA |
+| SIM-3-01 | 3 | Indicadores operativos | 5 | 09/11 | 10/11 | 11/11 | 12/11 | 12/11 | Done |
+| SIM-3-02 | 3 | Seguimiento de entregas | 5 | 09/11 | 10/11 | 11/11 | 12/11 | 13/11 | Done |
+| SIM-3-03 | 3 | Privacidad y permisos | 3 | 09/11 | 11/11 | 12/11 | 13/11 | 13/11 | Done |
+| SIM-3-04 | 3 | Historial paginado | 3 | 09/11 | 11/11 | 12/11 | 13/11 | 14/11 | Done |
+| SIM-3-05 | 3 | Medición de accesibilidad | 2 | 09/11 | 12/11 | 13/11 | 14/11 | — | QA |
+| SIM-3-06 | 3 | Ajustes de integración | 2 | 09/11 | — | — | — | — | To Do |
+| R4-01 | 4 | Actividad R4-01 | 2 | 24/11 | 25/11 | 25/11 | 26/11 | 26/11 | Done |
+| R4-02 | 4 | Actividad R4-02 | 3 | 24/11 | 25/11 | 26/11 | 27/11 | 27/11 | Done |
+| R4-03 | 4 | Actividad R4-03 | 3 | 24/11 | 26/11 | 27/11 | 28/11 | 28/11 | Done |
+| R4-04 | 4 | Actividad R4-04 | 3 | 24/11 | 26/11 | 27/11 | 27/11 | 28/11 | Done |
+| R4-05 | 4 | Actividad R4-05 | 3 | 24/11 | 27/11 | 28/11 | 29/11 | 29/11 | Done |
+| R4-06 | 4 | Actividad R4-06 | 2 | 24/11 | 27/11 | 28/11 | 29/11 | 29/11 | Done |
+| R4-07 | 4 | Actividad R4-07 | 2 | 24/11 | 28/11 | 28/11 | 29/11 | 29/11 | Done |
+| R4-08 | 4 | Actividad R4-08 | 2 | 24/11 | 28/11 | 29/11 | — | — | In Review |
 
-**Interpretación:**
+El ejercicio usa los compromisos documentados de 20 y 34 SP para los sprints 1 y 2 como referencias de planificación. El Sprint 3 supone 20 SP. El Sprint 4 conserva las ocho actividades, 20 SP comprometidos, 18 SP terminados, 2 SP pendientes y WIP de 4 en D3 del ejercicio de Radiadores. La tabla asigna fechas y SP por actividad compatibles con su serie de completados de D0 a D5: 0, 0, 2, 5, 11 y 18 SP. Los identificadores SIM y R4 pertenecen al ejercicio.
 
-El incremento sostenido de elementos en progreso o revisión podría evidenciar acumulación de trabajo y posibles cuellos de botella.
+**Tabla maestra de métricas ágiles simuladas**
 
-Sin embargo, no se dispone de una serie histórica auténtica del proyecto correspondiente a 2026 que permita determinar estas tendencias.
+| Sprint | Ventana simulada D0–D5 | Actividades comprometidas | SP comprometidos | SP completados | Velocidad (SP/sprint) | Cumplimiento SP | Throughput (act./sprint) | Cumplimiento por actividades | WIP D5 | WIP máximo diario | Cycle Time medio (días) | Lead Time medio (días) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sprint 1 | 14/09–19/09/2026 | 6 | 20 | 17 | 17 | 85,00 % | 5 | 83,33 % | 1 | 3 | 1,80 | 3,60 |
+| Sprint 2 | 12/10–17/10/2026 | 5 | 34 | 26 | 26 | 76,47 % | 4 | 80,00 % | 1 | 4 | 2,75 | 4,25 |
+| Sprint 3 | 09/11–14/11/2026 | 6 | 20 | 16 | 16 | 80,00 % | 4 | 66,67 % | 1 | 4 | 2,50 | 4,00 |
+| Sprint 4 | 24/11–29/11/2026 | 8 | 20 | 18 | 18 | 90,00 % | 7 | 87,50 % | 1 | 4 | 1,71 | 4,00 |
 
-Una captura estática de un tablero de 2024 no constituye evidencia suficiente para reconstruir el desempeño del proyecto actual.
+El WIP suma In Progress, In Review y QA. El WIP máximo se calcula con las seis instantáneas diarias. El Throughput cuenta las actividades que llegan a Done y la velocidad suma sus SP. El cumplimiento se calcula por SP y por cantidad de actividades usando en cada caso el compromiso inicial como denominador. El Cycle Time es Done menos In Progress y el Lead Time es Done menos creación. Se promedian en días calendario únicamente las actividades completadas en el sprint.
 
-La ausencia de registros históricos constituye una limitación identificada en el análisis final de gestión adaptativa.
+**Figura 3a. CFD simulado mediante límites acumulados por estado**
 
-**Recomendación de mejora continua:** conservar las exportaciones periódicas de Jira, consolidar las transiciones por fecha y generar diagramas de flujo acumulado durante la ejecución de futuros proyectos.
+| Corte | Fecha simulada | To Do | In Progress | In Review | QA | Done | WIP |
+|---|---|---|---|---|---|---|---|
+| S1 D0 | 14/09 | 6 | 0 | 0 | 0 | 0 | 0 |
+| S1 D3 | 17/09 | 1 | 1 | 1 | 1 | 2 | 3 |
+| S1 D5 | 19/09 | 0 | 0 | 1 | 0 | 5 | 1 |
+| S2 D0 | 12/10 | 5 | 0 | 0 | 0 | 0 | 0 |
+| S2 D3 | 15/10 | 0 | 2 | 2 | 0 | 1 | 4 |
+| S2 D5 | 17/10 | 0 | 0 | 0 | 1 | 4 | 1 |
+| S3 D0 | 09/11 | 6 | 0 | 0 | 0 | 0 | 0 |
+| S3 D3 | 12/11 | 1 | 1 | 2 | 1 | 1 | 4 |
+| S3 D5 | 14/11 | 1 | 0 | 0 | 1 | 4 | 1 |
+| S4 D0 | 24/11 | 8 | 0 | 0 | 0 | 0 | 0 |
+| S4 D3 | 27/11 | 2 | 2 | 1 | 1 | 2 | 4 |
+| S4 D5 | 29/11 | 0 | 0 | 1 | 0 | 7 | 1 |
+
+```mermaid
+xychart-beta
+    title "CFD simulado - Limites acumulados por sprint"
+    x-axis ["S1 D0", "S1 D3", "S1 D5", "S2 D0", "S2 D3", "S2 D5", "S3 D0", "S3 D3", "S3 D5", "S4 D0", "S4 D3", "S4 D5"]
+    y-axis "Actividades" 0 --> 8
+    line [0, 2, 5, 0, 1, 4, 0, 1, 4, 0, 2, 7]
+    line [0, 3, 5, 0, 1, 5, 0, 2, 5, 0, 3, 7]
+    line [0, 4, 6, 0, 3, 5, 0, 4, 5, 0, 4, 8]
+    line [0, 5, 6, 0, 5, 5, 0, 5, 5, 0, 6, 8]
+    line [6, 6, 6, 5, 5, 5, 6, 6, 6, 8, 8, 8]
+```
+
+Las cinco líneas se declaran de abajo hacia arriba acumulando Done, QA, In Review, In Progress y To Do. La diferencia entre líneas adyacentes equivale al número de actividades en el estado correspondiente y la línea superior indica el compromiso en actividades. Cada salto entre sprints reinicia el conteo para su cohorte. El gráfico muestra D0, D3 y D5; los máximos diarios de WIP de la tabla maestra usan también D1, D2 y D4.
+
+El Sprint 4 registra 7 actividades terminadas, 18 SP completados y 1 actividad en revisión al cierre. Su cumplimiento es 90,00 % por SP y 87,50 % por actividades. Los límites del CFD permiten observar la distribución del trabajo simulado por estado. Las tendencias históricas requieren exportaciones de Jira con transiciones fechadas.
+
+**Fuentes del contexto histórico y del ejercicio:**
+
+- [Artefactos Jira](../02%20Planificacion/02%20Artefactos%20Jira%20V_1_0_0.md).
+- [Revisiones de los cuatro sprints](../03%20Implementaci%C3%B3n/).
+- [Radiadores de Información](05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md).
 
 ### 3.3. Relación Costo-Cronograma (SPI vs. CPI con tamaño CSI)
 
@@ -262,25 +317,52 @@ La interpretación de los cuadrantes se presenta a continuación:
 
 Un índice igual a 1 representa coincidencia con el desempeño de referencia.
 
-| Corte | SPI | CPI | CSI |
-|---|---|---|---|
-| 14/09/2026 | No calculable | No calculable | No calculable |
-| 12/10/2026 | No calculable | No calculable | No calculable |
-| 09/11/2026 | No calculable | No calculable | No calculable |
-| 16/11/2026 | No calculable | No calculable | No calculable |
-| 30/11/2026 | No calculable | No calculable | No calculable |
+| Corte | SPI simulado | CPI simulado | CSI simulado | Cuadrante |
+|---|---|---|---|---|
+| 14/09/2026 | 0,9524 | 0,9771 | 0,9306 | Desfavorable en ambas dimensiones |
+| 12/10/2026 | 0,9524 | 0,9846 | 0,9377 | Desfavorable en ambas dimensiones |
+| 09/11/2026 | 0,9600 | 0,9846 | 0,9452 | Desfavorable en ambas dimensiones |
+| 16/11/2026 | 0,9732 | 0,9864 | 0,9600 | Desfavorable en ambas dimensiones |
+| 30/11/2026 | 0,9800 | 1,0132 | 0,9929 | Favorable en costos |
 
-**Interpretación:**
+**Figura 3b. Evolución del SPI, CPI y CSI simulados**
 
-La representación de burbujas requiere valores acreditados de EV y AC correspondientes a cada corte presupuestario.
+```mermaid
+xychart-beta
+    title "Evolucion del SPI, CPI y CSI simulados"
+    x-axis ["14/09", "12/10", "09/11", "16/11", "30/11"]
+    y-axis "Indice" 0.9 --> 1.03
+    line [0.9524, 0.9524, 0.9600, 0.9732, 0.9800]
+    line [0.9771, 0.9846, 0.9846, 0.9864, 1.0132]
+    line [0.9306, 0.9377, 0.9452, 0.9600, 0.9929]
+    line [1, 1, 1, 1, 1]
+```
 
-La ausencia de estos registros impide determinar la posición real del proyecto dentro de los cuadrantes de desempeño.
+La figura y la tabla constituyen la representación equivalente al gráfico de burbujas. La tabla conserva las coordenadas SPI y CPI, el cuadrante y la magnitud CSI correspondiente al tamaño de burbuja. Las líneas presentan, en orden, SPI, CPI, CSI y el valor de referencia 1,00. El CSI se calcula con los cocientes sin redondear. En los primeros cuatro cortes, ambos índices se sitúan por debajo de 1. Al cierre el CPI supera 1 y el SPI permanece por debajo de 1, con un CSI de 0,9929.
 
-No se generan burbujas ficticias ni se asignan índices iguales a cero o uno ante la ausencia de información.
+| Indicador al 30/11/2026 | Resultado |
+|---|---|
+| BAC referencial | USD 134.400,00 |
+| PV acumulado | USD 134.400,00 |
+| EV acumulado simulado | USD 131.712,00 |
+| AC acumulado simulado | USD 130.000,00 |
+| SV | −USD 2.688,00 |
+| CV | +USD 1.712,00 |
+| SPI | 0,98 |
+| CPI | 1,01 |
+| CSI | 0,9929 |
+| Avance planificado | 100,00 % |
+| Avance ganado simulado | 98,00 % |
+| Presupuesto consumido simulado | 96,73 % |
+| EAC seleccionado (fórmula 3) | USD 132.707,21 |
+| ETC | USD 2.707,21 |
+| VAC | +USD 1.692,79 |
+| TCPI respecto al BAC | 0,61 |
+| Reserva inicial | USD 14.400,00 |
+| Reserva consumida bajo el supuesto académico | USD 10.000,00 (69,44 %) |
+| Reserva disponible bajo el supuesto académico | USD 4.400,00 |
 
-El modelo de representación y sus criterios de interpretación se encuentran definidos en el presente informe.
-
-**Recomendación de mejora continua:** incorporar registros económicos por periodo que permitan calcular los índices y representar gráficamente el desempeño combinado del costo y cronograma.
+Se conserva el supuesto de imputar los USD 120.000,00 de costos base antes de cargar la contingencia. De la reserva inicial quedan USD 4.400,00 en el escenario. El EAC seleccionado permanece dentro de la tolerancia de ±5 % del BAC y la VAC favorable proyectada asciende a USD 1.692,79. Los dos primeros SPI se muestran con cuatro decimales para distinguirlos del umbral de alerta de 0,95.
 
 ### 3.4. Medidores de Estado (Gauges) / Gráficos de Barras
 
@@ -431,10 +513,12 @@ La disponibilidad observada del 100 % corresponde exclusivamente a la muestra de
 | Pedidos por escenario | 150 | 150 | 🟢 |
 | Vehículos por escenario | 15 | 15 | 🟢 |
 | Factibilidad | Escenarios factibles | 3/3 | 🟢 |
-| Tiempo máximo de generación | ≤45 s | 5,3258 s | 🟢 |
-| Tiempo máximo de reoptimización | ≤30 s | 5,4984 s | 🟢 |
+| Tiempo máximo de generación — Linux | ≤45 s | 5,3258 s | 🟢 |
+| Tiempo máximo de generación — Windows | ≤45 s | 5,4010 s | 🟢 |
+| Tiempo máximo de reoptimización — Linux | ≤30 s | 5,4984 s | 🟢 |
+| Tiempo máximo de reoptimización — Windows | ≤30 s | 7,8388 s | 🟢 |
 
-**Figura 8. Tiempos máximos de optimización frente a los límites establecidos**
+**Figura 8. Tiempos máximos en Linux frente a los límites establecidos**
 
 ```mermaid
 xychart-beta
@@ -461,14 +545,14 @@ Los resultados corresponden a las condiciones técnicas evaluadas y no acreditan
 
 El proyecto contempla objetivos relacionados con la eficiencia logística y sostenibilidad de las operaciones de última milla.
 
-| Indicador estratégico | Meta de referencia | Resultado acreditado | Estado |
+| Indicador estratégico | Meta de referencia | Resultado documentado o simulado | Estado |
 |---|---|---|---|
-| Reducción de distancia recorrida | ≥15 % | Sin comparación operativa suficiente | ⚪ |
-| Reducción de emisiones de CO₂ | ≥10 % | Sin medición operativa mensual acreditada | ⚪ |
-| Cumplimiento de ventanas horarias | ≥90 % | Sin indicador operativo consolidado | ⚪ |
-| Tiempo de generación de rutas | ≤45 segundos | Máximo de 5,3258 segundos en escenarios sintéticos | 🟢 |
-| Tiempo de reoptimización | ≤30 segundos | Máximo de 5,4984 segundos en escenarios sintéticos | 🟢 |
-| Satisfacción de interesados | Según criterio aprobado | Sin encuesta acreditada | ⚪ |
+| Reducción de distancia recorrida | ≥15 % | 27,2137–38,8260 % en tres escenarios sintéticos documentados. Medición de campo sin acreditar. | ⚪ |
+| Reducción de emisiones de CO₂ | ≥10 % | 27,2018–38,7933 % de reducción estimada en escenarios sintéticos documentados. Medición operativa sin acreditar. | ⚪ |
+| Cumplimiento de ventanas horarias | ≥90 % | 94,00 % en el ejercicio hipotético. Medición operativa sin acreditar. | ⚪ |
+| Tiempo de generación de rutas | ≤45 segundos | Máximo en Linux de 5,3258 segundos en escenarios sintéticos | 🟢 |
+| Tiempo de reoptimización | ≤30 segundos | Máximo en Linux de 5,4984 segundos en escenarios sintéticos | 🟢 |
+| Satisfacción de interesados | Según criterio aprobado | 90,00 % en el ejemplo hipotético de cálculo. Encuesta y criterio de aceptación sin acreditar. | ⚪ |
 
 Los resultados permiten identificar un desempeño técnico favorable en el motor de optimización, mientras que los indicadores de sostenibilidad operativa presentan limitaciones de medición.
 
@@ -488,7 +572,9 @@ $$Cumplimiento = \frac{Entregas\ dentro\ del\ horario}{Entregas\ evaluadas} \tim
 
 Los indicadores requieren escenarios comparables y condiciones documentadas, incluyendo los supuestos de operación y factores de emisión utilizados.
 
-Los resultados sintéticos no deben presentarse como ahorros operativos reales de la organización beneficiaria.
+Los porcentajes de distancia y CO₂ comparan el optimizador con una línea base secuencial para los mismos pedidos, flota y ventanas. Las tres líneas base geodésicas fueron 432,5683 km, 433,5788 km y 396,3366 km. Estos resultados corresponden al banco de pruebas sintético. [Análisis del Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md)
+
+Como ejemplo separado de cumplimiento de ventanas, 141 entregas hipotéticas a tiempo de un total simulado de 150 representan 94,00 %. El estado operativo permanece en gris. Para ilustrar el cálculo de satisfacción se usa una distribución hipotética de nueve valoraciones favorables sobre diez, equivalente a 90,00 %. La medición real requiere aplicar un instrumento de evaluación y contar con un criterio aprobado.
 
 ### 4.2. Relación con los objetivos estratégicos
 
@@ -551,14 +637,15 @@ La documentación final de gestión se encuentra consolidada y revisada.
 | Disponibilidad local | 100 % durante la muestra evaluada | 🟢 |
 | Seguridad | Resultados favorables con hallazgos residuales | 🟡 |
 | Accesibilidad | Resultados automatizados favorables con limitaciones identificadas | 🟡 |
-| Cronograma | Desviación temporal no cuantificada | 🟡 |
-| Presupuesto | BAC referencial de USD 134.400 | ⚪ |
-| EVM | Indicadores no calculables con los registros disponibles | 🔴 |
-| Gestión adaptativa | Evidencias históricas insuficientes | 🔴 |
+| Cronograma | SPI simulado de 0,98 y brecha de 2,00 pp respecto al avance planificado | 🟡 |
+| Presupuesto simulado | CPI de 1,01, consumo de 96,73 % y VAC de +USD 1.692,79 | 🟢 |
+| Costos reales | Conciliación económica sin acreditar | ⚪ |
+| EVM | Escenario consolidado con cinco cortes | 🟡 |
+| Gestión adaptativa | Métricas simuladas en cuatro sprints y registros históricos parciales | 🟡 |
 | Sostenibilidad operativa | Resultados de campo no acreditados | ⚪ |
 | Aceptación integral | Sin acreditación formal suficiente | 🟡 |
 | Documentación de cierre | Siete informes finalizados y revisados | 🟢 |
-| Cierre administrativo | Formalización no acreditada | 🔴 |
+| Cierre administrativo | Formalización no acreditada | 🟡 |
 
 **Estado general consolidado: 🟡 Amarillo.**
 
@@ -578,15 +665,15 @@ El estado general representa el desempeño integral del proyecto considerando la
 
 6. SonarQube reportó una cobertura global del 85,2 %, una cobertura de código nuevo del 87,0 % y un Quality Gate aprobado.
 
-7. El motor de optimización presentó un tiempo máximo de generación de rutas de 5,3258 segundos y un tiempo máximo de reoptimización de 5,4984 segundos, ambos inferiores a los límites establecidos.
+7. El motor de optimización presentó en Linux un tiempo máximo de generación de rutas de 5,3258 segundos y un tiempo máximo de reoptimización de 5,4984 segundos, ambos inferiores a los límites establecidos.
 
 8. La disponibilidad observada durante la ejecución local fue del 100 %, con 1.128 solicitudes y cero errores dentro del periodo evaluado.
 
-9. En la dimensión predictiva, se dispone de un BAC referencial de USD 134.400 y una distribución temporal del valor planificado.
+9. La curva S integra PV referencial, EV simulado y AC simulado. El escenario alcanza 98,00 % de avance ganado y 96,73 % de consumo sobre un BAC referencial de USD 134.400,00.
 
-10. La ausencia de registros suficientes de EV y AC impide determinar cuantitativamente los indicadores SPI, CPI y CSI.
+10. Los índices simulados de cierre son SPI de 0,98, CPI de 1,01 y CSI de 0,9929. El EAC seleccionado proyecta USD 132.707,21, con una VAC favorable de USD 1.692,79.
 
-11. En la dimensión adaptativa, la insuficiencia de registros históricos auténticos limita la representación del diagrama de flujo acumulado y la cuantificación de determinadas métricas ágiles.
+11. La tabla base del ejercicio permite calcular el CFD y las métricas de cuatro sprints. El Sprint 4 registra 18 de 20 SP, 7 de 8 actividades completadas y WIP de 1 al cierre. Las series históricas de Jira permanecen parciales.
 
 12. Los indicadores de sostenibilidad operativa, satisfacción y aceptación formal presentan limitaciones de acreditación que se encuentran documentadas en los informes finales.
 

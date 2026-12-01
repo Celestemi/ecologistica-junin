@@ -21,6 +21,7 @@ El presente documento consolida los siguientes radiadores:
 
 - Burndown Chart.
 - Burnup Chart.
+- Velocity Chart y diagrama de flujo acumulado (CFD).
 - Task Board o tablero Kanban.
 - Mood Chart.
 - Tableros de retrospectiva.
@@ -41,7 +42,7 @@ Su utilización facilita la identificación de desviaciones, acumulación de act
 
 ### 1.2. Evidencias disponibles del proyecto
 
-Las actas disponibles registran los siguientes resultados en sus respectivos cortes:
+Las revisiones documentales disponibles registran los siguientes resultados en sus respectivos cortes:
 
 | Sprint | Story Points comprometidos | Story Points registrados como Done | Cumplimiento registrado |
 |---|---:|---:|---:|
@@ -50,64 +51,119 @@ Las actas disponibles registran los siguientes resultados en sus respectivos cor
 | Sprint 3 | Sin registro consolidado | Sin registro consolidado | No determinado |
 | Sprint final | Sin registro consolidado | Sin registro consolidado | No determinado |
 
-Los resultados de los sprints 1 y 2 corresponden exclusivamente a los cortes registrados en sus actas y no representan necesariamente su situación definitiva.
+Los resultados de los sprints 1 y 2 corresponden exclusivamente a los cortes registrados en sus revisiones documentales. Las métricas del ejercicio se presentan por separado.
 
 La ausencia de una serie diaria auténtica constituye una limitación histórica para reconstruir el Burndown Chart real de los sprints.
 
 ### 1.3. Ejercicio metodológico de seguimiento
 
-Para demostrar la aplicación del radiador se conserva el ejercicio metodológico de ocho actividades, identificadas desde R4-01 hasta R4-08, con un compromiso inicial de 20 Story Points.
+La tabla base se reproduce íntegramente de los [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md). Todas las fechas corresponden a 2026 y pertenecen al escenario académico. Cada cohorte se compromete en D0 y se observa al cierre de cada día hasta D5. Cuando hay varias transiciones en el mismo día, se toma el último estado alcanzado.
 
-| Día | Trabajo restante ideal (SP) | Trabajo restante simulado (SP) | Diferencia (SP) |
-|---|---:|---:|---:|
-| D0 | 20 | 20 | 0 |
-| D1 | 16 | 20 | +4 |
-| D2 | 12 | 18 | +6 |
-| D3 | 8 | 15 | +7 |
-| D4 | 4 | 9 | +5 |
-| D5 | 0 | 2 | +2 |
+| ID del ejercicio | Sprint | Actividad | SP | Creación | In Progress | In Review | QA | Done | Estado en D5 |
+|---|---|---|---|---|---|---|---|---|---|
+| SIM-1-01 | 1 | Seguridad y acceso | 5 | 14/09 | 15/09 | 16/09 | 17/09 | 17/09 | Done |
+| SIM-1-02 | 1 | Gestión de flota | 3 | 14/09 | 15/09 | 16/09 | 16/09 | 16/09 | Done |
+| SIM-1-03 | 1 | Restricción de placa | 2 | 14/09 | 16/09 | 17/09 | 17/09 | 18/09 | Done |
+| SIM-1-04 | 1 | Estados de vehículos | 2 | 14/09 | 16/09 | 17/09 | 18/09 | 18/09 | Done |
+| SIM-1-05 | 1 | Importación de pedidos | 5 | 14/09 | 17/09 | 18/09 | 19/09 | 19/09 | Done |
+| SIM-1-06 | 1 | Ventanas horarias | 3 | 14/09 | 18/09 | 19/09 | — | — | In Review |
+| SIM-2-01 | 2 | Geocodificación | 5 | 12/10 | 13/10 | 14/10 | 15/10 | 15/10 | Done |
+| SIM-2-02 | 2 | Optimización sostenible | 13 | 12/10 | 13/10 | 15/10 | 16/10 | 17/10 | Done |
+| SIM-2-03 | 2 | Capacidad y jornada | 5 | 12/10 | 14/10 | 15/10 | 16/10 | 16/10 | Done |
+| SIM-2-04 | 2 | Secuencia y ETA | 3 | 12/10 | 14/10 | 16/10 | 17/10 | 17/10 | Done |
+| SIM-2-05 | 2 | Validación de rendimiento | 8 | 12/10 | 15/10 | 16/10 | 17/10 | — | QA |
+| SIM-3-01 | 3 | Indicadores operativos | 5 | 09/11 | 10/11 | 11/11 | 12/11 | 12/11 | Done |
+| SIM-3-02 | 3 | Seguimiento de entregas | 5 | 09/11 | 10/11 | 11/11 | 12/11 | 13/11 | Done |
+| SIM-3-03 | 3 | Privacidad y permisos | 3 | 09/11 | 11/11 | 12/11 | 13/11 | 13/11 | Done |
+| SIM-3-04 | 3 | Historial paginado | 3 | 09/11 | 11/11 | 12/11 | 13/11 | 14/11 | Done |
+| SIM-3-05 | 3 | Medición de accesibilidad | 2 | 09/11 | 12/11 | 13/11 | 14/11 | — | QA |
+| SIM-3-06 | 3 | Ajustes de integración | 2 | 09/11 | — | — | — | — | To Do |
+| R4-01 | 4 | Actividad R4-01 | 2 | 24/11 | 25/11 | 25/11 | 26/11 | 26/11 | Done |
+| R4-02 | 4 | Actividad R4-02 | 3 | 24/11 | 25/11 | 26/11 | 27/11 | 27/11 | Done |
+| R4-03 | 4 | Actividad R4-03 | 3 | 24/11 | 26/11 | 27/11 | 28/11 | 28/11 | Done |
+| R4-04 | 4 | Actividad R4-04 | 3 | 24/11 | 26/11 | 27/11 | 27/11 | 28/11 | Done |
+| R4-05 | 4 | Actividad R4-05 | 3 | 24/11 | 27/11 | 28/11 | 29/11 | 29/11 | Done |
+| R4-06 | 4 | Actividad R4-06 | 2 | 24/11 | 27/11 | 28/11 | 29/11 | 29/11 | Done |
+| R4-07 | 4 | Actividad R4-07 | 2 | 24/11 | 28/11 | 28/11 | 29/11 | 29/11 | Done |
+| R4-08 | 4 | Actividad R4-08 | 2 | 24/11 | 28/11 | 29/11 | — | — | In Review |
 
-**Figura 1. Burndown Chart — ejercicio simulado**
+El trabajo restante de cada corte se obtiene restando los SP acumulados en Done de los SP comprometidos. La trayectoria ideal disminuye linealmente durante los cinco intervalos diarios. Cada casilla presenta **ideal / restante simulado / diferencia** en SP.
+
+| Día | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
+|---|---|---|---|---|
+| D0 | 20,00 / 20,00 / 0,00 | 34,00 / 34,00 / 0,00 | 20,00 / 20,00 / 0,00 | 20,00 / 20,00 / 0,00 |
+| D1 | 16,00 / 20,00 / +4,00 | 27,20 / 34,00 / +6,80 | 16,00 / 20,00 / +4,00 | 16,00 / 20,00 / +4,00 |
+| D2 | 12,00 / 17,00 / +5,00 | 20,40 / 34,00 / +13,60 | 12,00 / 20,00 / +8,00 | 12,00 / 18,00 / +6,00 |
+| D3 | 8,00 / 12,00 / +4,00 | 13,60 / 29,00 / +15,40 | 8,00 / 15,00 / +7,00 | 8,00 / 15,00 / +7,00 |
+| D4 | 4,00 / 8,00 / +4,00 | 6,80 / 24,00 / +17,20 | 4,00 / 7,00 / +3,00 | 4,00 / 9,00 / +5,00 |
+| D5 | 0,00 / 3,00 / +3,00 | 0,00 / 8,00 / +8,00 | 0,00 / 4,00 / +4,00 | 0,00 / 2,00 / +2,00 |
+
+**Figura 1. Burndown Chart de los cuatro sprints simulados**
 
 ```mermaid
 xychart-beta
-    title "Burndown simulado - Trabajo restante"
-    x-axis [D0, D1, D2, D3, D4, D5]
-    y-axis "Story Points restantes" 0 --> 20
+    title "Burndown simulado - Sprint 1"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "SP restantes" 0 --> 20
+    line [20, 20, 17, 12, 8, 3]
+    line [20, 16, 12, 8, 4, 0]
+```
+
+```mermaid
+xychart-beta
+    title "Burndown simulado - Sprint 2"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "SP restantes" 0 --> 34
+    line [34, 34, 34, 29, 24, 8]
+    line [34, 27.2, 20.4, 13.6, 6.8, 0]
+```
+
+```mermaid
+xychart-beta
+    title "Burndown simulado - Sprint 3"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "SP restantes" 0 --> 20
+    line [20, 20, 20, 15, 7, 4]
+    line [20, 16, 12, 8, 4, 0]
+```
+
+```mermaid
+xychart-beta
+    title "Burndown simulado - Sprint 4"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "SP restantes" 0 --> 20
     line [20, 20, 18, 15, 9, 2]
     line [20, 16, 12, 8, 4, 0]
 ```
 
-La primera línea representa el trabajo restante simulado y la segunda representa la trayectoria ideal.
+En cada panel, la primera línea representa el trabajo restante simulado y la segunda, la trayectoria ideal.
 
 ### 1.4. Análisis de velocidad y tasa de finalización
 
-Para el ejercicio simulado se obtuvieron los siguientes indicadores:
+| Sprint | Ventana simulada D0–D5 | Actividades comprometidas | SP comprometidos | SP completados | Velocidad (SP/sprint) | Cumplimiento SP | Throughput (act./sprint) | Cumplimiento por actividades | WIP D5 | WIP máximo diario | Cycle Time medio (días) | Lead Time medio (días) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sprint 1 | 14/09–19/09/2026 | 6 | 20 | 17 | 17 | 85,00 % | 5 | 83,33 % | 1 | 3 | 1,80 | 3,60 |
+| Sprint 2 | 12/10–17/10/2026 | 5 | 34 | 26 | 26 | 76,47 % | 4 | 80,00 % | 1 | 4 | 2,75 | 4,25 |
+| Sprint 3 | 09/11–14/11/2026 | 6 | 20 | 16 | 16 | 80,00 % | 4 | 66,67 % | 1 | 4 | 2,50 | 4,00 |
+| Sprint 4 | 24/11–29/11/2026 | 8 | 20 | 18 | 18 | 90,00 % | 7 | 87,50 % | 1 | 4 | 1,71 | 4,00 |
 
-| Indicador | Resultado |
-|---|---:|
-| Compromiso inicial | 20 SP |
-| Trabajo completado | 18 SP |
-| Trabajo restante | 2 SP |
-| Duración | 5 días |
-| Ritmo ideal diario | 4 SP/día |
-| Ritmo promedio simulado | 3,6 SP/día |
-| Cumplimiento del compromiso | 90 % |
-| Trabajo restante porcentual | 10 % |
+**Figura 1a. Velocity Chart de los cuatro sprints simulados**
 
-Cálculo del cumplimiento:
+```mermaid
+xychart-beta
+    title "Velocity Chart - Compromiso y velocidad simulados"
+    x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sprint 4"]
+    y-axis "Story Points" 0 --> 34
+    bar [20, 34, 20, 20]
+    bar [17, 26, 16, 18]
+    line [19.25, 19.25, 19.25, 19.25]
+```
 
-$$Cumplimiento = \frac{18}{20} \times 100 = 90\%$$
-
-Cálculo del ritmo promedio diario:
-
-$$Ritmo = \frac{18}{5} = 3.6\ SP/dia$$
-
-La velocidad del sprint simulado corresponde a 18 Story Points completados, mientras que el ritmo promedio diario corresponde a 3,6 Story Points por día.
+Las barras muestran SP comprometidos y SP completados, en ese orden. La línea representa la velocidad promedio de 19,25 SP por sprint. En el Sprint 4, el ritmo ideal es de 4,00 SP por día y el ritmo simulado es de 3,60 SP por día durante los cinco intervalos entre D0 y D5.
 
 ### 1.5. Interpretación
 
-En el escenario simulado se observa que durante los primeros días el trabajo restante permanece por encima de la trayectoria ideal.
+En el Sprint 4 simulado, el trabajo restante de D1 a D5 supera la trayectoria ideal. Los otros sprints también cierran con SP pendientes.
 
 La mayor desviación se presenta en D3, con siete Story Points adicionales respecto al trabajo restante esperado.
 
@@ -156,33 +212,60 @@ Esta condición se encuentra documentada como una limitación de la trazabilidad
 
 ### 2.3. Ejercicio metodológico
 
-Se conserva el escenario metodológico de 20 Story Points distribuidos en ocho actividades.
+El alcance permanece fijo durante cada sprint. Los SP completados se acumulan según la fecha de entrada en Done.
 
-| Día | Alcance total simulado (SP) | Trabajo completado simulado (SP) | Cumplimiento acumulado |
-|---|---:|---:|---:|
-| D0 | 20 | 0 | 0 % |
-| D1 | 20 | 0 | 0 % |
-| D2 | 20 | 2 | 10 % |
-| D3 | 20 | 5 | 25 % |
-| D4 | 20 | 11 | 55 % |
-| D5 | 20 | 18 | 90 % |
+| Día | Sprint 1 (SP) | Sprint 2 (SP) | Sprint 3 (SP) | Sprint 4 (SP) | Cumplimiento del Sprint 4 |
+|---|---|---|---|---|---|
+| D0 | 0 | 0 | 0 | 0 | 0,00 % |
+| D1 | 0 | 0 | 0 | 0 | 0,00 % |
+| D2 | 3 | 0 | 0 | 2 | 10,00 % |
+| D3 | 8 | 5 | 5 | 5 | 25,00 % |
+| D4 | 12 | 10 | 13 | 11 | 55,00 % |
+| D5 | 17 | 26 | 16 | 18 | 90,00 % |
 
-**Figura 2. Burnup Chart — ejercicio simulado**
+**Figura 2. Burnup Chart de los cuatro sprints simulados**
 
 ```mermaid
 xychart-beta
-    title "Burnup simulado - Trabajo completado y alcance"
-    x-axis [D0, D1, D2, D3, D4, D5]
+    title "Burnup simulado - Sprint 1"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Story Points acumulados" 0 --> 20
+    line [0, 0, 3, 8, 12, 17]
+    line [20, 20, 20, 20, 20, 20]
+```
+
+```mermaid
+xychart-beta
+    title "Burnup simulado - Sprint 2"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Story Points acumulados" 0 --> 34
+    line [0, 0, 0, 5, 10, 26]
+    line [34, 34, 34, 34, 34, 34]
+```
+
+```mermaid
+xychart-beta
+    title "Burnup simulado - Sprint 3"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Story Points acumulados" 0 --> 20
+    line [0, 0, 0, 5, 13, 16]
+    line [20, 20, 20, 20, 20, 20]
+```
+
+```mermaid
+xychart-beta
+    title "Burnup simulado - Sprint 4"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
     y-axis "Story Points acumulados" 0 --> 20
     line [0, 0, 2, 5, 11, 18]
     line [20, 20, 20, 20, 20, 20]
 ```
 
-La primera línea representa el trabajo completado y la segunda representa el alcance total del ejercicio.
+En cada panel, la primera línea representa los SP completados y la segunda, los SP comprometidos.
 
 ### 2.4. Indicadores de finalización
 
-| Indicador | Resultado simulado |
+| Indicador | Resultado simulado del Sprint 4 |
 |---|---:|
 | Alcance inicial | 20 SP |
 | Alcance final | 20 SP |
@@ -205,7 +288,7 @@ $$Variacion = 20 - 20 = 0\ SP$$
 
 ### 2.5. Análisis del crecimiento del alcance frente al trabajo completado
 
-En el ejercicio simulado, el alcance permanece constante durante los cinco días de ejecución.
+En los cuatro sprints simulados, el alcance permanece constante de D0 a D5. Los SP restantes al cierre son 3, 8, 4 y 2, respectivamente.
 
 La cantidad de trabajo completado aumenta progresivamente hasta alcanzar 18 Story Points.
 
@@ -260,12 +343,14 @@ Por tanto, la captura se conserva como referencia histórica y no como evidencia
 
 ### 3.3. Tablero Kanban del ejercicio metodológico
 
-**Figura 4. Tablero de tareas simulado — Día 3**
+**Figura 4. Tablero de tareas simulado — Sprint 4, D3 (27/11/2026)**
 
 | Por hacer | En curso | Revisión / QA | Terminadas |
 |---|---|---|---|
 | R4-07 | R4-05 | R4-03 | R4-01 |
 | R4-08 | R4-06 | R4-04 | R4-02 |
+
+En el corte D3, R4-03 se encuentra en In Review y R4-04 en QA. La columna agrupada conserva ambas actividades.
 
 Representación del flujo de trabajo:
 
@@ -314,29 +399,123 @@ El WIP considera las actividades iniciadas que todavía no han finalizado:
 
 $$WIP = En\ curso + Revision/QA$$
 
-$$WIP = 2 + 2 = 4$$
+$WIP = 2 + 2 = 4$
+
+| Sprint | Día | Fecha simulada | To Do | In Progress | In Review | QA | Done acumulado | WIP |
+|---|---|---|---|---|---|---|---|---|
+| 1 | D0 | 14/09 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 1 | D1 | 15/09 | 4 | 2 | 0 | 0 | 0 | 2 |
+| 1 | D2 | 16/09 | 2 | 2 | 1 | 0 | 1 | 3 |
+| 1 | D3 | 17/09 | 1 | 1 | 1 | 1 | 2 | 3 |
+| 1 | D4 | 18/09 | 0 | 1 | 1 | 0 | 4 | 2 |
+| 1 | D5 | 19/09 | 0 | 0 | 1 | 0 | 5 | 1 |
+| 2 | D0 | 12/10 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 2 | D1 | 13/10 | 3 | 2 | 0 | 0 | 0 | 2 |
+| 2 | D2 | 14/10 | 1 | 3 | 1 | 0 | 0 | 4 |
+| 2 | D3 | 15/10 | 0 | 2 | 2 | 0 | 1 | 4 |
+| 2 | D4 | 16/10 | 0 | 0 | 2 | 1 | 2 | 3 |
+| 2 | D5 | 17/10 | 0 | 0 | 0 | 1 | 4 | 1 |
+| 3 | D0 | 09/11 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 3 | D1 | 10/11 | 4 | 2 | 0 | 0 | 0 | 2 |
+| 3 | D2 | 11/11 | 2 | 2 | 2 | 0 | 0 | 4 |
+| 3 | D3 | 12/11 | 1 | 1 | 2 | 1 | 1 | 4 |
+| 3 | D4 | 13/11 | 1 | 0 | 1 | 1 | 3 | 2 |
+| 3 | D5 | 14/11 | 1 | 0 | 0 | 1 | 4 | 1 |
+| 4 | D0 | 24/11 | 8 | 0 | 0 | 0 | 0 | 0 |
+| 4 | D1 | 25/11 | 6 | 1 | 1 | 0 | 0 | 2 |
+| 4 | D2 | 26/11 | 4 | 2 | 1 | 0 | 1 | 3 |
+| 4 | D3 | 27/11 | 2 | 2 | 1 | 1 | 2 | 4 |
+| 4 | D4 | 28/11 | 0 | 1 | 3 | 0 | 4 | 4 |
+| 4 | D5 | 29/11 | 0 | 0 | 1 | 0 | 7 | 1 |
+
+**Figura 5a. Evolución diaria de WIP por sprint**
+
+```mermaid
+xychart-beta
+    title "WIP diario simulado por sprint"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Actividades iniciadas pendientes" 0 --> 4
+    line [0, 2, 3, 3, 2, 1]
+    line [0, 2, 4, 4, 3, 1]
+    line [0, 2, 4, 4, 2, 1]
+    line [0, 2, 3, 4, 4, 1]
+```
+
+Las líneas siguen el orden de los sprints 1 a 4. El máximo se calcula con los seis cortes diarios.
+
+**Figura 5b. Diagrama de flujo acumulado simulado**
+
+```mermaid
+xychart-beta
+    title "CFD simulado - Sprint 1"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Actividades" 0 --> 6
+    line [0, 0, 1, 2, 4, 5]
+    line [0, 0, 1, 3, 4, 5]
+    line [0, 0, 2, 4, 5, 6]
+    line [0, 2, 4, 5, 6, 6]
+    line [6, 6, 6, 6, 6, 6]
+```
+
+```mermaid
+xychart-beta
+    title "CFD simulado - Sprint 2"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Actividades" 0 --> 5
+    line [0, 0, 0, 1, 2, 4]
+    line [0, 0, 0, 1, 3, 5]
+    line [0, 0, 1, 3, 5, 5]
+    line [0, 2, 4, 5, 5, 5]
+    line [5, 5, 5, 5, 5, 5]
+```
+
+```mermaid
+xychart-beta
+    title "CFD simulado - Sprint 3"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Actividades" 0 --> 6
+    line [0, 0, 0, 1, 3, 4]
+    line [0, 0, 0, 2, 4, 5]
+    line [0, 0, 2, 4, 5, 5]
+    line [0, 2, 4, 5, 5, 5]
+    line [6, 6, 6, 6, 6, 6]
+```
+
+```mermaid
+xychart-beta
+    title "CFD simulado - Sprint 4"
+    x-axis ["D0", "D1", "D2", "D3", "D4", "D5"]
+    y-axis "Actividades" 0 --> 8
+    line [0, 0, 1, 2, 4, 7]
+    line [0, 0, 1, 3, 4, 7]
+    line [0, 1, 2, 4, 7, 8]
+    line [0, 2, 4, 6, 8, 8]
+    line [8, 8, 8, 8, 8, 8]
+```
+
+Cada panel acumula los límites en el orden Done, QA, In Review, In Progress y To Do. La distancia entre líneas adyacentes representa el número de actividades del estado. El límite superior es el total comprometido del sprint.
 
 ### 3.6. Análisis de flujo y cuellos de botella
 
-En el escenario simulado, cuatro actividades se encuentran iniciadas y aún no finalizadas, mientras que dos se encuentran en revisión o aseguramiento de calidad.
+En D3 del Sprint 4 hay cuatro actividades iniciadas y pendientes. Una está en revisión y otra en QA. Al cierre permanece R4-08 en revisión.
 
-Esta distribución permite identificar la importancia de controlar la capacidad de revisión y validación.
+El WIP de cierre es de una actividad en cada sprint. El máximo diario es de tres en el Sprint 1 y de cuatro en los sprints 2 a 4.
 
-Sin embargo, una única observación no permite confirmar la existencia de un cuello de botella. Para ello se requiere analizar los tiempos de permanencia, las transiciones y la evolución del WIP durante varios días.
+Un diagnóstico de cuellos de botella requiere analizar la permanencia por estado y el WIP durante varios días.
 
 En el proyecto real no se dispone de información histórica suficiente para cuantificar los cuellos de botella ni determinar los tiempos promedio de procesamiento.
 
 ### 3.7. Indicadores de referencia para el seguimiento
 
-| Indicador | Finalidad | Resultado del análisis histórico |
-|---|---|---|
-| WIP | Controlar el trabajo iniciado y no finalizado. | Sin serie histórica suficiente. |
-| Lead Time | Medir el tiempo desde la creación hasta la finalización. | No determinado. |
-| Cycle Time | Medir el tiempo desde el inicio hasta la finalización. | No determinado. |
-| Throughput | Medir actividades completadas por periodo. | No determinado. |
-| Tiempo en revisión | Identificar acumulaciones durante QA. | No determinado. |
+| Indicador | Finalidad | Resultado del análisis histórico | Resultado del escenario simulado |
+|---|---|---|---|
+| WIP | Controlar el trabajo iniciado y no finalizado. | Sin serie histórica suficiente. | WIP de cierre de 1 en cada sprint. Máximos de 3, 4, 4 y 4. |
+| Lead Time | Medir el tiempo desde la creación hasta la finalización. | No determinado. | 3,60; 4,25; 4,00 y 4,00 días por sprint. |
+| Cycle Time | Medir el tiempo desde el inicio hasta la finalización. | No determinado. | 1,80; 2,75; 2,50 y 1,71 días por sprint. |
+| Throughput | Medir actividades completadas por periodo. | No determinado. | 5, 4, 4 y 7 actividades por sprint. |
+| Tiempo en revisión y QA | Medir desde In Review hasta Done. | No determinado. | 0,80; 1,25; 1,50; 1,00 días por sprint. |
 
-La metodología de seguimiento se encuentra definida. Las limitaciones corresponden a la disponibilidad de registros históricos y no al estado de elaboración del informe.
+El Throughput cuenta actividades que alcanzan Done. El Cycle Time se calcula desde In Progress hasta Done y el Lead Time desde la creación hasta Done. Los promedios se calculan en días calendario sobre las actividades finalizadas. Los tiempos de revisión y QA agrupan ambas etapas e incluyen transiciones del mismo día.
 
 ### 3.8. Recomendaciones de mejora continua
 
@@ -407,10 +586,12 @@ xychart-beta
 
 | Indicador | Resultado ilustrativo |
 |---|---:|
-| Valoración inicial | 2,75/5 |
+| Sprint 1 | 2,75/5 |
+| Sprint 2 | 2,50/5 |
+| Sprint 3 | 3,50/5 |
 | Valoración mínima | 2,50/5 |
 | Valoración máxima | 4,00/5 |
-| Valoración final | 4,00/5 |
+| Evaluación final | 4,00/5 |
 | Variación entre inicio y final | +1,25 puntos |
 | Promedio general | 3,1875/5 |
 
@@ -586,11 +767,12 @@ La consolidación de estas recomendaciones no representa actividades de elaborac
 |---|---|---|---|
 | Burndown Chart | Gráfico, fórmulas, indicadores y análisis. | Finalizado | Actas parciales y ejercicio simulado. |
 | Burnup Chart | Gráfico, alcance, avance y análisis. | Finalizado | Ejercicio simulado y backlog documentado. |
-| Task Board / Kanban | Captura histórica, distribución de tareas y análisis WIP. | Finalizado | Evidencia histórica y ejercicio simulado. |
+| Velocity Chart | SP comprometidos, completados y velocidad promedio. | Finalizado | Ejercicio simulado de cuatro sprints. |
+| Task Board / Kanban | Captura histórica, distribución de tareas, WIP, métricas de flujo y CFD. | Finalizado | Evidencia histórica y ejercicio simulado. |
 | Mood Chart | Escala, gráfico, indicadores e instrumento de evaluación. | Finalizado | Ejercicio ilustrativo sin medición histórica real. |
 | Retrospectiva | Tablero Start, Stop, Continue y recomendaciones. | Finalizado | Registros textuales y análisis documental. |
 
-Los cinco radiadores se encuentran desarrollados, consolidados y revisados dentro del presente informe.
+Los radiadores se encuentran desarrollados, consolidados y revisados dentro del presente informe.
 
 El estado documental finalizado corresponde a la elaboración y revisión del contenido, independientemente de las limitaciones históricas identificadas.
 
@@ -598,19 +780,30 @@ El estado documental finalizado corresponde a la elaboración y revisión del co
 
 | Indicador | Resultado | Naturaleza del dato |
 |---|---:|---|
-| Compromiso inicial | 20 SP | Simulado |
-| Trabajo completado | 18 SP | Simulado |
-| Cumplimiento por Story Points | 90 % | Simulado |
-| Cumplimiento por actividades | 87,5 % | Simulado |
-| Velocidad del sprint | 18 SP | Simulado |
-| Ritmo promedio diario | 3,6 SP/día | Simulado |
-| Variación del alcance | 0 SP | Simulado |
-| WIP en D3 | 4 actividades | Simulado |
-| Actividades terminadas en D3 | 25 % | Simulado |
+| Actividades comprometidas | 25 | Simulado global |
+| Actividades completadas | 20 | Simulado global |
+| Cumplimiento por actividades | 80,00 % | Simulado global |
+| SP comprometidos | 94 SP | Simulado global |
+| SP completados | 77 SP | Simulado global |
+| Cumplimiento por Story Points | 81,91 % | Simulado global |
+| Velocidad promedio | 19,25 SP/sprint | Simulado global |
+| Throughput promedio | 5 actividades/sprint | Simulado global |
+| Cycle Time medio de las 20 actividades terminadas | 2,10 días | Simulado global |
+| Lead Time medio de las 20 actividades terminadas | 3,95 días | Simulado global |
+| Compromiso inicial | 20 SP | Simulado Sprint 4 |
+| Trabajo completado | 18 SP | Simulado Sprint 4 |
+| Cumplimiento por Story Points | 90 % | Simulado Sprint 4 |
+| Cumplimiento por actividades | 87,5 % | Simulado Sprint 4 |
+| Velocidad del sprint | 18 SP | Simulado Sprint 4 |
+| Ritmo promedio diario | 3,6 SP/día | Simulado Sprint 4 |
+| Variación del alcance | 0 SP | Simulado Sprint 4 |
+| WIP en D3 | 4 actividades | Simulado Sprint 4 |
+| Actividades terminadas en D3 | 25 % | Simulado Sprint 4 |
 | Valoración final del Mood Chart | 4,00/5 | Ilustrativo |
 | Variación del estado de ánimo | +1,25 puntos | Ilustrativo |
 | Story Points comprometidos Sprint 1 | 20 SP | Registro documental |
 | Story Points comprometidos Sprint 2 | 34 SP | Registro documental |
+| Story Points registrados como Done en los cortes de los sprints 1 y 2 | 0 SP en cada corte | Registro documental |
 | Resultados de pruebas aprobadas | 442 | Resultados técnicos reportados |
 
 La clasificación de los datos permite mantener la trazabilidad y evitar interpretaciones incorrectas de los indicadores.
@@ -639,7 +832,7 @@ El presente informe consolida la metodología, los ejercicios, las evidencias di
 | [Reporte de Estado](01%20Reporte%20de%20Estado%20V_1_0_0.md) | Estado del proyecto, riesgos y resultados técnicos. |
 | [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | Desviaciones y acciones correctivas. |
 | [Reporte de Análisis de Valor Ganado — EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | Indicadores económicos y limitaciones de seguimiento. |
-| [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | Indicadores predictivos y adaptativos. |
+| [Tableros de Control Híbridos](04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | Indicadores predictivos y tabla base de 25 actividades simuladas con transiciones y SP. |
 | [Reporte Final del Proyecto](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | Consolidación de resultados y cierre. |
 | [Reporte Final de Lecciones Aprendidas](07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) | Prácticas efectivas y oportunidades de mejora. |
 | [Captura histórica del tablero Scrum](../02%20Planificacion/Capturas%20en%20JIRA/04-tablero-scrum.png) | Evidencia documental histórica. |
@@ -650,13 +843,13 @@ El presente informe consolida la metodología, los ejercicios, las evidencias di
 
 2. El Burndown Chart permite identificar desviaciones respecto al trabajo restante y analizar el cumplimiento del compromiso de cada sprint.
 
-3. El ejercicio metodológico del Burndown Chart presenta un cumplimiento del 90 %, equivalente a 18 de los 20 Story Points comprometidos.
+3. En el Sprint 4 simulado, el Burndown cierra con 2 SP pendientes y 90,00 % de cumplimiento. En los cuatro sprints se completan 77 de 94 SP (81,91 %) y 20 de 25 actividades (80,00 %).
 
-4. El Burnup Chart facilita la visualización del trabajo completado y los cambios de alcance. El ejercicio desarrollado presenta un alcance constante de 20 Story Points y una finalización de siete de las ocho actividades consideradas.
+4. El Burnup muestra alcance constante en los cuatro sprints simulados. El Velocity Chart registra un promedio de 19,25 SP por sprint y el Throughput promedio es de 5 actividades por sprint.
 
 5. El tablero Kanban permite visualizar el flujo de trabajo, identificar acumulaciones de actividades y analizar el trabajo en progreso.
 
-6. El ejercicio simulado del tablero Kanban presenta un WIP de cuatro actividades y un porcentaje de finalización del 25 % durante el tercer día.
+6. El Kanban y el CFD conservan el WIP de cuatro actividades del Sprint 4 en D3, con un 25,00 % de actividades completadas. El WIP de cierre es de una actividad en cada sprint.
 
 7. El Mood Chart constituye una herramienta de seguimiento de la percepción del equipo, permitiendo identificar tendencias y oportunidades de mejora relacionadas con la comunicación, colaboración y carga de trabajo.
 

@@ -51,7 +51,7 @@ La revisión previa describió una demostración de acceso, flota, importación 
 ### Evidencia verificable disponible (2026-10-26)
 
 1. **Inspección de código y OpenAPI:** endpoints de auth, flota, jornada/import, restricciones-placa, PATCH pedidos registrados en routers FastAPI (`/docs`).
-2. **Pruebas automatizadas:** inventario en `REPORTE_VERIFICACION_DOD_SPRINT_1.md` §3; 13 tests pasaron sin BD; integración pendiente de PostGIS.
+2. **Pruebas automatizadas:** la revisión de octubre registra 13 pruebas aprobadas sin BD e integración pendiente de PostGIS. El inventario de `REPORTE_VERIFICACION_DOD_SPRINT_1.md` §3 es una referencia histórica sin archivo disponible.
 3. **CI definida:** `.github/workflows/ci.yml` (backend + frontend + Sonar opcional + job staging manual) — **ejecución remota no verificada** en la verificación del sprint.
 
 ---

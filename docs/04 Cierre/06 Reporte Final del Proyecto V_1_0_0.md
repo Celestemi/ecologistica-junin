@@ -34,9 +34,13 @@ Los resultados técnicos obtenidos se encuentran respaldados por pruebas automat
 | Cobertura de líneas frontend | 83,36 % |
 | Quality Gate SonarQube | Aprobado |
 | Escenarios sintéticos de optimización | 3 factibles |
-| Tiempo máximo observado de generación de rutas | 5,3258 segundos |
+| Tiempo máximo observado de generación de rutas — Linux | 5,3258 segundos |
 | Disponibilidad observada en prueba local | 100 % |
-| Presupuesto referencial | USD 134.400 |
+| Presupuesto referencial | USD 134.400,00 |
+| Avance planificado / ganado simulado | 100,00 % / 98,00 % |
+| Costo acumulado simulado / proyección final | USD 130.000,00 / USD 132.707,21 |
+| Cumplimiento ágil simulado | 77 de 94 SP (81,91 %) y 20 de 25 actividades (80,00 %) |
+| Satisfacción hipotética / Mood Chart final ilustrativo | 90,00 % / 4,00 de 5 |
 | Documentos de cierre elaborados | 7/7 |
 | Revisión documental | Completada |
 | Aceptación integral del producto | No acreditada formalmente |
@@ -48,6 +52,8 @@ La documentación correspondiente a la evaluación final y cierre del proyecto d
 **Estado documental: Finalizado.**
 
 **Estado técnico: Favorable dentro de los escenarios evaluados.**
+
+**Semáforo de gestión:** 🟡 Estado general y cronograma; 🟢 costos del escenario simulado; ⚪ costos reales sin acreditar.
 
 ## 1. Descripción General del Proyecto
 
@@ -117,20 +123,26 @@ La combinación de ambos enfoques permite establecer objetivos y restricciones d
 
 #### 2.1.1. Objetivos y criterios de éxito
 
-De acuerdo con los criterios establecidos en el Acta de Constitución, el proyecto contempla los siguientes objetivos:
+El Acta de Constitución establece las metas de distancia, CO₂, ventanas horarias y cobertura del MVP. La tabla explicita los supuestos del ejercicio y conserva los resultados de las pruebas sintéticas como evidencia técnica diferenciada.
 
-| Indicador | Meta establecida | Resultado de la evaluación final |
-|---|---|---|
-| Reducción de distancia recorrida frente a secuencia de referencia | ≥15 % | Sin evidencia comparativa suficiente. |
-| Reducción mensual de emisiones de CO₂ | ≥10 % | No acreditada mediante operación de campo. |
-| Cumplimiento de ventanas horarias | ≥90 % | Sin indicador consolidado suficiente. |
-| Cobertura del MVP respecto a los siete agrupadores funcionales | ≥70 % | Implementación técnica documentada; aceptación valorizada no acreditada. |
-| Tiempo de generación de rutas | ≤45 segundos | Cumple en escenarios sintéticos evaluados. |
-| Tiempo de reoptimización | ≤30 segundos | Cumple en escenarios sintéticos evaluados. |
+| Indicador | Línea base o referencia | Meta | Resultado simulado y fórmula | Interpretación y cumplimiento |
+| --- | --- | --- | --- | --- |
+| Reducción de distancia | 300 km/jornada en ruta secuencial | ≥15 % | 249 km/jornada; (300 − 249) / 300 × 100 = 17,00 % | Cumple en el escenario, con 51 km menos por jornada. |
+| Reducción mensual de CO₂ vehicular | 600 L de diésel en 20 jornadas; 1.618,32 kg de CO₂ | ≥10 % | 498 L; 1.343,20 kg de CO₂. (600 − 498) / 600 × 100 = 17,00 % con el mismo factor | Cumple en el mes simulado. Reducción de 275,11 kg calculada antes de redondear. |
+| Cobertura funcional del MVP | 0 de 7 agrupadores en el punto de partida hipotético | ≥70 % | 5 de 7 agrupadores completos en el ejercicio; 5 / 7 × 100 ≈ 71,43 % | Cumple según la regla referencial de peso igual. Aceptación formal sin acreditar. |
+| Cumplimiento de ventanas horarias | 78,00 % de puntualidad supuesto en el Acta (22,00 % fuera de ventana) | ≥90 % | 141 de 150 entregas puntuales; 141 / 150 × 100 = 94,00 % | Cumple en el ejemplo del Tablero. Brecha favorable de 4,00 pp respecto a la meta. |
+| Satisfacción de interesados | 80,00 % de favorabilidad como referencia hipotética | ≥80,00 % (umbral del ejercicio) | 9 valoraciones favorables de 10 hipotéticas; 9 / 10 × 100 = 90,00 % | Cumple en el ejemplo. Medición y criterio de aceptación formal sin acreditar. |
+| Percepción del equipo · Mood Chart | 2,75/5 en el Sprint 1 ilustrativo (55,00 % de la escala) | ≥4,00/5 (umbral del ejercicio) | Final de 4,00/5; 4 / 5 × 100 = 80,00 % de la escala | Alcanza el umbral ilustrativo. Mejora de 1,25 puntos en la escala de 1 a 5. |
 
-Los siete agrupadores funcionales del Acta de Constitución se identifican como RF-01 a RF-07 y mantienen trazabilidad mediante MRF-01 a MRF-07.
+Para el ejemplo ambiental se mantiene la jornada del Acta con 300 km y 30 L de diésel en la línea base, y 249 km en la variante optimizada. Se supone el mismo rendimiento de 10 km/L para ambas rutas y 20 jornadas comparables al mes, con igual demanda, flota y condiciones. El consumo optimizado es 24,90 L por jornada. La metodología vehicular de RN-006 convierte litros a galones y aplica 10,21 kg de CO₂ por galón de diésel.
 
-La existencia de funcionalidades implementadas no acredita automáticamente el cumplimiento del porcentaje mínimo de aceptación del MVP.
+$$CO_{2,\ mes} = \frac{Litros\ por\ jornada \times Jornadas}{3.78541\ L/gal}\times 10.21\ kg\ CO_2/gal$$
+
+Los cálculos usan los valores sin redondear. La comparación se refiere al CO₂ vehicular. La estimación de CO₂e digital por transferencia de datos corresponde a otra unidad funcional.
+
+El Acta también ilustra la puntualidad con una muestra de 1.500 entregas y un resultado objetivo del 92,00 %. El 94,00 % del Tablero corresponde al ejemplo independiente de 150 entregas y se compara con la meta del 90,00 %. Para el MVP, los siete agrupadores del Acta conservan la trazabilidad MRF-01 a MRF-07. El umbral equivale a completar al menos cinco agrupadores de igual peso, con todas las condiciones de cada uno dentro del ejercicio.
+
+[Acta de Constitución](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_0.md) · [Reglas de negocio RN-006 y RN-008](../01%20Inicio/09.%20Reglas%20de%20negocio%20V_1_0_4.md) · [Informe de reducción del impacto ambiental](../03%20Implementaci%C3%B3n/reduccion%20del%20impacto%20ambiental/01%20Informe%20de%20reduccion%20del%20impacto%20ambiental%20V_1_0_0.md)
 
 #### 2.1.2. Evidencia de cumplimiento funcional
 
@@ -146,6 +158,20 @@ La existencia de funcionalidades implementadas no acredita automáticamente el c
 | Permisos | Controles de autorización y privacidad evaluados. | Verificado técnicamente |
 | Recuperación offline | Sincronización y recuperación de sesión comprobadas. | Verificado técnicamente |
 | Aceptación integral | Evidencias técnicas de RF/RNF. | Aceptación formal no acreditada |
+
+**Desempeño adaptativo del escenario académico**
+
+| Sprint | SP comprometidos | SP completados / velocidad | Actividades comprometidas | Actividades completadas / Throughput | Cumplimiento SP | Cumplimiento por actividades | WIP cierre / máximo | Cycle Time medio (días) | Lead Time medio (días) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 | 17 | 6 | 5 | 85,00 % | 83,33 % | 1 / 3 | 1,80 | 3,60 |
+| 2 | 34 | 26 | 5 | 4 | 76,47 % | 80,00 % | 1 / 4 | 2,75 | 4,25 |
+| 3 | 20 | 16 | 6 | 4 | 80,00 % | 66,67 % | 1 / 4 | 2,50 | 4,00 |
+| 4 | 20 | 18 | 8 | 7 | 90,00 % | 87,50 % | 1 / 4 | 1,71 | 4,00 |
+| Consolidado | 94 | 77 | 25 | 20 | 81,91 % | 80,00 % | No aplica | 2,10 | 3,95 |
+
+El cumplimiento global se calcula como 77 / 94 × 100 ≈ 81,91 % por SP y 20 / 25 × 100 = 80,00 % por actividades. La velocidad promedio es 77 / 4 = 19,25 SP por sprint y el Throughput promedio es 20 / 4 = 5 actividades por sprint. El WIP cuenta actividades iniciadas y pendientes. Los tiempos se promedian sobre actividades completadas y se expresan en días calendario. El consolidado usa las 20 actividades terminadas como denominador. Los WIP de cohortes y fechas diferentes se reportan por sprint.
+
+Los cortes documentales de los sprints 1 y 2 registran 20 y 34 SP comprometidos, respectivamente, y 0 SP en Done en cada corte. Las cifras simuladas proceden del escenario de 25 actividades de los Tableros Híbridos y los Radiadores.
 
 #### 2.1.3. Resultados de optimización de rutas
 
@@ -165,7 +191,7 @@ Se evaluaron tres escenarios sintéticos, cada uno compuesto por 150 pedidos y 1
 | Tiempo máximo de reoptimización | 5,4984 s |
 | Límite de reoptimización | 30 s |
 
-**Figura 1. Tiempo máximo observado frente al límite establecido**
+**Figura 1. Tiempo máximo observado en Linux frente al límite establecido**
 
 ```mermaid
 xychart-beta
@@ -191,7 +217,7 @@ $$Margen = 30 - 5.4984 = 24.5016\ segundos$$
 | Generación | 45 s | 5,3258 s | 88,16 % |
 | Reoptimización | 30 s | 5,4984 s | 81,67 % |
 
-Los resultados evidencian tiempos inferiores a los límites establecidos dentro de los escenarios sintéticos evaluados.
+Los tiempos de la tabla corresponden a Linux y cumplen los límites establecidos. En las tres comparaciones sintéticas documentadas, las reducciones observadas fueron de 27,2137 % a 38,8260 % en distancia y de 27,2018 % a 38,7933 % en CO₂ estimado. Las líneas base secuenciales por escenario fueron 432,5683, 433,5788 y 396,3366 km. [Análisis del Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md)
 
 Las mediciones se realizaron utilizando API ASGI, worker y PostGIS, con cobertura habilitada, OSRM desactivado y distancia geodésica.
 
@@ -380,31 +406,21 @@ La documentación final conserva estas diferencias como parte del análisis de r
 
 #### 2.3.1. Comparación de hitos planificados y reales
 
-| Hito / Entrega | Enfoque | Fecha planificada | Evidencia real disponible | Resultado |
-|---|---|---|---|---|
-| Cierre de inicio e Iteración 1 | Predictivo con preparación adaptativa | Semanas 2/3 | Documentación de inicio e iteración. | Fecha de aceptación no acreditada. |
-| Flota, pedidos y algoritmo genético — Iteración 2 | Adaptativo | Semana 7 | Funcionalidades verificadas al 29/11/2026. | Verificación técnica documentada. |
-| Mapa, KPIs y tráfico — Iteración 3 | Adaptativo | Semana 11 | Evidencias técnicas disponibles al 29/11/2026. | Validación técnica dentro del alcance evaluado. |
-| Optimización avanzada y documentación — Iteración 4 | Híbrido | Semana 14 | Validación local del 29/11/2026. | Resultados técnicos documentados. |
-| Evaluación final y sustentación | Híbrido | Semana académica 16 | Documentación final elaborada. | Preparación documental completada. |
-| Cierre documental | Predictivo | Semana académica 16 | Siete informes elaborados y revisados. | Finalizado. |
-| Cierre administrativo formal | Predictivo | Según aprobación final | Sin acta de aceptación formal acreditada. | No acreditado formalmente. |
-
-Las fechas de validación técnica no deben utilizarse como sustitutos de las fechas reales de aceptación o cierre.
+| Hito / Entrega | Enfoque | Fecha planificada de referencia | Fecha de finalización simulada | Variación simulada | Situación documentada |
+|---|---|---|---|---:|---|
+| Iteración 1 | Predictivo con preparación adaptativa | 14/09/2026 (semana 3) | 16/09/2026 | +2 días | Documentación de inicio e iteración. |
+| Iteración 2 | Adaptativo | 12/10/2026 (semana 7) | 15/10/2026 | +3 días | Funcionalidades verificadas al 29/11/2026. |
+| Iteración 3 | Adaptativo | 09/11/2026 (semana 11) | 12/11/2026 | +3 días | Evidencias técnicas disponibles al 29/11/2026. |
+| Iteración 4 | Híbrido | 30/11/2026 (semana 14) | 02/12/2026 | +2 días | Resultados técnicos de la validación local del 29/11/2026. |
+| Evaluación final y sustentación | Híbrido | 15/12/2026 (referencia simulada) | 16/12/2026 | +1 día | Entregables preparados para la evaluación. |
+| Cierre documental | Predictivo | 14/12/2026 (semana 16, referencia simulada) | 14/12/2026 | 0 días | Siete informes elaborados y revisados. |
+| Cierre administrativo formal | Predictivo | Según aprobación final | — | — | Acta de aceptación sin acreditar. |
 
 #### 2.3.2. Análisis del desempeño temporal
 
-El proyecto dispone de resultados técnicos correspondientes a los principales componentes funcionales y de documentación consolidada para su evaluación final.
+Las desviaciones simuladas se calculan en días calendario restando la fecha planificada de la fecha simulada. Las fechas de validación técnica conservan su alcance documental. La cuantificación del atraso histórico y de la ruta crítica requiere fechas reales y dependencias verificables.
 
-La ausencia de fechas reales consolidadas, dependencias y una línea base detallada constituye una limitación histórica para determinar cuantitativamente:
-
-- Días de adelanto o atraso.
-- Desviaciones por actividad.
-- Impacto sobre la ruta crítica.
-- Cumplimiento temporal definitivo.
-- Índice de desempeño del cronograma (SPI).
-
-El análisis detallado se desarrolla en el [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md).
+El cronograma permanece en amarillo. El SPI simulado de 0,98 supera el umbral de alerta de 0,95 y refleja una brecha de 2,00 puntos porcentuales entre el avance ganado y el planificado. Las variaciones por fecha se calculan por separado. [Reporte de Variación](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md)
 
 ### 2.4. Costo
 
@@ -446,34 +462,36 @@ El presupuesto y la tolerancia constituyen referencias del ejercicio académico 
 
 #### 2.4.2. Desempeño económico
 
-| Indicador | Resultado final del análisis |
-|---|---|
-| BAC referencial | USD 134.400 |
-| PV acumulado referencial al 30/11/2026 | USD 134.400 |
-| Avance planificado referencial | 100 % |
-| Valor ganado (EV) | No disponible |
-| Costo real (AC) | No disponible |
-| Variación del cronograma (SV) | No calculable |
-| Variación del costo (CV) | No calculable |
-| SPI | No calculable |
-| CPI | No calculable |
-| Estimación a la conclusión (EAC) | No calculable |
-| Costo final real | No disponible |
-| Consumo de contingencia | No acreditado |
+| Indicador al 30/11/2026 | Resultado |
+| --- | --- |
+| BAC referencial | USD 134.400,00 |
+| PV acumulado | USD 134.400,00 |
+| EV simulado | USD 131.712,00 |
+| AC acumulado simulado | USD 130.000,00 |
+| SV | −USD 2.688,00 |
+| CV | +USD 1.712,00 |
+| SPI | 0,98 |
+| CPI | 1,01 |
+| CSI | 0,9929 |
+| Avance planificado | 100,00 % |
+| Avance ganado simulado | 98,00 % |
+| Presupuesto consumido simulado | 96,73 % |
+| EAC seleccionado · Fórmula 3 | USD 132.707,21 |
+| ETC | USD 2.707,21 |
+| VAC | +USD 1.692,79 |
+| TCPI respecto al BAC | 0,61 |
+| Reserva inicial | USD 14.400,00 |
+| Reserva consumida bajo el supuesto académico | USD 10.000,00 (69,44 %) |
+| Reserva disponible bajo el supuesto académico | USD 4.400,00 |
+| Costo final real | Sin registros consolidados |
 
-La metodología de análisis del valor ganado se encuentra desarrollada en el reporte EVM correspondiente.
-
-La imposibilidad de calcular determinados indicadores constituye una limitación de los registros económicos históricos y no una actividad de elaboración documental inconclusa.
+Los valores derivados del EV y AC corresponden al escenario académico del EVM. El AC acumula USD 130.000,00 al corte. El EAC proyecta USD 132.707,21 a la conclusión e incorpora un ETC de USD 2.707,21. La VAC representa la diferencia entre el BAC y esa proyección.
 
 #### 2.4.3. Análisis de variaciones e impacto
 
-La ausencia de registros consolidados de horas ejecutadas, tarifas efectivas, gastos, devengos y obligaciones económicas impide determinar el costo final real del proyecto.
+El SV de −USD 2.688,00 refleja rezago valorizado y el CV de +USD 1.712,00 indica eficiencia favorable en el escenario. El gasto simulado del último periodo fue de USD 19.500,00. El EAC se mantiene dentro de la tolerancia referencial de ±5 % del BAC y la proyección queda USD 1.692,79 por debajo del presupuesto. Los costos simulados se clasifican en verde. Los costos reales se mantienen en gris por falta de registros consolidados de horas, gastos y obligaciones.
 
-No se puede acreditar cuantitativamente ahorro, sobrecosto ni eficiencia económica.
-
-Los costos logísticos de combustible calculados por el producto corresponden a indicadores operativos y no constituyen costos reales de desarrollo.
-
-El análisis presupuestario se encuentra consolidado mediante los valores referenciales disponibles y las limitaciones identificadas.
+La estimación de contingencia aplica el supuesto de imputar primero los USD 120.000,00 de costos base. El consumo simulado asciende a USD 10.000,00 y la reserva disponible es USD 4.400,00. La acreditación del consumo real requiere registros por partida. Los costos logísticos de combustible pertenecen al análisis operativo del producto.
 
 **Fuentes:**
 
@@ -547,15 +565,18 @@ No representan asignaciones formalmente aceptadas por un equipo receptor.
 
 | Dimensión | Evaluación final | Resultado |
 |---|---|---|
-| Alcance funcional | Componentes principales verificados técnicamente. | Evidencia técnica favorable |
+| Alcance funcional | Componentes principales verificados técnicamente. Cobertura de 5/7 agrupadores en el ejercicio. | 71,43 % en la simulación; aceptación formal sin acreditar. |
 | Optimización de rutas | Tres escenarios sintéticos factibles y tiempos inferiores al límite. | Cumple en escenarios evaluados |
 | Calidad del software | Umbrales principales de cobertura superados. | Cumple en indicadores evaluados |
 | Seguridad | Controles técnicos verificados y riesgos residuales identificados. | Cumplimiento parcial acreditado |
 | Accesibilidad | Validaciones automatizadas favorables. | Cumplimiento parcial acreditado |
-| Sostenibilidad ambiental | Criterios de optimización sostenible incorporados. | Impacto operativo no determinado |
-| Cronograma | Hitos y evidencias técnicas documentados. | Variación temporal no determinada |
-| Presupuesto | Modelo referencial disponible. | Costo real no determinado |
-| Satisfacción de interesados | Sin medición histórica registrada. | No determinada |
+| Sostenibilidad ambiental | Reducción simulada de 17,00 % en distancia y CO₂ mensual. | Cumple las metas dentro del escenario. Impacto de campo sin acreditar. |
+| Ventanas horarias | 141 de 150 entregas a tiempo en el ejercicio. | 94,00 %. Cumple en la simulación. |
+| Cronograma | SPI simulado de 0,98 y diferencias de 0 a 3 días según las fechas del ejercicio. | 🟡 Amarillo. Atraso histórico sin acreditar. |
+| Presupuesto | CPI simulado de 1,01 y EAC proyectado dentro de tolerancia. | 🟢 Costos simulados. ⚪ Costos reales sin acreditar. |
+| Desempeño adaptativo | 77 de 94 SP y 20 de 25 actividades completadas en el ejercicio. | 81,91 % por SP y 80,00 % por actividades. |
+| Satisfacción de interesados | 9 de 10 valoraciones favorables hipotéticas. | 90,00 % en el ejercicio. Medición real sin acreditar. |
+| Percepción del equipo | Mood Chart ilustrativo de 2,75/5 a 4,00/5. | +1,25 puntos. Medición real sin acreditar. |
 | Documentación de cierre | Siete informes elaborados y revisados. | Finalizado |
 | Cierre administrativo formal | Sin acta de aceptación acreditada. | No acreditado formalmente |
 
@@ -598,7 +619,7 @@ El índice de satisfacción normalizado respecto al puntaje máximo se define me
 
 $$Indice = \frac{\sum Puntajes\ obtenidos}{Puntaje\ maximo\ posible}\times100$$
 
-La matriz de interesados identifica participantes y necesidades, pero no constituye una medición de satisfacción.
+El ejemplo de los Tableros Híbridos usa nueve valoraciones favorables entre diez hipotéticas. La proporción del 90,00 % corresponde a una tasa binaria y se evalúa frente al umbral académico de 80,00 %. El índice de puntajes de la escala 1–5 queda definido para una futura aplicación del instrumento.
 
 La ausencia de mediciones históricas se registra como una limitación del análisis y una oportunidad de mejora para futuros proyectos.
 
@@ -622,7 +643,11 @@ Las contribuciones descritas corresponden a áreas funcionales identificadas en 
 
 El reconocimiento individual debe sustentarse en las contribuciones efectivamente acreditadas.
 
-No se dispone de una medición histórica de satisfacción del equipo ni de evidencia de una ceremonia formal de reconocimiento.
+Los Radiadores presentan los siguientes valores ilustrativos de percepción del equipo. La medición histórica y la ceremonia formal de reconocimiento permanecen sin acreditar.
+
+| Sprint 1 | Sprint 2 | Sprint 3 | Evaluación final | Variación inicial a final |
+|---:|---:|---:|---:|---:|
+| 2,75/5 | 2,50/5 | 3,50/5 | 4,00/5 | +1,25 puntos |
 
 La evaluación documental de estas contribuciones se encuentra consolidada en el presente informe y en el Reporte Final de Lecciones Aprendidas.
 
@@ -723,7 +748,7 @@ El análisis final consolida los criterios de cierre aplicables al proyecto.
 | Documentación de instalación y ejecución | Elaborada |
 | Trazabilidad integral de aceptación RF/RNF | Acreditación parcial |
 | Conciliación económica | Sin registros suficientes |
-| Satisfacción de interesados | No determinada |
+| Satisfacción de interesados | 90,00 % en el ejemplo hipotético. Evaluación real sin acreditar. |
 | Aceptación del incremento final | Sin aprobación formal acreditada |
 | Aprobación del acta de cierre administrativo | Sin evidencia formal |
 
@@ -743,6 +768,8 @@ Los criterios no acreditados constituyen limitaciones de gestión y condiciones 
 | Estado de revisión documental | Completado |
 | Entregables documentales | 7/7 |
 | Estado de validación técnica | Favorable dentro de los escenarios evaluados |
+| Estado general y cronograma | 🟡 Amarillo |
+| Costos | 🟢 Escenario simulado / ⚪ desempeño real sin acreditar |
 | Estado de aceptación formal | Sin acta acreditada |
 | Fecha de aceptación formal | No registrada |
 | Fecha de cierre administrativo formal | No registrada |
@@ -789,7 +816,7 @@ La trazabilidad documental permite relacionar los resultados técnicos, indicado
 
 3. Los resultados de optimización evidencian la factibilidad de los tres escenarios sintéticos evaluados, con 150 pedidos y 15 vehículos por escenario.
 
-4. El tiempo máximo observado de generación de rutas fue de 5,3258 segundos frente a un límite de 45 segundos, mientras que la reoptimización alcanzó un máximo de 5,4984 segundos frente a un límite de 30 segundos.
+4. En Linux, el tiempo máximo observado de generación de rutas fue de 5,3258 segundos frente a un límite de 45 segundos, mientras que la reoptimización alcanzó un máximo de 5,4984 segundos frente a un límite de 30 segundos.
 
 5. Las pruebas automatizadas reportaron 442 resultados aprobados contabilizados por categoría, sin fallos ni omisiones, dentro de las suites evaluadas.
 
@@ -805,11 +832,11 @@ La trazabilidad documental permite relacionar los resultados técnicos, indicado
 
 11. Los resultados técnicos favorables no acreditan automáticamente el cumplimiento integral de los objetivos ambientales, la aceptación de todos los requisitos ni la preparación definitiva para producción.
 
-12. El presupuesto referencial de USD 134.400 constituye una base para el análisis académico. La ausencia de registros de costos reales y valor ganado se encuentra documentada como una limitación del desempeño económico.
+12. El escenario económico registra USD 130.000,00 de AC acumulado y proyecta un costo final de USD 132.707,21. La VAC favorable es de USD 1.692,79. Los costos reales siguen sin acreditarse.
 
 13. Los riesgos, incidentes, impedimentos y limitaciones identificados se encuentran consolidados como parte de los resultados finales y recomendaciones de continuidad.
 
-14. Las experiencias obtenidas durante el desarrollo constituyen una base para fortalecer la gestión de proyectos tecnológicos, la calidad del software, la trazabilidad documental y la mejora continua.
+14. El escenario ágil alcanza 81,91 % de cumplimiento por SP y 80,00 % por actividades. El Mood Chart final de 4,00/5 y la satisfacción hipotética del 90,00 % ilustran los instrumentos de evaluación.
 
 15. Los siete documentos correspondientes a la evaluación final y cierre del proyecto se encuentran elaborados, consolidados y revisados, alcanzando un cumplimiento documental del 100 %.
 
@@ -823,14 +850,14 @@ Las siguientes recomendaciones se derivan de los resultados finales y se orienta
 |---|---|
 | Alcance | Formalizar la aceptación de requisitos funcionales y no funcionales en futuras implementaciones. |
 | Operación | Validar la solución en condiciones operativas representativas. |
-| Sostenibilidad | Medir la reducción de distancia y emisiones de CO₂ mediante datos reales comparables. |
+| Sostenibilidad | Medir distancia y consumo por combustible en jornadas comparables y consolidar CO₂ mensual con los factores de RN-006. |
 | Optimización | Evaluar el cumplimiento de ventanas horarias en escenarios de campo. |
 | Accesibilidad | Incorporar pruebas manuales con lectores de pantalla y controles de contraste. |
 | Seguridad | Evaluar los avisos contextuales identificados por las herramientas de análisis estático. |
 | Infraestructura | Fortalecer la configuración productiva, TLS, gestión de secretos y despliegue remoto. |
 | Calidad | Mantener las pruebas automatizadas, regresiones y umbrales de cobertura. |
 | Gestión económica | Registrar horas ejecutadas, costos reales y valor ganado durante la ejecución de futuros proyectos. |
-| Gestión adaptativa | Conservar radiadores auténticos, registros diarios y retrospectivas fechadas. |
+| Gestión adaptativa | Conservar transiciones fechadas en Jira y registrar las mediciones de percepción del equipo y satisfacción de interesados. |
 | Continuidad | Establecer procedimientos de soporte, mantenimiento y recuperación ante desastres. |
 | Transferencia | Formalizar la recepción del producto mediante mecanismos de aceptación documentados. |
 | Gestión del conocimiento | Aplicar las lecciones aprendidas en futuros proyectos tecnológicos. |

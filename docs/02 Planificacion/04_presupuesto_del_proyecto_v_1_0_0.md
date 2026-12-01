@@ -65,7 +65,7 @@ Desglose de servicios en la nube para los ambientes de Desarrollo, Staging y Pru
 | **Caché y Colas en Memoria** | Managed Redis Cluster / ElastiCache (2 nodos, 4GB RAM) | Gestión de colas asíncronas para Celery, caché de matrices de distancia y sesiones JWT. | $ 300.00 | $ 1,050.00 |
 | **Almacenamiento y CDN** | AWS S3 + CloudFront CDN | Hosting estático de la PWA/React SPA, distribución de tiles OSM y reportes PDF. | $ 250.00 | $ 875.00 |
 | **Networking & Seguridad** | VPC Peering, NAT Gateway, Elastic IPs y AWS WAF / Firewall | Protección de endpoints, aislamiento de red y transferencia de datos segura. | $ 350.00 | $ 1,225.00 |
-| **Monitoreo & Observabilidad** | AWS CloudWatch + Datadog APM | Monitoreo de latencia en tiempo real, alertas de SLA (≤45s / ≤30s) y logs de API. | $ 185.71 | $ 650.00 |
+| **Monitoreo & Observabilidad** | AWS CloudWatch + Datadog APM | Monitoreo de latencia en tiempo real, alertas de SLA (≤45s / ≤30s) y logs de API. | $ 185.71 (tarifa equivalente redondeada) | $ 650.00 |
 | **SUBTOTAL INFRAESTRUCTURA CLOUD (OPEX)** | **Servicios e infraestructura gestionada** | — | — | **$ 10,800.00** |
 
 ---

@@ -3,7 +3,8 @@
 # Reporte de Estado del Proyecto (Status Report)
 
 - **Proyecto:** EcoLogística Junín — EcoLogística Huancayo.
-- **Fecha de corte:** 29/11/2026.
+- **Fecha de corte técnico:** 29/11/2026.
+- **Fecha de corte del escenario económico simulado:** 30/11/2026.
 - **Periodo:** Evaluación final y cierre del proyecto — Semana 16.
 - **Versión:** 1.1.1.
 - **Estado del documento:** Finalizado y revisado.
@@ -18,17 +19,20 @@ La documentación de gestión correspondiente a la semana 16 se encuentra finali
 
 Las limitaciones relacionadas con la aceptación integral de los requisitos, la conciliación económica y la validación operativa de campo se encuentran identificadas y documentadas.
 
+Al 30/11/2026, el ejercicio académico EVM registra un avance ganado de 98,00 % frente al 100,00 % planificado y un consumo presupuestario simulado de 96,73 %. El costo proyectado a la conclusión es USD 132.707,21, con una variación favorable de USD 1.692,79 respecto al BAC referencial.
+
 | Dimensión | Estado | Justificación |
 |---|---|---|
 | Alcance | 🟡 Amarillo | Funcionalidades verificadas técnicamente; aceptación integral no acreditada. |
-| Cronograma | 🟡 Amarillo | Desviaciones temporales no cuantificadas. |
-| Costos | ⚪ Gris | No se dispone de registros suficientes para determinar el desempeño económico. |
+| Cronograma | 🟡 Amarillo | SPI simulado de 0,98, inferior a 1,00 y por encima del umbral de alerta de 0,95. El atraso en días sigue sin cuantificarse. |
+| Costos | 🟢 Verde (escenario simulado) / ⚪ Gris (desempeño real) | CPI simulado de 1,01 y EAC dentro de la tolerancia de ±5 % del BAC. La acreditación del desempeño real requiere registros económicos consolidados. |
 | Calidad | 🟢 Verde | Resultados favorables en pruebas automatizadas y análisis estático. |
 | Riesgos | 🟡 Amarillo | Riesgos residuales identificados y documentados. |
 | Documentación de cierre | 🟢 Verde | Informes de gestión finalizados y revisados. |
 | Cierre administrativo | 🟡 Amarillo | Aceptación formal no acreditada. |
 
-**Estado general del proyecto:** Amarillo — desempeño técnico favorable y documentación finalizada, con limitaciones de aceptación formal y validación operativa.
+
+**Estado general del proyecto:** Amarillo — desempeño técnico favorable y documentación finalizada, con limitaciones de aceptación formal, conciliación económica y validación operativa.
 
 ## 1. Información de Alcance
 
@@ -114,10 +118,12 @@ Los resultados corresponden a las condiciones y entornos evaluados y no sustituy
 | Ejecución remota con los últimos cambios | No acreditada | Limita la validación del entorno remoto. |
 | Configuración definitiva TLS y secretos | No acreditada | Limita la preparación para producción. |
 | Validación manual de accesibilidad | No acreditada | Limita la evaluación integral. |
-| Conciliación económica | Sin registros suficientes | Limita el cálculo de indicadores EVM. |
+| Conciliación económica | Sin registros suficientes | El escenario EVM aporta indicadores simulados. La conciliación de los costos reales sigue pendiente de sustento. |
 | Radiadores de información | Documento finalizado | Las limitaciones de las evidencias históricas se encuentran documentadas. |
 
 El Acta de Constitución contempla la semana 14 como referencia de cierre. Sin embargo, no se dispone de un cronograma aprobado con fechas reales suficientes para cuantificar las desviaciones temporales.
+
+En el escenario académico, el PV alcanzó USD 134.400,00 (100,00 % del BAC) y el EV alcanzó USD 131.712,00 (98,00 % del BAC). La brecha de 2,00 puntos porcentuales equivale a un SV de −USD 2.688,00 y a un SPI de 0,98. El SV expresa el rezago en valor presupuestado.
 
 Se verificaron tres escenarios sintéticos de 150 pedidos y 15 vehículos por escenario, además de un recorrido OSRM independiente.
 
@@ -177,30 +183,42 @@ El proyecto dispone de un modelo presupuestario referencial elaborado durante la
 
 El modelo presupuestario considera 3.000 horas planificadas para el desarrollo del proyecto.
 
-No se dispone de registros consolidados de horas ejecutadas, devengos y costos reales que permitan determinar los fondos utilizados durante el periodo.
+Para el periodo del 17/11 al 30/11/2026, el escenario del EVM estima un gasto de USD 19.500,00 por diferencia entre el AC acumulado del 16/11/2026 (USD 110.500,00) y el del 30/11/2026 (USD 130.000,00). El gasto del periodo representa el 14,51 % del BAC y el acumulado representa el 96,73 %. La conciliación de los fondos efectivamente utilizados requiere registros de horas ejecutadas, devengos y costos reales.
 
 ### 3.2. Causa raíz de la variación
 
-La ausencia de registros económicos comparables impide determinar si existen desviaciones atribuibles a mano de obra, herramientas, infraestructura o estimaciones iniciales.
-
-Esta limitación se encuentra documentada en el análisis económico del proyecto.
+El escenario académico presenta un CV acumulado favorable de +USD 1.712,00 y un CPI de 1,01. La atribución de las desviaciones a mano de obra, herramientas, infraestructura o estimaciones iniciales requiere registros económicos comparables por partida.
 
 ### 3.3. Impacto en el presupuesto y reserva de contingencia
 
-No es posible determinar cuantitativamente el impacto sobre el presupuesto general ni el consumo de la reserva de contingencia.
-
-El importe de USD 134.400 corresponde al modelo presupuestario estimado y no constituye evidencia de gasto ejecutado ni de un BAC formalmente aprobado.
+El BAC de USD 134.400,00 corresponde al modelo presupuestario referencial e incluye USD 14.400,00 de contingencia. Los indicadores derivados de EV y AC corresponden al ejercicio académico.
 
 | Indicador | Resultado |
 |---|---|
-| Presupuesto referencial | USD 134.400 |
+| Presupuesto referencial (BAC) | USD 134.400,00 |
 | Horas planificadas | 3.000 h |
-| Reserva de contingencia | USD 14.400 |
-| Costo real ejecutado | No acreditado |
-| Consumo de contingencia | No determinado |
-| Variación económica | No calculable |
+| Reserva de contingencia | USD 14.400,00 |
+| PV acumulado referencial | USD 134.400,00 |
+| EV acumulado simulado | USD 131.712,00 |
+| AC acumulado simulado | USD 130.000,00 |
+| Variación del cronograma (SV) | −USD 2.688,00 |
+| Variación del costo (CV) | +USD 1.712,00 |
+| Índice de desempeño del cronograma (SPI) | 0,98 |
+| Índice de desempeño del costo (CPI) | 1,01 |
+| Avance planificado | 100,00 % |
+| Avance ganado simulado | 98,00 % |
+| Presupuesto consumido en el escenario simulado | 96,73 % |
+| EAC seleccionado (fórmula 3) | USD 132.707,21 |
+| ETC | USD 2.707,21 |
+| VAC | +USD 1.692,79 |
+| TCPI respecto al BAC | 0,61 |
+| Consumo de la reserva (supuesto académico adicional) | USD 10.000,00 (69,44 % de la reserva) |
 
-El análisis correspondiente se encuentra desarrollado en el [Reporte de Análisis de Valor Ganado — EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md).
+El EAC seleccionado se encuentra dentro del intervalo referencial de USD 127.680,00 a USD 141.120,00. El AC simulado deja USD 4.400,00 del BAC disponible y el ETC proyecta el costo de completar el trabajo restante. La diferencia entre ambos importes corresponde a la VAC favorable de USD 1.692,79.
+
+Para ilustrar el consumo de la reserva se supone que los USD 120.000,00 del costo base se imputan íntegramente antes de aplicar la contingencia. Bajo este supuesto, el AC simulado de USD 130.000,00 comprende USD 10.000,00 de contingencia y deja USD 4.400,00 de reserva. El uso real de la reserva permanece sin acreditar.
+
+Los cinco cortes acumulados, su curva S de PV, EV y AC y las fórmulas de estimación se presentan en el [Reporte de Análisis de Valor Ganado — EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md#13-curva-s-del-valor-planificado-ganado-y-gastado).
 
 ### 3.4. Acciones correctivas y preventivas
 
@@ -249,7 +267,7 @@ Estas actividades no representan informes documentales pendientes de elaboració
 
 No se dispone de una asignación económica aprobada para las actividades posteriores al cierre documental.
 
-Los costos de continuidad deberán determinarse considerando las horas requeridas, la capacidad del equipo y los recursos necesarios para las validaciones operativas y el mantenimiento de la plataforma.
+El ETC simulado de USD 2.707,21 estima el costo del trabajo restante dentro del alcance del EVM. Para la continuidad operativa, el presupuesto del proyecto establece una referencia anual de S/ 120.000,00, distribuida en infraestructura (S/ 36.000,00), mantenimiento (S/ 60.000,00), calidad y respaldos (S/ 12.000,00) y capacitación y continuidad (S/ 12.000,00). La asignación específica para el siguiente periodo deberá determinarse según las actividades, las horas requeridas y la capacidad del equipo. [Presupuesto del proyecto](../02%20Planificacion/04_presupuesto_del_proyecto_v_1_0_0.md)
 
 ## 5. Riesgos, Incidentes y Comentarios
 
@@ -305,9 +323,11 @@ La disponibilidad del 100 % corresponde exclusivamente a la muestra local observ
 | Pedidos por escenario | 150 |
 | Vehículos por escenario | 15 |
 | Escenarios factibles | 3/3 |
-| Tiempo máximo de generación | 5,3258 s |
+| Tiempo máximo de generación — Linux | 5,3258 s |
+| Tiempo máximo de generación — Windows | 5,4010 s |
 | Límite de generación | 45 s |
-| Tiempo máximo de reoptimización | 5,4984 s |
+| Tiempo máximo de reoptimización — Linux | 5,4984 s |
+| Tiempo máximo de reoptimización — Windows | 7,8388 s |
 | Límite de reoptimización | 30 s |
 
 Los resultados permiten identificar un desempeño técnico favorable en los escenarios evaluados.
@@ -321,6 +341,8 @@ EcoLogística Junín presenta un desempeño técnico favorable, respaldado por l
 La plataforma integra componentes de gestión logística, optimización de rutas, seguimiento de entregas, seguridad e indicadores de sostenibilidad.
 
 Los resultados obtenidos evidencian el cumplimiento de los principales umbrales técnicos evaluados, destacando la cobertura de código, la factibilidad de los escenarios sintéticos y los tiempos de procesamiento.
+
+El escenario económico al 30/11/2026 presenta un rezago de 2,00 puntos porcentuales en avance ganado y una variación favorable de costos de USD 1.712,00. La estimación seleccionada proyecta un costo final de USD 132.707,21, inferior al BAC referencial en USD 1.692,79.
 
 El estado general del proyecto se clasifica como amarillo debido a las limitaciones de aceptación formal, conciliación económica y validación operativa.
 

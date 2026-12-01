@@ -34,11 +34,15 @@ La aplicación de un enfoque híbrido permitió identificar prácticas efectivas
 | Resultados aprobados de pruebas por categoría | 442 |
 | Escenarios sintéticos de optimización factibles | 3/3 |
 | Documentos de cierre finalizados y revisados | 7/7 |
+| Cumplimiento ágil simulado | 77/94 SP (81,91 %) y 20/25 actividades (80,00 %) |
+| Costo acumulado simulado / costo final proyectado | USD 130.000,00 / USD 132.707,21 |
 | Estado del presente reporte | Finalizado |
 
 Los principales aprendizajes se relacionan con la necesidad de mantener una adecuada trazabilidad de requisitos, registrar información económica desde el inicio, preparar entornos reproducibles, fortalecer las pruebas automatizadas y diferenciar los resultados técnicos de la aceptación formal del producto.
 
 La documentación consolidada constituye un activo de conocimiento reutilizable para futuros proyectos tecnológicos.
+
+**Semáforo de gestión:** 🟡 Estado general y cronograma; 🟢 costos del escenario simulado; ⚪ costos reales sin acreditar. Las cifras del escenario sustentan reflexiones académicas. Las evidencias técnicas corresponden al 29/11/2026 y el corte económico al 30/11/2026.
 
 ### 0.1. Introducción
 
@@ -105,6 +109,8 @@ La coordinación técnica debe complementarse con mecanismos formales de seguimi
 
 Implementar desde el inicio una matriz de responsabilidades y un registro de acuerdos, impedimentos y compromisos por sprint.
 
+**Reflexión del ejercicio académico.** El Mood Chart ilustra la evolución de la percepción del equipo con 2,75; 2,50; 3,50 y 4,00 sobre 5. La diferencia entre el inicio y el final es de +1,25 puntos. El ejercicio muestra cómo detectar cambios que merecen conversación. Para gestionar recursos y comunicación, conviene registrar carga por rol, impedimentos y acuerdos del sprint, y contrastar sus efectos con mediciones periódicas del equipo.
+
 ### 2.2. Evolución y control del alcance
 
 **Experiencia identificada:**
@@ -158,13 +164,15 @@ flowchart LR
     F --> G[Cierre del requisito]
 ```
 
+**Reflexión del ejercicio académico.** Contar agrupadores completos con el mismo peso da 5 de 7 (71,43 %), por encima del umbral de 70 %. La regla exige verificar todas las condiciones de cada agrupador. El catálogo y la matriz RF/RNF siguen siendo la base para verificar y formalizar la aceptación.
+
 ### 2.3. Desempeño e integración del cronograma híbrido
 
 **Experiencia identificada:**
 
 La planificación estableció hitos asociados a las semanas 3, 7, 11 y 14, permitiendo organizar el desarrollo por iteraciones.
 
-Sin embargo, la ausencia de fechas reales consolidadas y dependencias aprobadas limita la evaluación cuantitativa del desempeño temporal.
+La ausencia de fechas reales consolidadas y dependencias aprobadas limita la evaluación histórica del desempeño temporal. El cronograma se mantiene en amarillo.
 
 **Prácticas efectivas:**
 
@@ -188,6 +196,8 @@ La planificación por semanas orienta el desarrollo, pero no reemplaza un cronog
 **Recomendación:**
 
 Integrar el cronograma predictivo con los registros de sprint, manteniendo fechas de inicio, finalización, verificación y aceptación.
+
+**Reflexión del ejercicio académico.** El Reporte de Variación ilustra diferencias de +2, +3, +3 y +2 días calendario para las cuatro iteraciones, 0 días para la consolidación documental y +1 día para la sustentación. Cada diferencia se obtiene restando fechas. El SPI de 0,98 y la brecha de 2,00 puntos porcentuales de avance se calculan por separado con PV y EV. Para estimar impacto en la ruta crítica se requieren fechas reales y dependencias verificables.
 
 ### 2.4. Gestión del presupuesto y costos
 
@@ -259,13 +269,38 @@ No deben utilizarse los costos logísticos calculados por el producto como susti
 
 La ausencia de información económica real constituye una limitación histórica documentada en el Reporte de Análisis de Valor Ganado — EVM.
 
+| Indicador al 30/11/2026 | Resultado consolidado |
+| --- | --- |
+| BAC referencial | USD 134.400,00 |
+| PV acumulado | USD 134.400,00 |
+| EV simulado | USD 131.712,00 |
+| AC acumulado simulado | USD 130.000,00 |
+| SV | −USD 2.688,00 |
+| CV | +USD 1.712,00 |
+| SPI | 0,98 |
+| CPI | 1,01 |
+| CSI | 0,9929 |
+| Avance planificado | 100,00 % |
+| Avance ganado simulado | 98,00 % |
+| Presupuesto consumido simulado | 96,73 % |
+| EAC seleccionado · Fórmula 3 | USD 132.707,21 |
+| ETC | USD 2.707,21 |
+| VAC | +USD 1.692,79 |
+| TCPI respecto al BAC | 0,61 |
+| Reserva inicial | USD 14.400,00 |
+| Reserva consumida bajo el supuesto académico | USD 10.000,00 (69,44 %) |
+| Reserva disponible bajo el supuesto académico | USD 4.400,00 |
+| Costo final real | Sin registros consolidados |
+
+**Reflexión del ejercicio académico.** El AC representa el costo acumulado simulado al corte. El EAC de la fórmula 3 proyecta el costo final sumando al AC el ETC de USD 2.707,21. La VAC favorable de USD 1.692,79 compara el BAC con esa proyección. Para ilustrar la contingencia se imputaron primero USD 120.000,00 de costos base. El consumo de USD 10.000,00 deja USD 4.400,00 de reserva en el escenario. La lección de control es conciliar gastos, avance valorizado y uso autorizado de reserva en cada corte, conservando separados los importes acumulados y los pronósticos.
+
 ### 2.5. Técnicas de estimación
 
 **Experiencia identificada:**
 
 El proyecto utiliza Story Points para estimar elementos del backlog y horas por rol para elaborar estimaciones de recursos.
 
-Los registros disponibles presentan valores de 20 y 34 Story Points en actas de sprint, así como referencias de 39, 47 y 34 Story Points en capturas relacionadas.
+Las revisiones documentales de los sprints 1 y 2 registran, respectivamente, 20 y 34 SP comprometidos y 0 SP como Done en cada corte. Las capturas históricas contienen referencias de 39, 47 y 34 SP.
 
 Estos valores no constituyen una serie histórica conciliada.
 
@@ -291,6 +326,16 @@ Las estimaciones mejoran cuando se sustentan en datos históricos comparables y 
 **Recomendación:**
 
 Mantener un registro de estimaciones por sprint que permita comparar el trabajo comprometido, completado, aceptado y modificado.
+
+| Sprint simulado | SP comprometidos | SP completados / velocidad | Actividades comprometidas | Actividades completadas / Throughput | WIP cierre / máximo | Cycle Time medio (días) | Lead Time medio (días) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 | 17 | 6 | 5 | 1 / 3 | 1,80 | 3,60 |
+| 2 | 34 | 26 | 5 | 4 | 1 / 4 | 2,75 | 4,25 |
+| 3 | 20 | 16 | 6 | 4 | 1 / 4 | 2,50 | 4,00 |
+| 4 | 20 | 18 | 8 | 7 | 1 / 4 | 1,71 | 4,00 |
+| Consolidado | 94 | 77 | 25 | 20 | No aplica | 2,10 | 3,95 |
+
+**Reflexión del ejercicio académico.** Los 77 de 94 SP completados representan 81,91 % y las 20 de 25 actividades representan 80,00 %. La velocidad promedio es 19,25 SP por sprint y el Throughput promedio, 5 actividades por sprint. El WIP cuenta actividades iniciadas pendientes. Las medias de Cycle Time y Lead Time usan los días calendario de las actividades completadas. El consolidado promedia los tiempos de las 20 actividades terminadas. Los WIP se comparan por sprint. Usar transiciones fechadas y medir por separado esfuerzo y flujo permite comparar sprints sin mezclar actividades, SP, horas y costos.
 
 ### 2.6. Procesos de aseguramiento de calidad
 
@@ -408,6 +453,8 @@ El éxito técnico de una solución no garantiza automáticamente que el product
 
 Realizar revisiones periódicas del producto con los interesados, registrando participantes, observaciones, criterios de aceptación y compromisos.
 
+**Reflexión del ejercicio académico.** El ejemplo de 9 valoraciones favorables de 10 equivale a 90,00 % y supera el umbral ilustrativo de 80,00 %. Para aplicar esta medición se deben acordar de antemano el criterio de favorabilidad, la población, la fecha y el responsable de la aceptación. La encuesta real y la intervención de los usuarios objetivo siguen sin acreditarse.
+
 ### 2.8. Gestión de riesgos, incidentes e impedimentos
 
 **Experiencia identificada:**
@@ -447,12 +494,12 @@ La utilización de algoritmos genéticos para VRPTW y Green VRP permitió evalua
 | Pedidos por escenario | 150 |
 | Vehículos por escenario | 15 |
 | Escenarios factibles | 3/3 |
-| Tiempo máximo de generación | 5,3258 s |
+| Tiempo máximo de generación — Linux | 5,3258 s |
 | Límite de generación | 45 s |
-| Tiempo máximo de reoptimización | 5,4984 s |
+| Tiempo máximo de reoptimización — Linux | 5,4984 s |
 | Límite de reoptimización | 30 s |
 
-**Figura 5. Comparación de tiempos de optimización**
+**Figura 5. Comparación de tiempos de optimización en Linux**
 
 ```mermaid
 xychart-beta
@@ -475,13 +522,15 @@ El proyecto incorpora criterios orientados a reducir recorridos y emisiones medi
 
 Los objetivos de reducción de distancia y emisiones mensuales requieren validación mediante datos comparables y representativos de la operación.
 
-| Indicador | Meta del proyecto | Aprendizaje consolidado |
-|---|---|---|
-| Reducción de distancia | ≥15 % | Requiere una secuencia de referencia comparable. |
-| Reducción de emisiones de CO₂ | ≥10 % mensual | Requiere datos operativos y factores de emisión documentados. |
-| Cumplimiento de ventanas horarias | ≥90 % | Requiere registros representativos de entregas. |
-| Generación de rutas | ≤45 segundos | Cumplimiento acreditado en escenarios sintéticos evaluados. |
-| Reoptimización | ≤30 segundos | Cumplimiento acreditado en escenarios sintéticos evaluados. |
+| Indicador | Meta del proyecto | Aprendizaje consolidado | Línea base | Resultado y naturaleza |
+| --- | --- | --- | --- | --- |
+| Reducción de distancia | ≥15 % | Comparar contra la misma secuencia de referencia y demanda. | 300 km/jornada | 249 km/jornada y reducción de 17,00 %. Cumple en el ejercicio. |
+| Reducción de emisiones de CO₂ | ≥10 % mensual | Registrar consumos y unidades, y aplicar el mismo factor por combustible. | 1.618,32 kg CO₂/mes | 1.343,20 kg CO₂/mes y reducción de 17,00 %. Cumple en el ejercicio. |
+| Cumplimiento de ventanas horarias | ≥90 % | Registrar horas reales y comparar cohortes representativas. | 78,00 % supuesto | 141 de 150 (94,00 %). Cumple en el ejemplo. |
+| Generación de rutas | ≤45 segundos | Comprobar tiempo y factibilidad conjuntamente. | Límite de 45 s | 5,3258 s de máximo documentado en Linux. Cumple en el banco sintético. |
+| Reoptimización | ≤30 segundos | Validar restricciones y conservar entregas completadas. | Límite de 30 s | 5,4984 s de máximo documentado en Linux. Cumple en el banco sintético. |
+
+El ejercicio reutiliza 20 jornadas comparables por mes y un rendimiento constante de 10 km/L de diésel. Los consumos mensuales son 600 L en la referencia y 498 L en la variante. Según RN-006 se dividen los litros entre 3,78541 L/gal y se multiplican por 10,21 kg de CO₂/gal. Las reducciones se calculan como (base − variante) / base × 100 antes de redondear. Los registros sintéticos documentados en pruebas se mantienen separados de este ejercicio y de las mediciones de campo.
 
 **Lección aprendida:**
 
@@ -504,23 +553,23 @@ Los resultados sintéticos deben mantenerse diferenciados de los resultados oper
 
 La siguiente matriz consolida los aprendizajes identificados durante la ejecución del proyecto, considerando su importancia para futuros proyectos tecnológicos.
 
-| ID | Lección aprendida | Categoría | Prioridad de referencia |
-|---|---|---|---|
-| LA-01 | Formalizar responsabilidades y acuerdos del equipo. | Equipo | Alta |
-| LA-02 | Diferenciar implementación, verificación y aceptación. | Alcance | Alta |
-| LA-03 | Mantener una matriz única de trazabilidad. | Alcance | Alta |
-| LA-04 | Registrar fechas reales y dependencias. | Cronograma | Alta |
-| LA-05 | Consolidar costos y horas desde el inicio. | Presupuesto | Alta |
-| LA-06 | Utilizar estimaciones históricas comparables. | Estimación | Media |
-| LA-07 | Preparar entornos de prueba reproducibles. | Calidad | Alta |
-| LA-08 | Incorporar pruebas negativas y regresiones. | Calidad | Alta |
-| LA-09 | Complementar accesibilidad automatizada con pruebas manuales. | Calidad | Alta |
-| LA-10 | Registrar aceptación y satisfacción de interesados. | Stakeholders | Alta |
-| LA-11 | Mantener evidencia de las respuestas a riesgos. | Riesgos | Alta |
-| LA-12 | Validar factibilidad además del rendimiento. | Optimización | Alta |
-| LA-13 | Medir sostenibilidad con datos operativos comparables. | Sostenibilidad | Alta |
-| LA-14 | Mantener radiadores de información actualizados. | Gestión ágil | Media |
-| LA-15 | Formalizar transferencia y cierre administrativo. | Cierre | Alta |
+| ID | Lección aprendida | Categoría | Prioridad de referencia | Situación identificada | Causa o limitación | Impacto | Indicador relacionado | Acción de mejora y prevención |
+|---|---|---|---|---|---|---|---|---|
+| LA-01 | Formalizar responsabilidades y acuerdos del equipo. | Equipo | Alta | Registros parciales de participación y acuerdos. | Falta de un registro sistemático de decisiones, responsables y capacidad. | Dificulta dar seguimiento a compromisos y carga por rol. | Mood Chart ilustrativo de 2,75/5 a 4,00/5. | Registrar responsables, acuerdos, impedimentos y percepción en cada retrospectiva. |
+| LA-02 | Diferenciar implementación, verificación y aceptación. | Alcance | Alta | Verificaciones técnicas sin aceptación integral acreditada. | Evidencia parcial de revisión por pares, staging y aceptación. | Impide declarar el cumplimiento formal del incremento. | 5/7 agrupadores (71,43 %) en el ejercicio. | Separar implementación, verificación y aceptación mediante criterios de salida por agrupador. |
+| LA-03 | Mantener una matriz única de trazabilidad. | Alcance | Alta | Numeraciones RF y estados de historia requieren conciliación. | Los requisitos, historias y evidencias se registran en artefactos distintos. | Dificulta determinar qué condición se verificó y quién la aceptó. | B-08: 14 casos PostGIS documentados. | Asignar identificadores y vincular RF/RNF, US/EN, prueba, resultado, aceptante y fecha. |
+| LA-04 | Registrar fechas reales y dependencias. | Cronograma | Alta | Fechas reales y dependencias incompletas. | Seguimiento histórico temporal insuficiente. | Limita la medición del atraso y la ruta crítica. | SPI simulado 0,98. Diferencias simuladas de 0 a 3 días por hito. | Registrar inicio, fin, dependencias y cambios aprobados. Calcular días por diferencia de fechas. |
+| LA-05 | Consolidar costos y horas desde el inicio. | Presupuesto | Alta | Presupuesto referencial disponible y conciliación real pendiente. | Horas, obligaciones y costos sin consolidar por paquete. | Limita la acreditación de costos y uso de reserva. | AC y EAC simulados de USD 130.000,00 y USD 132.707,21. | Conciliar horas, costos y valor ganado por periodo. Registrar autorizaciones de contingencia. |
+| LA-06 | Utilizar estimaciones históricas comparables. | Estimación | Media | Estimaciones de SP sin serie histórica conciliada. | Cortes y criterios de finalización heterogéneos. | Reduce la comparabilidad de estimaciones. | Velocidad simulada de 19,25 SP por sprint; 0 SP Done en los cortes históricos 1 y 2. | Fijar el compromiso en D0 y registrar cambios, capacidad y aceptación a cada cierre. |
+| LA-07 | Preparar entornos de prueba reproducibles. | Calidad | Alta | PostGIS inicialmente indisponible. | Dependencia de infraestructura de prueba. | Bloqueó verificaciones de integración en el corte anterior. | IMP-010 y 14 casos B-08 aprobados posteriormente. | Preparar entornos aislados y verificar su disponibilidad desde el primer sprint. |
+| LA-08 | Incorporar pruebas negativas y regresiones. | Calidad | Alta | Defectos de autorización, integridad, privacidad y paginación. | Controles y contratos que requerían corrección. | Riesgo de acceso indebido o inconsistencias funcionales. | 442 resultados aprobados por categoría al corte técnico. | Vincular defectos a casos negativos y mantener regresiones reproducibles. |
+| LA-09 | Complementar accesibilidad automatizada con pruebas manuales. | Calidad | Alta | Contraste residual y falta de validación manual con lector de pantalla. | Cobertura parcial de las comprobaciones automatizadas. | La conformidad integral queda por acreditar. | Contraste de 2,45:1 en la nota geodésica. | Probar con lector de pantalla y verificar contraste y navegación antes de la aceptación. |
+| LA-10 | Registrar aceptación y satisfacción de interesados. | Stakeholders | Alta | Sin medición histórica de satisfacción ni aceptación integral. | Ausencia de encuestas y registros suficientes de participación. | Limita la evaluación de utilidad y expectativas. | 9/10 valoraciones favorables en el ejemplo hipotético. | Acordar la escala, registrar participantes y separar satisfacción de aceptación formal. |
+| LA-11 | Mantener evidencia de las respuestas a riesgos. | Riesgos | Alta | Impedimentos técnicos corregidos y riesgos residuales abiertos. | Dependencias de entorno y condiciones de operación no cubiertas. | Persisten riesgos de despliegue, accesibilidad y recuperación. | IMP-010 documentado y TLS público sin acreditar. | Mantener registros de responsables, respuestas y evidencia antes de cerrar cada riesgo. |
+| LA-12 | Validar factibilidad además del rendimiento. | Optimización | Alta | Las rutas deben ser factibles además de rápidas. | Capacidad, jornada y ventanas condicionan la factibilidad. | Un cálculo rápido puede producir recorridos inválidos. | 3/3 escenarios sintéticos factibles con 150 pedidos y 15 vehículos cada uno. | Verificar asignación única y restricciones antes de publicar. Registrar tiempos por entorno. |
+| LA-13 | Medir sostenibilidad con datos operativos comparables. | Sostenibilidad | Alta | Mediciones de campo pendientes. | Faltan jornadas comparables con consumos y entregas registrados. | Limita la acreditación de ahorros reales y puntualidad. | 17,00 % de reducción mensual de CO₂ y 94,00 % de puntualidad en los ejercicios. | Medir distancia, combustible y horarios con las mismas condiciones y documentar factores. |
+| LA-14 | Mantener radiadores de información actualizados. | Gestión ágil | Media | Jira sin una serie diaria suficiente para reconstruir el flujo. | Capturas estáticas y transiciones históricas incompletas. | Limita detectar acumulaciones y estimar capacidad real. | 25 actividades simuladas, 5 completadas por sprint en promedio y WIP de cierre de 1 en cada sprint. | Exportar transiciones fechadas y actualizar WIP, Throughput y tiempos durante el sprint. |
+| LA-15 | Formalizar transferencia y cierre administrativo. | Cierre | Alta | 7/7 documentos finalizados y transferencia formal sin acreditar. | Faltan registros de aprobación, recepción y responsables receptores. | Condiciona el cierre administrativo y la continuidad. | 100 % de elaboración y revisión documental. | Definir el receptor y documentar la aceptación y la transferencia con evidencias verificables. |
 
 ### 4.1. Distribución de prioridades
 
@@ -614,11 +663,11 @@ El plan de mejora continua reúne las recomendaciones derivadas de las experienc
 |---|---|---|---|---|
 | AM-01 | Consolidar matriz RF/RNF y aceptación. | PM y QA | Durante cada incremento y cierre | Porcentaje de requisitos con evidencia y aceptación. |
 | AM-02 | Registrar fechas planificadas y reales. | Project Manager | Desde la planificación | Porcentaje de actividades con fechas completas. |
-| AM-03 | Implementar control periódico de costos. | Project Manager | Desde el inicio | Porcentaje de costos respaldados. |
+| AM-03 | Conciliar AC, avance valorizado y uso autorizado de reserva por paquete. | Project Manager | Desde el inicio | Costos respaldados / costos registrados y saldo de contingencia. |
 | AM-04 | Preparar infraestructura de pruebas reproducible. | DevOps y equipo técnico | Primer sprint | Entornos disponibles y validados. |
 | AM-05 | Mantener pruebas de regresión. | Desarrollo y QA | Cada incremento | Resultados de pruebas y defectos reincidentes. |
-| AM-06 | Actualizar radiadores de información. | Equipo Scrum | Diariamente | Registros actualizados por sprint. |
-| AM-07 | Aplicar encuestas de satisfacción. | Project Manager | Revisiones y cierre | Participantes y valoración obtenida. |
+| AM-06 | Exportar transiciones de Jira y actualizar radiadores. | Equipo Scrum | Diariamente | WIP, Throughput, Cycle Time, Lead Time y SP comprometidos/completados. |
+| AM-07 | Aplicar instrumentos de satisfacción y percepción con criterios acordados. | Project Manager | Revisiones y cierre | Valoraciones favorables / válidas y promedio de percepción del equipo. |
 | AM-08 | Validar accesibilidad manual. | Frontend y QA | Antes de aceptación | Criterios manuales verificados. |
 | AM-09 | Verificar infraestructura pública. | DevOps | Antes del despliegue | TLS, secretos y pipeline validados. |
 | AM-10 | Consolidar indicadores ambientales. | Equipo técnico | Validación operativa | Distancia, combustible y CO₂ comparables. |
@@ -731,11 +780,11 @@ La trazabilidad documental permite relacionar las experiencias obtenidas con los
 
 6. La gestión del cronograma requiere fechas reales, dependencias y líneas base que permitan calcular desviaciones de manera verificable.
 
-7. El control económico debe iniciarse desde la planificación, registrando costos reales, horas ejecutadas y valor del trabajo realizado.
+7. El ejercicio económico muestra una VAC favorable de USD 1.692,79 y diferencia el AC acumulado de la proyección a la conclusión. Para acreditar el desempeño se requiere registrar horas, costos y valor del trabajo desde la planificación.
 
 8. La participación de los interesados y la aceptación formal son indispensables para determinar el cumplimiento integral de los objetivos del proyecto.
 
-9. La sostenibilidad debe evaluarse mediante indicadores operativos comparables, evitando confundir resultados sintéticos con beneficios ambientales reales.
+9. El ejercicio ambiental ilustra reducciones de 17,00 % en distancia y CO₂. Su verificación en campo requiere recorridos, combustible y condiciones comparables. El ejercicio de ventanas alcanza 94,00 % y el de satisfacción 90,00 %; ambos requieren registros reales para evaluar el desempeño operativo.
 
 10. La documentación de riesgos, incidentes, retrospectivas y acuerdos fortalece la mejora continua y la transferencia de conocimiento.
 
@@ -768,6 +817,9 @@ La trazabilidad documental permite relacionar las experiencias obtenidas con los
 | Identificación de activos de conocimiento | Completada |
 | Trazabilidad documental | Incorporada |
 | Conclusiones finales | Consolidadas |
+| Estado general y cronograma | 🟡 Amarillo |
+| Costos | 🟢 Escenario simulado / ⚪ desempeño real sin acreditar |
+| Aceptación, transferencia y cierre administrativo formal | Sin respaldo formal acreditado |
 | Estado del documento | Finalizado y revisado |
 
 ### 10.2. Consolidación de los documentos de cierre
